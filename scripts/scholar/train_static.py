@@ -40,12 +40,13 @@ def main():
     torch.manual_seed(a.seed)
     torch.set_num_threads(int(os.environ.get("THREADS", os.cpu_count())))
     T = json.load(open(a.texts, encoding="utf-8"))
-    P = np.load(os.path.join(a.feats, "phrases.npy")).astype(np.float32)
+    P = np.load(os.path.join(a.feats, "phrases.npy"), mmap_mode="r")
     sp = os.path.join(a.feats, "sentences.npy")
-    S = (np.load(sp).astype(np.float32)[:a.sentences] if a.sentences and os.path.exists(sp)
-         else np.zeros((0, P.shape[1]), np.float32))
+    S = (np.load(sp, mmap_mode="r")[:a.sentences] if a.sentences and os.path.exists(sp)
+         else np.zeros((0, P.shape[1]), np.float16))
     texts = T["phrases"][:len(P)] + T["sentences"][:len(S)]
-    Y = np.concatenate([P, S])
+    Y = np.concatenate([P, S]).astype(np.float32)
+    del P, S
     Y /= np.linalg.norm(Y, axis=1, keepdims=True)
     # target space: centred, PCA (fitted on a sample), unit length
     rng = np.random.default_rng(a.seed)
@@ -56,10 +57,14 @@ def main():
     print(f"PCA keeps {ev[::-1][:a.dim].sum() / ev.sum():.3f} of the target variance", file=sys.stderr)
 
     def project(X):
-        Z = (X.astype(np.float64) - mu) @ V
-        return (Z / np.maximum(np.linalg.norm(Z, axis=1, keepdims=True), 1e-12)).astype(np.float32)
+        out = np.empty((len(X), a.dim), np.float32)
+        for b in range(0, len(X), 65536):  # in chunks: float64 copies of all rows need too much memory
+            Z = (X[b:b + 65536].astype(np.float64) - mu) @ V
+            out[b:b + 65536] = Z / np.maximum(np.linalg.norm(Z, axis=1, keepdims=True), 1e-12)
+        return out
 
     Yp = project(Y)
+    del Y, samp
     raw = np.load(os.path.join(a.init, "raw.npy")).astype(np.float32)
     skip = np.load(os.path.join(a.init, "skip.npy"))
     raw /= np.maximum(np.linalg.norm(raw, axis=1, keepdims=True), 1e-12)
