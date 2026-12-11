@@ -20,7 +20,7 @@ pub mod wordlists;
 #[cfg(target_arch = "wasm32")]
 pub mod wasm;
 
-pub use model::{StaticModel, MODEL_REGISTRY};
+pub use model::{StaticModel, DEFAULT_MODELS, MODEL_REGISTRY};
 pub use pipeline::{run_pipeline, Output, Params, VERSION};
 
 /// Read input bytes like the Python implementation: UTF-8 with replacement, BOM stripped.
@@ -44,6 +44,9 @@ pub fn registry_json() -> serde_json::Value {
                     "revision": m.revision,
                     "role": m.role,
                     "license": m.license,
+                    "path": m.path,
+                    "url": if m.path.is_empty() { m.file_url("{file}") } else { String::new() },
+                    "default": DEFAULT_MODELS.contains(&m.name),
                     "files": {"tokenizer.json": m.tokenizer_sha256, "model.safetensors": m.model_sha256},
                 })
             })

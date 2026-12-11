@@ -5,9 +5,10 @@ BibTeX, Zotero scripts and verification results to the Python reference.
     python -m unittest tests.test_parity -v
 
 Needs cargo (the Rust CLI is built on first use).  Runs with the embedding
-models too when they are available, either in the cache of the Python CLI
-(~/.cache/bib2boolsearch, filled by `python bib2boolsearch.py ...` once) or in
-directories given as B2B_MODEL_DIRS="science=DIR,biomed=DIR,general=DIR".
+models too when they are available: `scholar` ships with the repository
+(models/scholar); the Hugging Face models are taken from the cache of the
+Python CLI (~/.cache/bib2boolsearch, filled by `python bib2boolsearch.py ...`
+once) or from directories given as B2B_MODEL_DIRS="science=DIR,biomed=DIR,...".
 """
 import json
 import os
@@ -28,25 +29,31 @@ INPUTS = [os.path.join(ROOT, "examples", f) for f in sorted(os.listdir(os.path.j
           if f.endswith(".bib")] + [os.path.join(HERE, "fixtures", "edge_cases.bib")]
 
 
-def model_args():
-    """--model-dir arguments for all models, or None if they are not available."""
-    env = os.environ.get("B2B_MODEL_DIRS")
+def model_dirs():
+    """{name: directory} of the registry models whose files are available."""
     dirs = {}
-    if env:
-        for part in env.split(","):
-            k, v = part.split("=", 1)
-            dirs[k.strip()] = v.strip()
-    else:
-        cache = B.default_cache_dir()
-        for spec in B.MODEL_REGISTRY:
-            d = os.path.join(cache, spec["repo"].replace("/", "__"), spec["revision"])
+    cache = B.default_cache_dir()
+    for spec in B.MODEL_REGISTRY:
+        cands = [os.path.join(ROOT, spec["path"])] if spec.get("path") else []
+        cands.append(os.path.join(cache, spec["repo"].replace("/", "__"), spec["revision"]))
+        for d in cands:
             if all(os.path.exists(os.path.join(d, f)) for f in B.MODEL_FILES):
                 dirs[spec["name"]] = d
-    if set(dirs) != {m["name"] for m in B.MODEL_REGISTRY}:
+                break
+    for part in filter(None, os.environ.get("B2B_MODEL_DIRS", "").split(",")):
+        k, v = part.split("=", 1)
+        dirs[k.strip()] = v.strip()
+    return dirs
+
+
+def model_args(names):
+    """--models/--model-dir arguments for these models, or None if one is not available."""
+    dirs = model_dirs()
+    if not set(names) <= set(dirs):
         return None
-    args = []
-    for name, d in dirs.items():
-        args += ["--model-dir", f"{name}={d}"]
+    args = ["--models", ",".join(names)]
+    for name in names:
+        args += ["--model-dir", f"{name}={dirs[name]}"]
     return args
 
 
@@ -106,14 +113,24 @@ class TestParity(unittest.TestCase):
         rep = self.run_both(files, extra, "multi")
         self.assertEqual(len(rep["inputs"]), 2)
 
-    def test_with_models(self):
-        args = model_args()
+    def check_models(self, names, tag):
+        args = model_args(names)
         if args is None:
-            self.skipTest("embedding models not available (see module docstring)")
+            self.skipTest(f"embedding models {names} not available (see module docstring)")
         for path in INPUTS:
             with self.subTest(path=os.path.basename(path)):
-                rep = self.run_both([path], args, os.path.basename(path) + ".models")
-                self.assertEqual([m["name"] for m in rep["models"]], ["science", "biomed", "general"])
+                rep = self.run_both([path], args, os.path.basename(path) + tag)
+                self.assertEqual([m["name"] for m in rep["models"]], names)
+
+    def test_with_scholar(self):
+        # ships with the repository, so this always runs
+        self.check_models(["scholar"], ".scholar")
+
+    def test_with_default_models(self):
+        self.check_models(list(B.DEFAULT_MODELS), ".default")
+
+    def test_with_all_models(self):
+        self.check_models([m["name"] for m in B.MODEL_REGISTRY], ".all")
 
     def test_verify_terms(self):
         blocks = [["systematic reviews", "systematic review"], ["LLM", "large language models", "GPT-4"],

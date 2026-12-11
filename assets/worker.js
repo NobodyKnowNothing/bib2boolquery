@@ -1,6 +1,7 @@
 // bib2boolsearch web worker: runs the Rust/WebAssembly pipeline off the main
-// thread, downloads the pinned embedding models from Hugging Face, verifies
-// their SHA-256 and keeps them in the browser's Cache Storage.
+// thread, downloads the pinned embedding models (from Hugging Face, or from
+// this site for a model shipped in the repository), verifies their SHA-256 and
+// keeps them in the browser's Cache Storage.
 import init, { Engine, registry, default_params, version, verify, decode_bytes } from "../pkg/bib2boolsearch.js";
 
 const CACHE = "bib2boolsearch-models-v1";
@@ -10,6 +11,8 @@ let REGISTRY = [];
 const post = (msg) => self.postMessage(msg);
 
 function fileUrl(spec, file) {
+  if (spec.path) return new URL(`../${spec.path}/${file}`, import.meta.url).href;
+  if (spec.url) return spec.url.replace("{file}", file);
   return `https://huggingface.co/${spec.repo}/resolve/${spec.revision}/${file}`;
 }
 

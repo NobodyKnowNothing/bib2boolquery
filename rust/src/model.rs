@@ -90,9 +90,25 @@ pub struct ModelSpec {
     pub license: &'static str,
     pub tokenizer_sha256: &'static str,
     pub model_sha256: &'static str,
+    /// Directory of a model shipped in this repository ("" = hosted on Hugging Face).
+    pub path: &'static str,
+    /// Download URL template with "{file}" ("" = the Hugging Face URL of repo@revision).
+    pub url: &'static str,
+    /// Entries with an id below this form the general-English vocabulary (0 = all).
+    pub base_vocab: usize,
 }
 
-pub static MODEL_REGISTRY: [ModelSpec; 3] = [
+impl ModelSpec {
+    pub fn file_url(&self, file: &str) -> String {
+        if self.url.is_empty() {
+            format!("https://huggingface.co/{}/resolve/{}/{}", self.repo, self.revision, file)
+        } else {
+            self.url.replace("{file}", file)
+        }
+    }
+}
+
+pub static MODEL_REGISTRY: [ModelSpec; 4] = [
     ModelSpec {
         name: "science",
         repo: "minishlab/potion-science-8M",
@@ -101,6 +117,9 @@ pub static MODEL_REGISTRY: [ModelSpec; 3] = [
         license: "MIT",
         tokenizer_sha256: "e67e803f624fb4d67dea1c730d06e1067e1b14d830e2c2202569e3ef0f70bb50",
         model_sha256: "b74373190f7d7fcc76eba1caffc186c36e13bf40cd4094b7003c019942e28651",
+        path: "",
+        url: "",
+        base_vocab: 0,
     },
     ModelSpec {
         name: "biomed",
@@ -110,6 +129,9 @@ pub static MODEL_REGISTRY: [ModelSpec; 3] = [
         license: "Apache-2.0",
         tokenizer_sha256: "9355eae89d401cee6b1f7c9acaf4791191e3b22c918e5f616b6baea13b66e748",
         model_sha256: "d66b5853da8265a3a9f5c153634fe60c41d56fc3aa18f88d2fcb56071f8e3c66",
+        path: "",
+        url: "",
+        base_vocab: 0,
     },
     ModelSpec {
         name: "general",
@@ -119,8 +141,27 @@ pub static MODEL_REGISTRY: [ModelSpec; 3] = [
         license: "MIT",
         tokenizer_sha256: "e67e803f624fb4d67dea1c730d06e1067e1b14d830e2c2202569e3ef0f70bb50",
         model_sha256: "f65d0f325faadc1e121c319e2faa41170d3fa07d8c89abd48ca5358d9a223de2",
+        path: "",
+        url: "",
+        base_vocab: 0,
+    },
+    // trained for this project on OpenAlex abstracts from every field (see models/scholar/)
+    ModelSpec {
+        name: "scholar",
+        repo: "NobodyKnowNothing/bib2boolsearch",
+        revision: "scholar-1",
+        role: "all fields",
+        license: "MIT",
+        tokenizer_sha256: "50582db160b345d1e228764da54c2f2d317fcff7a9407ef821bf44aafd24a6fe",
+        model_sha256: "12594e8efee504c7102af6c52dc1584e92a44e7a71f0d35ab28740a42d9824df",
+        path: "models/scholar",
+        url: "https://raw.githubusercontent.com/NobodyKnowNothing/bib2boolsearch/main/models/scholar/{file}",
+        base_vocab: 30522,
     },
 ];
+
+/// Models used when none are named (the website preselects the same set).
+pub static DEFAULT_MODELS: [&str; 3] = ["science", "biomed", "general"];
 
 pub fn find_spec(name: &str) -> Option<&'static ModelSpec> {
     MODEL_REGISTRY.iter().find(|m| m.name == name)
@@ -182,6 +223,8 @@ pub struct StaticModel {
     pub revision: String,
     pub role: String,
     pub vocab: HashMap<String, i64>,
+    /// entries with an id below this form the general-English vocabulary
+    pub base_vocab: i64,
     unk: Option<i64>,
     prefix: String,
     max_chars: usize,
@@ -221,6 +264,7 @@ impl StaticModel {
                 vocab.insert(k.clone(), v.as_i64().unwrap_or(-1));
             }
         }
+        let base_vocab = if spec.base_vocab == 0 { vocab.len() as i64 } else { spec.base_vocab as i64 };
         let unk_token = model["unk_token"].as_str().unwrap_or("[UNK]");
         let unk = vocab.get(unk_token).copied();
         let prefix = model["continuing_subword_prefix"].as_str().unwrap_or("##").to_string();
@@ -290,6 +334,7 @@ impl StaticModel {
             revision: spec.revision.to_string(),
             role: spec.role.to_string(),
             vocab,
+            base_vocab,
             unk,
             prefix,
             max_chars,
@@ -426,14 +471,17 @@ impl StaticModel {
     }
 }
 
-/// True if some loaded model does not have the word as a single vocabulary entry.
+/// True if some loaded model does not have the word as a single entry of its
+/// general-English vocabulary (the first `base_vocab` entries; a model with a
+/// domain vocabulary, such as `scholar`, appends its domain words after them).
 pub fn is_rare_word(word: &str, models: &[StaticModel]) -> bool {
     if crate::unicode::is_ascii_digits(word) {
         return false;
     }
     for m in models {
-        if !m.vocab.contains_key(&m.normalize(word)) {
-            return true;
+        match m.vocab.get(&m.normalize(word)) {
+            Some(&i) if i < m.base_vocab => {}
+            _ => return true,
         }
     }
     false

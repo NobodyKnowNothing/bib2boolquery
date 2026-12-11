@@ -1,14 +1,16 @@
 // End-to-end test of the static website in headless Chromium (Playwright).
 //
-//   node tests/web_e2e.mjs [--models-dir DIR] [--screenshot out.png]
+//   node tests/web_e2e.mjs [--with-models] [--models-dir DIR] [--screenshot out.png]
 //
 // Serves the repository root on a local port, loads an example seed set,
 // builds the query and checks that the downloaded report, augmented BibTeX and
 // Zotero script are byte-identical to tests/expected/<example>.* (produced by
-// the CLIs).  With --models-dir (a directory laid out as
-// <repo>/<revision>/<file>, e.g. a huggingface_hub-style download), model
-// downloads from huggingface.co are answered from local files, otherwise the
-// test runs without models.
+// the CLIs).  With --with-models the website's default models are used (a
+// model shipped in the repository, such as scholar, is served by the local
+// server); --models-dir (a directory laid out as <repo>/<revision>/<file>,
+// e.g. the Python CLI's cache) also answers model downloads from
+// huggingface.co from local files and implies --with-models.  Without either,
+// the test runs without models.
 import { createRequire } from "node:module";
 import http from "node:http";
 import fs from "node:fs";
@@ -25,13 +27,16 @@ const opt = (name) => {
   return i >= 0 ? args[i + 1] : null;
 };
 const modelsDir = opt("--models-dir");
+const withModels = Boolean(modelsDir) || args.includes("--with-models");
 const shot = opt("--screenshot");
 const example = opt("--example") || "llm_screening";
 
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css",
   ".wasm": "application/wasm", ".json": "application/json", ".bib": "text/plain", ".md": "text/plain" };
+let siteModelRequests = 0;
 const server = http.createServer((req, res) => {
   const u = decodeURIComponent(new URL(req.url, "http://x").pathname);
+  if (u.startsWith("/models/")) siteModelRequests++;
   let p = path.join(ROOT, u);
   if (!p.startsWith(ROOT)) return res.writeHead(403).end();
   if (fs.existsSync(p) && fs.statSync(p).isDirectory()) p = path.join(p, "index.html");
@@ -54,8 +59,10 @@ let hfRequests = 0;
 await ctx.route("https://huggingface.co/**", async (route) => {
   hfRequests++;
   const m = new URL(route.request().url()).pathname.match(/^\/(.+)\/resolve\/([0-9a-f]{40})\/(.+)$/);
-  const f = m && modelsDir ? path.join(modelsDir, m[1], m[2], m[3]) : null;
-  if (!f || !fs.existsSync(f)) return route.fulfill({ status: 404, body: "not found" });
+  // <repo>/<revision>/<file>, or the Python CLI's cache layout <owner>__<name>/<revision>/<file>
+  const f = m && modelsDir ? [m[1], m[1].replace("/", "__")].map((r) => path.join(modelsDir, r, m[2], m[3]))
+    .find((p) => fs.existsSync(p)) : null;
+  if (!f) return route.fulfill({ status: 404, body: "not found" });
   const body = fs.readFileSync(f);
   await route.fulfill({ status: 200, body, headers: { "content-length": String(body.length), "access-control-allow-origin": "*" } });
 });
@@ -67,7 +74,7 @@ await page.goto(base);
 await page.waitForSelector("#boot", { state: "hidden", timeout: 30000 });
 check(true, "WebAssembly engine started");
 
-if (!modelsDir) {
+if (!withModels) {
   for (const cb of await page.$$("#models input[type=checkbox]")) await cb.uncheck();
 }
 await page.click(`[data-example=${example}]`);
@@ -81,7 +88,7 @@ async function grab(sel) {
   const [dl] = await Promise.all([page.waitForEvent("download"), page.click(sel)]);
   return fs.readFileSync(await dl.path(), "utf8");
 }
-const suffix = modelsDir ? "models" : "nomodels";
+const suffix = withModels ? "models" : "nomodels";
 const expDir = path.join(ROOT, "tests", "expected");
 const want = (ext) => fs.readFileSync(path.join(expDir, `${example}.${suffix}.${ext}`), "utf8");
 check((await grab("#dl-report")) === want("json"), "report identical to the CLI");
@@ -102,7 +109,10 @@ if (firstRemove) {
   await page.waitForSelector("#edited", { state: "hidden" });
   check((await page.textContent("#query")) === before, "undo restores the generated query");
 }
-if (modelsDir) check(hfRequests > 0, `models fetched through the Hugging Face URLs (${hfRequests} requests)`);
+if (withModels) {
+  check(hfRequests + siteModelRequests > 0,
+    `models fetched (${hfRequests} requests to huggingface.co, ${siteModelRequests} to this site)`);
+}
 if (shot) {
   await page.screenshot({ path: shot, fullPage: true });
   console.log("screenshot:", shot);

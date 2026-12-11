@@ -21,8 +21,8 @@ jobs:
           path: ~/.cache/bib2boolsearch
           key: models-${{ hashFiles('bib2boolsearch.py') }}
           restore-keys: models-
-      - name: Download pinned models (SHA-256 checked)
-        run: python bib2boolsearch.py examples/llm_screening.bib > /dev/null
+      - name: Download pinned models (SHA-256 checked; scholar ships with the repository)
+        run: python bib2boolsearch.py examples/llm_screening.bib --models science,biomed,general,scholar > /dev/null
       - name: Rust tests
         run: cargo test --release
         working-directory: rust

@@ -173,6 +173,37 @@ class TestHDBSCAN(unittest.TestCase):
                 self.assertTrue(ok, f"trial {trial} {method}: {ours} != {ref}")
 
 
+class TestModels(unittest.TestCase):
+    def test_registry(self):
+        names = [m["name"] for m in B.MODEL_REGISTRY]
+        self.assertEqual(len(names), len(set(names)))
+        self.assertTrue(set(B.DEFAULT_MODELS) <= set(names))
+        for m in B.MODEL_REGISTRY:
+            self.assertEqual(sorted(m["files"]), sorted(B.MODEL_FILES))
+
+    def test_scholar_ships_with_the_repository(self):
+        spec = next(m for m in B.MODEL_REGISTRY if m["name"] == "scholar")
+        self.assertEqual(B.model_file_url(spec, "tokenizer.json"),
+                         "https://raw.githubusercontent.com/NobodyKnowNothing/bib2boolsearch/main/models/scholar/"
+                         "tokenizer.json")
+        import tempfile
+        with tempfile.TemporaryDirectory() as empty_cache:
+            # read from the checkout (SHA-256 checked): no cache, no network
+            (m,) = B.load_models(["scholar"], empty_cache, offline=True)
+            self.assertEqual(os.listdir(empty_cache), [])
+        self.assertEqual(m.base_vocab, 30522)
+        self.assertGreater(len(m.vocab), m.base_vocab)
+        # domain words appended to the vocabulary are single tokens ...
+        for w in ("resilience", "hegemony", "epistemology", "homeostasis", "gentrification"):
+            self.assertGreaterEqual(m.vocab[w], m.base_vocab, w)
+            self.assertEqual(len(m.token_ids(w)), 1, w)
+        # ... but stay "rare" words for the pipeline, as with the general-English models
+        self.assertTrue(B._is_rare_word("resilience", [m]))
+        self.assertTrue(B._is_rare_word("gentrification", [m]))
+        self.assertFalse(B._is_rare_word("network", [m]))
+        self.assertFalse(B._is_rare_word("2024", [m]))
+
+
 class TestPipeline(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

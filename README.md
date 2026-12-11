@@ -27,6 +27,7 @@ $ python bib2boolsearch.py examples/llm_screening.bib -o report.json
 - [Outputs](#outputs)
 - [Reproducibility](#reproducibility)
 - [Parameters](#parameters)
+- [Embedding models](#embedding-models)
 - [Examples](#examples)
 - [Limitations](#limitations)
 - [Development](#development)
@@ -36,8 +37,8 @@ $ python bib2boolsearch.py examples/llm_screening.bib -o report.json
 
 **Website.** Open the page and drop one or more `.bib` files on it, or try an
 example. Pick the embedding models and press *Build query*. Each model is
-downloaded once from Hugging Face (about 30 MB, pinned revision, SHA-256
-checked) and cached in the browser. Your bibliography is never uploaded. You
+downloaded once (30–40 MB; `scholar` from the site itself, the others from
+Hugging Face; pinned, SHA-256 checked) and cached in the browser. Your bibliography is never uploaded. You
 can remove terms or add the suggested ones, and the edited query is checked
 against the seeds again straight away.
 
@@ -51,12 +52,14 @@ python bib2boolsearch.py seeds.bib -o report.json --bib-out seeds-tagged.bib --z
 python bib2boolsearch.py seeds.bib --format pubmed --models science,general --param max_blocks=2
 ```
 
-On first use the models are downloaded to `~/.cache/bib2boolsearch`. Use
-`--offline` to forbid downloads, `--model-dir NAME=DIR` to use local copies,
-or `--models none` to rely on co-occurrence only.
+`scholar` is read from the checkout (`models/scholar/`). The other models are
+downloaded to `~/.cache/bib2boolsearch` on first use. Use `--offline` to forbid
+downloads, `--model-dir NAME=DIR` to use local copies, or `--models none` to rely
+on co-occurrence only.
 
-**Rust** (native CLI, same options; it reads models from `--model-dir` or from
-the cache the Python CLI fills, but never downloads):
+**Rust** (native CLI, same options; it reads models from `--model-dir`, from the
+checkout (`scholar`) or from the cache the Python CLI fills, but never
+downloads):
 
 ```bash
 cd rust && cargo run --release -- ../seeds.bib -o report.json
@@ -109,6 +112,10 @@ seed, and every decision is recorded in the report.
    | `science` | [minishlab/potion-science-8M](https://huggingface.co/minishlab/potion-science-8M) | arXiv + PubMed text |
    | `biomed` | [NeuML/pubmedbert-base-embeddings-8M](https://huggingface.co/NeuML/pubmedbert-base-embeddings-8M) | PubMedBERT, biomedical |
    | `general` | [minishlab/potion-base-8M](https://huggingface.co/minishlab/potion-base-8M) | general English |
+   | `scholar` | [`models/scholar/`](models/scholar/), trained for this project | OpenAlex abstracts from every field |
+
+   See [Embedding models](#embedding-models) for what each one covers and how
+   they compare.
 
    Static embeddings are a WordPiece tokenizer plus a lookup table, so they are
    exact and fast in plain numpy and in WebAssembly, with no ML runtime and no
@@ -243,6 +250,99 @@ Set them with `--param key=value`, or in the website's *Parameters* panel.
 | `max_block_similarity` | 0.6 | max mean centroid cosine between two blocks |
 | `tag_prefix` | (empty) | prefix for the canonical Zotero tags |
 
+## Embedding models
+
+The embeddings decide which phrases of the seeds end up in the same OR-block,
+so a model has to know the vocabulary of the seeds' field.
+
+| name | what it contains | vocabulary |
+|---|---|---|
+| `science` | [bge-base-en-v1.5](https://huggingface.co/BAAI/bge-base-en-v1.5) distilled with Model2Vec and Tokenlearn on arXiv and PubMed papers ([armanc/scientific_papers](https://huggingface.co/datasets/armanc/scientific_papers): ~200k arXiv, ~120k PubMed) | BERT's general-English WordPiece, 29,528 tokens |
+| `biomed` | NeuML's PubMedBERT sentence embeddings distilled with Model2Vec (biomedical) | PubMedBERT's WordPiece, 30,522 tokens |
+| `general` | bge-base-en-v1.5 distilled on general web text (C4) | same as `science` |
+| `scholar` | bge-base-en-v1.5, phrase-level token learning on ~195k OpenAlex abstracts from all 252 subfields of all 26 fields, with extra samples from the social sciences and humanities and from 26 complex-systems topics | BERT's 30,522 tokens + 49,921 whole words from scholarly abstracts |
+
+`science` and `biomed` were trained on no social-science, humanities, law or
+history text, and `general` on web text rather than scholarly writing. Their
+vocabularies also split many words of those fields into pieces with no meaning
+of their own. A static model can only
+represent such a word as the sum of its pieces' vectors:
+
+| word | `science` / `general` | `biomed` | `scholar` |
+|---|---|---|---|
+| resilience | res ##ili ##ence | resilience | resilience |
+| hegemony | he ##ge ##mony | he ##ge ##mon ##y | hegemony |
+| epistemology | ep ##iste ##mology | epist ##em ##ology | epistemology |
+| tort | tor ##t | tort | tort |
+| historiography | his ##tori ##ography | histor ##io ##graphy | historiography |
+| gentrification | gen ##tri ##fication | gent ##ri ##fi ##cat ##ion | gentrification |
+| stigmergy | st ##ig ##mer ##gy | stigm ##ergy | stigmergy |
+| autopoiesis | auto ##po ##ies ##is | auto ##po ##iesis | autopoiesis |
+
+`scholar` was trained for bib2boolsearch to close this gap (details and
+build scripts: [`models/scholar/`](models/scholar/),
+[`scripts/scholar/`](scripts/scholar/)). It keeps BERT's vocabulary and appends
+the words that occur in at least five abstracts of the training corpus. It is
+trained on what the pipeline actually does: the normalised sum of a phrase's
+token vectors is fitted to bge-base-en-v1.5's embedding of the phrase. The
+appended words do not change which words count as rare in general English
+(see the nested-fragment filter): only the first 30,522 entries are used for
+that.
+
+**Synonym benchmark** ([`scripts/eval/thesaurus_benchmark.py`](scripts/eval/thesaurus_benchmark.py)).
+For each label of a thesaurus concept, the model has to rank the concept's
+other labels first among all labels of the thesaurus (2,000–14,000
+candidates). Plurals and spelling variants are not counted, since the
+pipeline merges them anyway. The labels were left out of `scholar`'s training
+data. Scores are MRR / recall@10 over up to 2,500 queries per thesaurus:
+
+| model | STW (economics) | ELSST (social sciences) | UNESCO | EuroVoc (law, politics) | MeSH F/I/K | complexity | mean |
+|---|---|---|---|---|---|---|---|
+| `science` | 0.480 / 0.70 | 0.533 / 0.77 | 0.467 / 0.72 | 0.507 / 0.70 | 0.675 / 0.82 | 0.739 / 0.88 | 0.567 / 0.77 |
+| `scholar` | **0.547 / 0.77** | **0.592 / 0.83** | **0.543 / 0.82** | **0.567 / 0.76** | **0.727 / 0.86** | **0.770 / 0.89** | **0.625 / 0.82** |
+| `science` + `scholar` | 0.518 / 0.76 | 0.565 / 0.82 | 0.505 / 0.79 | 0.540 / 0.76 | 0.708 / 0.86 | 0.756 / 0.91 | 0.599 / 0.82 |
+
+(MeSH F/I/K: psychology, social phenomena, humanities. Complexity: 50
+hand-made OR-sets of complex-systems terms, [`scripts/eval/complexity_groups.json`](scripts/eval/complexity_groups.json).)
+
+`scholar` is better than `science` in every set, and better alone than in an
+ensemble: rank fusion with a weaker model dilutes its neighbours. For comparison, the transformer it was trained from
+(bge-base-en-v1.5, 110M parameters, not usable in the browser) scores 0.716 /
+0.88 mean.
+
+**Search benchmark** ([`scripts/eval/search_benchmark.py`](scripts/eval/search_benchmark.py)).
+The references of 24 review articles serve as sets of known relevant papers.
+The reviews come from sociology, politics, economics, law, psychology,
+anthropology, history, urban and gender studies, education and
+complex-systems research. Each reference list is split in half. The query is
+built from one half and must find the other half, which it has never seen.
+"Hits" is the number of OpenAlex works the query matches in title and
+abstract, i.e. how much you would have to screen.
+
+| models | seeds matched | held-out papers matched | held-out papers found in OpenAlex | median OpenAlex hits | queries with one block |
+|---|---|---|---|---|---|
+| `science`, `biomed`, `general` | 0.75 | 0.66 | 0.67 | 5.3 M | 23/24 |
+| `scholar` | 0.73 | 0.64 | 0.65 | 6.9 M | 23/24 |
+| `scholar`, `target_recall=0.6` | 0.69 | 0.59 | 0.59 | 4.7 M | 18/24 |
+| `science`, `biomed`, `general`, `target_recall=0.6` | 0.69 | 0.57 | 0.58 | 2.3 M | 14/24 |
+| none, `target_recall=0.6` | 0.70 | 0.47 | 0.51 | 1.4 M | 0/24 |
+
+The embedding models clearly help: without them the queries find far fewer
+held-out papers. Between models, the differences are within the noise of 24
+topics. Better synonyms do show up in individual blocks: for the minimum-wage
+review `scholar` builds `("minimum wage" OR "minimum wages" OR NMW) AND
+(inequality OR distribution OR …)` (6,375 hits) where the other models give
+`(wage OR wages OR NMW) AND (employment OR workers OR …)` (148,339 hits). For
+resilience indicators it builds `(transitions OR transition OR "regime shifts"
+OR "regime shift" OR slowing)` instead of `(ecosystems OR ecosystem OR
+ecological OR …)`. What limits these queries is block selection, not
+the embeddings. A review's reference list is heterogeneous, so the blocks that
+keep 80% of the seeds (`target_recall`) are often single broad words, such as
+`(legal OR ILK)` for the legal-consciousness review or `(rights OR right)` for
+the history of human rights. Such queries match millions of works. For
+seed sets like these, lower `target_recall`, or edit the blocks in the website
+and check them against the seeds again.
+
 ## Examples
 
 These are the seed sets in [`examples/`](examples/) (arXiv metadata, CC0), run
@@ -285,7 +385,10 @@ rust/                    Rust implementation (library, native CLI, WebAssembly A
 index.html, assets/      static website (assets/worker.js runs the WebAssembly in a Web Worker)
 pkg/                     WebAssembly build served by the website (scripts/build-web.sh)
 examples/                example seed sets
+models/scholar/          the `scholar` embedding model (tokenizer.json + model.safetensors)
 scripts/                 build script and generators of the Rust word lists / Unicode tables
+scripts/scholar/         how `scholar` was built (corpus, vocabulary, token learning)
+scripts/eval/            synonym and search benchmarks of the embedding models
 tests/                   unit, cross-implementation and browser tests; expected outputs
 ```
 
@@ -311,12 +414,13 @@ NODE_PATH=$(npm root -g) node tests/web_e2e.mjs
 ```
 
 - `python -m unittest discover -s tests -v` runs the Python unit tests and the
-  Python ↔ Rust parity tests. The parity tests run with models too when they
-  are in the cache or in `B2B_MODEL_DIRS`.
+  Python ↔ Rust parity tests. The parity tests always run with `scholar`, and
+  with the other models when they are in the cache or in `B2B_MODEL_DIRS`.
 - `cargo test --release` runs the Rust tests against `tests/expected/`.
 - `node tests/web_e2e.mjs` runs the website in headless Chromium and compares
-  its downloads with the CLI output. It needs Playwright; add
-  `--models-dir DIR` to serve the models locally.
+  its downloads with the CLI output. It needs Playwright. Add `--with-models`
+  to use the default models, and `--models-dir ~/.cache/bib2boolsearch` to
+  answer the Hugging Face downloads from local files.
 
 After changing a word list in `bib2boolsearch.py`, run
 `python scripts/gen_rust_data.py`. To serve the website locally, run

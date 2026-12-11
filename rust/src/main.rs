@@ -1,10 +1,11 @@
 //! Native command-line interface (same options and outputs as bib2boolsearch.py,
-//! except that models are never downloaded: use --model-dir, or a cache filled
-//! by the Python CLI or the website).
+//! except that models are never downloaded: they are read from --model-dir, from
+//! the checkout (a model shipped in the repository) or from the cache filled by
+//! the Python CLI).
 
 use bib2boolsearch::pipeline::verify_terms;
 use bib2boolsearch::pyjson::dumps_indent;
-use bib2boolsearch::{decode_text, load_model, run_pipeline, Params, MODEL_REGISTRY};
+use bib2boolsearch::{decode_text, load_model, run_pipeline, Params, DEFAULT_MODELS, MODEL_REGISTRY};
 use std::path::{Path, PathBuf};
 use std::process::exit;
 
@@ -33,7 +34,7 @@ fn main() {
     let mut inputs: Vec<String> = Vec::new();
     let mut report: Option<String> = None;
     let mut format = "generic".to_string();
-    let mut models_arg = MODEL_REGISTRY.iter().map(|m| m.name).collect::<Vec<_>>().join(",");
+    let mut models_arg = DEFAULT_MODELS.join(",");
     let mut model_dirs: Vec<(String, String)> = Vec::new();
     let mut cache_dir = default_cache_dir();
     let mut params = Params::default();
@@ -154,6 +155,10 @@ fn main() {
         let dir: PathBuf = match model_dirs.iter().find(|(k, _)| k == name) {
             Some((_, d)) => PathBuf::from(d),
             None => match spec {
+                // a model shipped in this repository is read from the checkout the CLI was built from
+                Some(s) if !s.path.is_empty() && Path::new(env!("CARGO_MANIFEST_DIR")).join("..").join(s.path).is_dir() => {
+                    Path::new(env!("CARGO_MANIFEST_DIR")).join("..").join(s.path)
+                }
                 Some(s) => cache_dir.join(s.repo.replace('/', "__")).join(s.revision),
                 None => PathBuf::from("."),
             },

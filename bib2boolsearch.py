@@ -15,8 +15,9 @@ Pipeline (see README.md for the rationale and references):
     (stopword-delimited n-grams of hyphen-atomic units, nested-fragment
     filtering) and author/Zotero tags.  Morphological variants are merged with
     the S-stemmer; acronym <-> long-form pairs with Schwartz-Hearst.
- 3. Embed every term with an ensemble of static (Model2Vec) embedding models -
-    scientific, biomedical and general-purpose.  Short terms and tags are
+ 3. Embed every term with one or more static (Model2Vec-format) embedding
+    models - all fields (scholar, shipped in models/scholar), scientific,
+    biomedical and general-purpose.  Short terms and tags are
     enriched with the embedded context of the sentences / abstracts they
     occur in.
  4. Build one nearest-neighbour ranking per signal (each model + paradigmatic
@@ -94,8 +95,25 @@ MODEL_REGISTRY = [
             "model.safetensors": "f65d0f325faadc1e121c319e2faa41170d3fa07d8c89abd48ca5358d9a223de2",
         },
     },
+    {
+        # trained for this project on OpenAlex abstracts from every field (see models/scholar/)
+        "name": "scholar",
+        "repo": "NobodyKnowNothing/bib2boolsearch",
+        "revision": "scholar-1",
+        "path": "models/scholar",
+        "url": "https://raw.githubusercontent.com/NobodyKnowNothing/bib2boolsearch/main/models/scholar/{file}",
+        "role": "all fields",
+        "license": "MIT",
+        "base_vocab": 30522,
+        "files": {
+            "tokenizer.json": "50582db160b345d1e228764da54c2f2d317fcff7a9407ef821bf44aafd24a6fe",
+            "model.safetensors": "12594e8efee504c7102af6c52dc1584e92a44e7a71f0d35ab28740a42d9824df",
+        },
+    },
 ]
 MODEL_FILES = ["tokenizer.json", "model.safetensors"]
+# used when --models is not given (the website preselects the same set)
+DEFAULT_MODELS = ["science", "biomed", "general"]
 
 DEFAULT_PARAMS = {
     "min_df": 2,                 # min seed papers a phrase must occur in (tags exempt)
@@ -1224,6 +1242,8 @@ class StaticModel:
         if pre.get("type") != "BertPreTokenizer":
             raise ValueError(f"{self.name}: only BertPreTokenizer is supported")
         self.vocab = model["vocab"]
+        # entries with an id below base_vocab form the general-English vocabulary
+        self.base_vocab = int(spec.get("base_vocab") or len(self.vocab))
         self.unk = self.vocab.get(model.get("unk_token", "[UNK]"))
         self.prefix = model.get("continuing_subword_prefix", "##")
         self.max_chars = int(model.get("max_input_chars_per_word", 100))
@@ -1595,11 +1615,14 @@ def nested_flags(spans):
 
 
 def _is_rare_word(word, models):
-    """True if some loaded model does not have the word as a single vocabulary entry."""
+    """True if some loaded model does not have the word as a single entry of its
+    general-English vocabulary (the first `base_vocab` entries; a model with a
+    domain vocabulary, such as `scholar`, appends its domain words after them)."""
     if is_ascii_digits(word):
         return False
     for m in models:
-        if m.normalize(word) not in m.vocab:
+        i = m.vocab.get(m.normalize(word))
+        if i is None or i >= m.base_vocab:
             return True
     return False
 
@@ -2533,14 +2556,31 @@ def default_cache_dir():
     return os.path.join(base, "bib2boolsearch")
 
 
+def model_file_url(spec, fname):
+    """Download URL of a model file: Hugging Face, or the spec's own URL template."""
+    if spec.get("url"):
+        return spec["url"].replace("{file}", fname)
+    return f"https://huggingface.co/{spec['repo']}/resolve/{spec['revision']}/{fname}"
+
+
 def fetch_model_files(spec, cache_dir, offline=False):
     d = os.path.join(cache_dir, spec["repo"].replace("/", "__"), spec["revision"])
-    os.makedirs(d, exist_ok=True)
     out = {}
     for fname in MODEL_FILES:
-        path = os.path.join(d, fname)
         expected = spec["files"][fname]
         data = None
+        # a model shipped in this repository (models/...) is read from the checkout
+        if spec.get("path"):
+            local = os.path.join(os.path.dirname(os.path.abspath(__file__)), spec["path"], fname)
+            if os.path.exists(local):
+                with open(local, "rb") as fh:
+                    data = fh.read()
+                if sha256_hex(data) != expected:
+                    data = None
+            if data is not None:
+                out[fname] = data
+                continue
+        path = os.path.join(d, fname)
         if os.path.exists(path):
             with open(path, "rb") as fh:
                 data = fh.read()
@@ -2549,7 +2589,8 @@ def fetch_model_files(spec, cache_dir, offline=False):
         if data is None:
             if offline:
                 raise RuntimeError(f"{spec['repo']}/{fname} not in cache and --offline given")
-            url = f"https://huggingface.co/{spec['repo']}/resolve/{spec['revision']}/{fname}"
+            os.makedirs(d, exist_ok=True)
+            url = model_file_url(spec, fname)
             print(f"downloading {url}", file=sys.stderr)
             req = urllib.request.Request(url, headers={"User-Agent": "bib2boolsearch/" + VERSION})
             with urllib.request.urlopen(req, timeout=300) as r:
@@ -2615,8 +2656,9 @@ def main(argv=None):
     ap.add_argument("inputs", nargs="+", help=".bib files (BibTeX or BibLaTeX)")
     ap.add_argument("-o", "--report", help="write the JSON report here")
     ap.add_argument("--format", default="generic", choices=DIALECTS, help="query dialect printed to stdout")
-    ap.add_argument("--models", default=",".join(m["name"] for m in MODEL_REGISTRY),
-                    help="comma-separated models (science,biomed,general) or 'none'")
+    ap.add_argument("--models", default=",".join(DEFAULT_MODELS),
+                    help=f"comma-separated models ({','.join(m['name'] for m in MODEL_REGISTRY)}) or 'none'; "
+                         f"default {','.join(DEFAULT_MODELS)}")
     ap.add_argument("--model-dir", action="append", default=[], metavar="NAME=DIR",
                     help="load a model from a local directory (tokenizer.json + model.safetensors)")
     ap.add_argument("--cache-dir", default=default_cache_dir())

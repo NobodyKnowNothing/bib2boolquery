@@ -5,6 +5,7 @@ const MODEL_INFO = {
   science: { title: "Scientific", desc: "potion-science-8M – distilled on arXiv + PubMed text" },
   biomed: { title: "Biomedical", desc: "pubmedbert-base-embeddings-8M – PubMedBERT distilled" },
   general: { title: "General-purpose", desc: "potion-base-8M – general English" },
+  scholar: { title: "All fields", desc: "scholar – trained for bib2boolsearch on 195k OpenAlex abstracts from every field: sciences, medicine, social sciences, humanities, law, complex systems" },
 };
 
 const PARAM_HELP = {
@@ -113,7 +114,7 @@ const state = {
   params: {},
   inputs: [], // {name, text, entries}
   modelStatus: {},
-  selected: new Set(["science", "biomed", "general"]),
+  selected: new Set(), // filled with the registry's default models
   local: {}, // name -> {tokenizer: File, model: File}
   result: null, // {report, reportText, bib, zotero_js, inputs, models, params}
   terms: null, // current (possibly edited) OR-blocks
@@ -209,7 +210,7 @@ function renderModels() {
       const st = state.modelStatus[m.name] || {};
       const local = state.local[m.name];
       const hasLocal = local && local.tokenizer && local.model;
-      let label = "downloads ≈30 MB from huggingface.co";
+      let label = m.path ? "downloads ≈40 MB from this site" : "downloads ≈30 MB from huggingface.co";
       let cls = "muted";
       if (st.loaded) {
         label = "loaded";
@@ -232,7 +233,9 @@ function renderModels() {
         h("div", {},
           h("div", { class: "title" }, info.title, " ", h("span", { class: "muted small" }, `(${m.name})`)),
           h("div", { class: "desc" }, info.desc),
-          h("div", { class: "desc" }, h("a", { href: `https://huggingface.co/${m.repo}/tree/${m.revision}`, target: "_blank", rel: "noopener" }, `${m.repo}@${m.revision.slice(0, 7)}`), ` · ${m.license}`),
+          h("div", { class: "desc" }, m.path
+            ? h("a", { href: `https://github.com/${m.repo}/tree/main/${m.path}`, target: "_blank", rel: "noopener" }, `${m.repo}/${m.path}`)
+            : h("a", { href: `https://huggingface.co/${m.repo}/tree/${m.revision}`, target: "_blank", rel: "noopener" }, `${m.repo}@${m.revision.slice(0, 7)}`), ` · ${m.license}`),
           h("div", { class: "state" }, h("span", { class: cls }, label))));
     })
   );
@@ -594,6 +597,7 @@ async function main() {
   try {
     const ready = await call({ type: "init" });
     state.registry = ready.registry;
+    state.selected = new Set(ready.registry.filter((m) => m.default).map((m) => m.name));
     state.defaults = ready.params;
     state.params = { ...ready.params };
     $("#version").textContent = `v${ready.version}`;

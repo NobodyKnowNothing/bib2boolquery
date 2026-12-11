@@ -56,7 +56,7 @@
   <section class="card" id="step-models" aria-labelledby="h-models">
     <h2 id="h-models"><span class="num">2</span>Embedding models</h2>
     <p class="muted">An ensemble of static (Model2Vec) embedding models, pinned to exact revisions and verified by SHA-256.
-      Each is downloaded once from Hugging Face (about 30 MB) and cached in this browser. Untick all to use co-occurrence only.</p>
+      Each is downloaded once (about 30–40 MB: <code>scholar</code> from this site, the others from Hugging Face) and cached in this browser. Untick all to use co-occurrence only.</p>
     <div id="models" class="models"></div>
     <details class="local">
       <summary>Use local model files instead of downloading</summary>
@@ -145,8 +145,9 @@
 
 <footer class="wrap foot muted small">
   <a href="https://github.com/nobodyknownothing/bib2boolsearch">bib2boolsearch on GitHub</a>.
-  Models: potion-science-8M and potion-base-8M (MinishLab, MIT), pubmedbert-base-embeddings-8M (NeuML, Apache-2.0),
-  fetched from huggingface.co only when selected. Your seed files are never uploaded.
+  Models: scholar (trained for this project from BAAI/bge-base-en-v1.5 on OpenAlex abstracts, MIT),
+  potion-science-8M and potion-base-8M (MinishLab, MIT), pubmedbert-base-embeddings-8M (NeuML, Apache-2.0),
+  fetched only when selected. Your seed files are never uploaded.
 </footer>
 </body>
 </html>
