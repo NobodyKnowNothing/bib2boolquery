@@ -278,5 +278,42 @@ class TestPipeline(unittest.TestCase):
         self.assertEqual(r["verification"]["matched"], 0)
 
 
+class TestSpecificity(unittest.TestCase):
+    def test_helpers_and_adjectives(self):
+        self.assertEqual(B._log2_approx(0.5), 0.0)
+        self.assertEqual(B._log2_approx(1.0), 0.0)
+        self.assertEqual(B._log2_approx(2.0), 1.0)
+        self.assertEqual(B._log2_approx(8.0), 3.0)
+        self.assertEqual(B._log2_approx(1024.0), 10.0)
+        self.assertEqual(B._word_rank("anything", []), 30000)
+        self.assertEqual(B._term_prev(["llm"], "LLM", []), 200.0 / 30200.0)
+        import tempfile
+        with tempfile.TemporaryDirectory() as empty_cache:
+            (m,) = B.load_models(["scholar"], empty_cache, offline=True)
+        # frequent English words rank much lower than domain terms
+        self.assertLess(B._word_rank("high", [m]), 1000)
+        self.assertEqual(B._word_rank("gentrification", [m]), 30000)
+        self.assertGreater(B._term_prev(["high"], "high", [m]), 0.1)
+        self.assertLess(B._term_prev(["gentrification"], "gentrification", [m]), 0.01)
+        # stopword-like adjectives are excluded as single words, but multi-word phrases stay
+        bib = (
+            "@article{a, title={High school students and fixed mindsets}, "
+            "abstract={Greater gains in school performance with incremental mindsets.}}\n"
+            "@article{b, title={High school outcomes and malleable mindsets}, "
+            "abstract={Larger effects in school performance with incremental mindsets.}}\n"
+            "@article{c, title={High school engagement and growth mindsets}, "
+            "abstract={Greater motivation and school performance with incremental mindsets.}}\n"
+            "@article{d, title={High school motivation and incremental mindsets}, "
+            "abstract={High achievement and school performance with malleable mindsets.}}\n"
+        )
+        rep, _, _ = B.run_pipeline([("s.bib", bib)], [m])
+        cand_terms = {c["term"] for c in rep["candidates"]}
+        self.assertNotIn("high", cand_terms)
+        self.assertNotIn("greater", cand_terms)
+        self.assertIn("high school", cand_terms)
+        q_terms = {t for b in rep["blocks"] for t in b["terms"]}
+        self.assertFalse(q_terms & {"high", "greater", "large", "larger"})
+
+
 if __name__ == "__main__":
     unittest.main()

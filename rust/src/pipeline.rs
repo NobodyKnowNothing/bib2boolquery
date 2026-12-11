@@ -6,7 +6,7 @@ use crate::extract::{
     extract_candidates, find_acronyms, find_hyponyms, free_hits, is_stop, merge_acronyms, Hit, Norms,
 };
 use crate::hdbscan::hdbscan;
-use crate::model::{dot, fsum, is_rare_word, quantize_unit, sha256_hex, StaticModel, QSCALE, QSCALE2};
+use crate::model::{dot, fsum, is_rare_word, log2_approx, quantize_unit, sha256_hex, term_prev, StaticModel, QSCALE, QSCALE2};
 use crate::pyjson::dumps_indent;
 use crate::text::{analyze_str, build_index, find_all, s_stem, Doc};
 use crate::unicode::{is_upper_char, lower_str};
@@ -706,56 +706,95 @@ pub fn run_pipeline(inputs: &[(String, String)], models: &mut [StaticModel], p: 
             group_of[i] = c as i64;
         }
     }
+    #[derive(Clone)]
+    struct BitSet {
+        words: Vec<u64>,
+    }
+    impl BitSet {
+        fn from_docs(docs_set: &BTreeSet<usize>, big_n: usize) -> Self {
+            let mut words = vec![0u64; (big_n + 63) / 64];
+            for &d in docs_set {
+                words[d >> 6] |= 1u64 << (d & 63);
+            }
+            BitSet { words }
+        }
+        fn and(&self, other: &Self) -> Self {
+            BitSet {
+                words: self.words.iter().zip(other.words.iter()).map(|(a, b)| a & b).collect(),
+            }
+        }
+        fn count(&self) -> usize {
+            self.words.iter().map(|w| w.count_ones() as usize).sum()
+        }
+    }
+
     // hyponyms attested in >= min_df seeds
     let mut link_docs: BTreeMap<(usize, usize), Vec<usize>> = BTreeMap::new();
     for &(x, y, d) in &hyponyms {
         link_docs.entry((x, y)).or_default().push(d);
     }
-    let mut hypo_add: Vec<BTreeMap<usize, (usize, usize, usize)>> = vec![BTreeMap::new(); ncl];
-    for (&(x, y), ds) in &link_docs {
-        let ds: Vec<usize> = ds.iter().copied().collect::<BTreeSet<_>>().into_iter().collect();
-        if ds.len() < min_df {
-            continue;
-        }
-        let cx = group_of[x];
-        if cx < 0 {
-            continue;
-        }
-        let cy = group_of[y];
-        if cy == cx {
-            continue;
-        }
-        let ts: Vec<usize> = if cy >= 0 { gated[cy as usize].clone() } else { vec![y] };
-        for t in ts {
-            let cxu = cx as usize;
-            if !hypo_add[cxu].contains_key(&t) && group_of[t] != cx {
-                hypo_add[cxu].insert(t, (x, y, ds[0]));
+    let collect_hypos =
+        |hyper_set: &BTreeSet<usize>, own_c: usize, own_gated: &[usize]| -> BTreeMap<usize, (usize, usize, usize)> {
+            let mut out: BTreeMap<usize, (usize, usize, usize)> = BTreeMap::new();
+            let own_set: BTreeSet<usize> = own_gated.iter().copied().collect();
+            for (&(x, y), ds) in &link_docs {
+                let ds: Vec<usize> = ds.iter().copied().collect::<BTreeSet<_>>().into_iter().collect();
+                if ds.len() < min_df || !hyper_set.contains(&x) {
+                    continue;
+                }
+                let cy = group_of[y];
+                if cy == own_c as i64 {
+                    continue;
+                }
+                let ts: Vec<usize> = if cy >= 0 { gated[cy as usize].clone() } else { vec![y] };
+                for t in ts {
+                    if !out.contains_key(&t) && !own_set.contains(&t) && group_of[t] != own_c as i64 {
+                        out.insert(t, (x, y, ds[0]));
+                    }
+                }
+            }
+            out
+        };
+
+    let node_p: Vec<f64> = (0..n).map(|i| term_prev(&vlists[i][0].0, &displays[i], models)).collect();
+    let node_norms: Vec<Vec<Norms>> = (0..n).map(|i| vlists[i].iter().map(|v| v.0.clone()).collect()).collect();
+
+    let minimal_terms = |node_list: &[usize]| -> Vec<Norms> {
+        let vs: BTreeSet<Norms> = node_list.iter().flat_map(|&i| vlists[i].iter().map(|v| v.0.clone())).collect();
+        let vs: Vec<Norms> = vs.into_iter().collect();
+        vs.iter().filter(|x| !vs.iter().any(|y| contains_seq(x, y))).cloned().collect()
+    };
+    let block_prev = |node_list: &[usize]| -> f64 {
+        let min_vs = minimal_terms(node_list);
+        let mut norm_disp: HashMap<&Norms, &str> = HashMap::new();
+        for &i in node_list {
+            for (nm, dp, _) in &vlists[i] {
+                norm_disp.entry(nm).or_insert(dp.as_str());
             }
         }
-    }
-    let base_nodes: Vec<Vec<usize>> = (0..ncl)
-        .map(|c| {
-            let mut s: BTreeSet<usize> = gated[c].iter().copied().collect();
-            s.extend(hypo_add[c].keys().copied());
-            s.into_iter().collect()
-        })
-        .collect();
+        let vals: Vec<f64> = min_vs.iter().map(|nm| term_prev(nm, norm_disp[nm], models)).collect();
+        let s = fsum(&vals);
+        if s > 1.0 {
+            1.0
+        } else {
+            s
+        }
+    };
 
-    // seed-repair expansion of every candidate block
+    // seed-repair expansion of a candidate block, guarding against plain common
+    // words diluting a specific core or subsuming a longer base phrase
     let repair_t = p.f("repair_threshold");
-    let mut cand_nodes: Vec<Vec<usize>> = Vec::with_capacity(ncl);
-    let mut repaired: Vec<HashSet<usize>> = Vec::with_capacity(ncl);
-    for c in 0..ncl {
-        let node_list = &base_nodes[c];
-        let a = anchors[c];
-        let mut inb: BTreeSet<usize> = node_list.iter().copied().collect();
+    let expand_block = |base_nl: &[usize], a_c: usize, gated_c: &[usize]| -> (Vec<usize>, Vec<usize>) {
+        let mut inb: BTreeSet<usize> = base_nl.iter().copied().collect();
         let mut covered: HashSet<usize> = HashSet::new();
-        for &i in node_list {
+        for &i in base_nl {
             covered.extend(node_docs[i].iter().copied());
         }
+        let base_norms: Vec<&Norms> = base_nl.iter().flat_map(|&i| vlists[i].iter().map(|v| &v.0)).collect();
+        let base_p = block_prev(base_nl);
         let mut maxf = vec![0.0f64; n];
         for t in 0..n {
-            for &i in &gated[c] {
+            for &i in gated_c {
                 if ff[t][i] > maxf[t] {
                     maxf[t] = ff[t][i];
                 }
@@ -769,7 +808,15 @@ pub fn run_pipeline(inputs: &[(String, String)], models: &mut [StaticModel], p: 
                 if inb.contains(&t) || maxf[t] < repair_t {
                     continue;
                 }
-                if !specific[t] && ff[t][a] < repair_t {
+                if !specific[t] && ff[t][a_c] < repair_t {
+                    continue;
+                }
+                if !specific[t] || ff[t][a_c] == 0.0 {
+                    if base_norms.iter().any(|bn| node_norms[t].iter().any(|tn| contains_seq(bn, tn))) {
+                        continue;
+                    }
+                }
+                if !specific[t] && node_p[t] > (1.5 * base_p).max(0.03) {
                     continue;
                 }
                 let gain = node_docs[t].iter().filter(|d| !covered.contains(d)).count();
@@ -802,9 +849,9 @@ pub fn run_pipeline(inputs: &[(String, String)], models: &mut [StaticModel], p: 
                 }
             }
         }
-        cand_nodes.push(inb.into_iter().collect());
-        repaired.push(added.into_iter().collect());
-    }
+        (inb.into_iter().collect(), added)
+    };
+
     let cover = |list: &[usize]| -> BTreeSet<usize> {
         let mut s = BTreeSet::new();
         for &i in list {
@@ -819,9 +866,103 @@ pub fn run_pipeline(inputs: &[(String, String)], models: &mut [StaticModel], p: 
         }
         s
     };
-    let cov: Vec<BTreeSet<usize>> = cand_nodes.iter().map(|m| cover(m)).collect();
-    let cov_free: Vec<BTreeSet<usize>> = cand_nodes.iter().map(|m| cover_free(m)).collect();
-    let base_free: Vec<BTreeSet<usize>> = base_nodes.iter().map(|m| cover_free(m)).collect();
+
+    struct CandBlock {
+        parent: usize,
+        nodes: Vec<usize>,
+        node_set: HashSet<usize>,
+        repaired: HashSet<usize>,
+        hypo_add: BTreeMap<usize, (usize, usize, usize)>,
+        gated: Vec<usize>,
+        cov_cnt: usize,
+        free_cnt: usize,
+        cov_mask: BitSet,
+        free_mask: BitSet,
+        min_terms: Vec<Norms>,
+        prev: f64,
+    }
+
+    let nf = big_n as f64;
+    let mbc = p.f("min_block_coverage");
+    let mut full_cov: Vec<usize> = Vec::with_capacity(ncl);
+    let mut cands: Vec<CandBlock> = Vec::new();
+    for c in 0..ncl {
+        let gated_set: BTreeSet<usize> = gated[c].iter().copied().collect();
+        let hypo_full = collect_hypos(&gated_set, c, &gated[c]);
+        let mut base_full_set: BTreeSet<usize> = gated[c].iter().copied().collect();
+        base_full_set.extend(hypo_full.keys().copied());
+        let base_full: Vec<usize> = base_full_set.into_iter().collect();
+        let (nodes_full, added_full) = expand_block(&base_full, anchors[c], &gated[c]);
+        let cov_full = cover(&nodes_full);
+        full_cov.push(cov_full.len());
+        let min_full = minimal_terms(&nodes_full);
+        if big_n > 0 && (cov_full.len() as f64 / nf) >= mbc {
+            let cf_full = cover_free(&nodes_full);
+            let prev = block_prev(&nodes_full);
+            cands.push(CandBlock {
+                parent: c,
+                node_set: nodes_full.iter().copied().collect(),
+                nodes: nodes_full,
+                repaired: added_full.into_iter().collect(),
+                hypo_add: hypo_full,
+                gated: gated[c].clone(),
+                cov_cnt: cov_full.len(),
+                free_cnt: cf_full.len(),
+                cov_mask: BitSet::from_docs(&cov_full, big_n),
+                free_mask: BitSet::from_docs(&cf_full, big_n),
+                min_terms: min_full.clone(),
+                prev,
+            });
+        }
+
+        // if the cluster mixes very common single words with narrower terms, also
+        // evaluate a specific sub-block without the broad single words
+        let broad: HashSet<usize> = gated[c]
+            .iter()
+            .copied()
+            .filter(|&i| !specific[i] && vlists[i][0].0.len() == 1 && node_p[i] > 0.05)
+            .collect();
+        let narrow: Vec<usize> = gated[c].iter().copied().filter(|i| !broad.contains(i)).collect();
+        if !broad.is_empty() && !narrow.is_empty() {
+            let mut ns = narrow.clone();
+            ns.sort_by(|&a, &b| {
+                free_docs[b].len().cmp(&free_docs[a].len()).then_with(|| df[b].cmp(&df[a])).then_with(|| a.cmp(&b))
+            });
+            let a_sub = ns[0];
+            let gated_sub: Vec<usize> = narrow
+                .iter()
+                .copied()
+                .filter(|&i| i == a_sub || ff[i][a_sub] >= p.f("anchor_threshold"))
+                .collect();
+            let gated_sub_set: BTreeSet<usize> = gated_sub.iter().copied().collect();
+            let hypo_sub = collect_hypos(&gated_sub_set, c, &gated[c]);
+            let mut base_sub_set: BTreeSet<usize> = gated_sub.iter().copied().collect();
+            base_sub_set.extend(hypo_sub.keys().copied());
+            let base_sub: Vec<usize> = base_sub_set.into_iter().collect();
+            let (nodes_sub, added_sub) = expand_block(&base_sub, a_sub, &gated_sub);
+            let cov_sub = cover(&nodes_sub);
+            let min_sub = minimal_terms(&nodes_sub);
+            if big_n > 0 && (cov_sub.len() as f64 / nf) >= mbc && min_sub != min_full {
+                let cf_sub = cover_free(&nodes_sub);
+                let prev = block_prev(&nodes_sub);
+                cands.push(CandBlock {
+                    parent: c,
+                    node_set: nodes_sub.iter().copied().collect(),
+                    nodes: nodes_sub,
+                    repaired: added_sub.into_iter().collect(),
+                    hypo_add: hypo_sub,
+                    gated: gated_sub,
+                    cov_cnt: cov_sub.len(),
+                    free_cnt: cf_sub.len(),
+                    cov_mask: BitSet::from_docs(&cov_sub, big_n),
+                    free_mask: BitSet::from_docs(&cf_sub, big_n),
+                    min_terms: min_sub,
+                    prev,
+                });
+            }
+        }
+    }
+
     let cents: Vec<Vec<Vec<i64>>> = (0..ncl)
         .map(|c| {
             vectors
@@ -850,17 +991,9 @@ pub fn run_pipeline(inputs: &[(String, String)], models: &mut [StaticModel], p: 
         }
         s / nmod as f64
     };
-    let minimal: Vec<Vec<Norms>> = cand_nodes
-        .iter()
-        .map(|list| {
-            let vs: BTreeSet<Norms> = list.iter().flat_map(|&i| vlists[i].iter().map(|v| v.0.clone())).collect();
-            let vs: Vec<Norms> = vs.into_iter().collect();
-            vs.iter().filter(|x| !vs.iter().any(|y| contains_seq(x, y))).cloned().collect()
-        })
-        .collect();
-    let lexically_nested = |a: usize, b: usize| -> bool {
-        for x in &minimal[a] {
-            for y in &minimal[b] {
+    let lexically_nested_cands = |ca: &CandBlock, cb: &CandBlock| -> bool {
+        for x in &ca.min_terms {
+            for y in &cb.min_terms {
                 if x == y || contains_seq(x, y) || contains_seq(y, x) {
                     return true;
                 }
@@ -872,53 +1005,172 @@ pub fn run_pipeline(inputs: &[(String, String)], models: &mut [StaticModel], p: 
     // ---- 6. block selection -------------------------------------------------
     let all_docs: BTreeSet<usize> = (0..big_n).collect();
     let mut selected: Vec<usize> = Vec::new();
-    let mut current = all_docs.clone();
-    let mut current_free = all_docs.clone();
-    let nf = big_n as f64;
-    while selected.len() < p.i("max_blocks") && big_n > 0 {
-        let mut best: Option<usize> = None;
-        let mut best_key: Option<(usize, usize, usize, usize, i64)> = None;
-        for c in 0..ncl {
-            if selected.contains(&c) {
-                continue;
-            }
-            if (cov[c].len() as f64 / nf) < p.f("min_block_coverage") {
-                continue;
-            }
-            let mut clash = false;
-            for &s2 in &selected {
-                let inter = cand_nodes[c].iter().any(|x| cand_nodes[s2].contains(x));
-                if inter || cluster_sim(c, s2) > p.f("max_block_similarity") || lexically_nested(c, s2) {
-                    clash = true;
-                    break;
+    if big_n > 0 && !cands.is_empty() {
+        let tr = p.f("target_recall");
+        let min_joint_recall = tr.min(mbc.max(0.6 * tr));
+        let t2_score = |cc: usize, prod_p: f64| -> f64 {
+            let r_cov = cc as f64 / nf;
+            let sp = log2_approx(1.0 / if prod_p > 1e-12 { prod_p } else { 1e-12 });
+            (r_cov * r_cov) * (sp / (sp + 8.0))
+        };
+        let mut single_t2: Vec<(f64, usize, usize)> = cands
+            .iter()
+            .enumerate()
+            .map(|(idx, cd)| (t2_score(cd.cov_cnt, cd.prev), cd.free_cnt, idx))
+            .collect();
+        single_t2.sort_by(|a, b| fcmp(b.0, a.0).then_with(|| b.1.cmp(&a.1)).then_with(|| a.2.cmp(&b.2)));
+        let mut by_free: Vec<usize> = (0..cands.len()).collect();
+        by_free.sort_by(|&a, &b| {
+            cands[b].free_cnt.cmp(&cands[a].free_cnt).then_with(|| cands[b].cov_cnt.cmp(&cands[a].cov_cnt)).then_with(|| a.cmp(&b))
+        });
+        let mut by_cov: Vec<usize> = (0..cands.len()).collect();
+        by_cov.sort_by(|&a, &b| {
+            cands[b].cov_cnt.cmp(&cands[a].cov_cnt).then_with(|| cands[b].free_cnt.cmp(&cands[a].free_cnt)).then_with(|| a.cmp(&b))
+        });
+        let mut pool_set: BTreeSet<usize> = BTreeSet::new();
+        for &(_, _, idx) in single_t2.iter().take(30) {
+            pool_set.insert(idx);
+        }
+        for &idx in by_free.iter().take(15) {
+            pool_set.insert(idx);
+        }
+        for &idx in by_cov.iter().take(15) {
+            pool_set.insert(idx);
+        }
+        let pool_ids: Vec<usize> = pool_set.into_iter().collect();
+        let pool: Vec<&CandBlock> = pool_ids.iter().map(|&idx| &cands[idx]).collect();
+        let m = pool.len();
+
+        let mut compat = vec![vec![false; m]; m];
+        let max_sim = p.f("max_block_similarity");
+        for i in 0..m {
+            let ci = pool[i];
+            for j in (i + 1)..m {
+                let cj = pool[j];
+                if ci.parent == cj.parent {
+                    continue;
+                }
+                if ci.node_set.iter().any(|x| cj.node_set.contains(x)) {
+                    continue;
+                }
+                if cluster_sim(ci.parent, cj.parent) > max_sim {
+                    continue;
+                }
+                if !lexically_nested_cands(ci, cj) {
+                    compat[i][j] = true;
+                    compat[j][i] = true;
                 }
             }
-            if clash {
-                continue;
+        }
+        let single_map: Vec<f64> = pool.iter().map(|cd| t2_score(cd.cov_cnt, cd.prev)).collect();
+
+        #[derive(Clone)]
+        struct SelKey {
+            sc: f64,
+            neg_pp: f64,
+            cc: usize,
+            tie: Vec<i64>,
+        }
+        fn cmp_key(a: &SelKey, b: &SelKey) -> Ordering {
+            fcmp(a.sc, b.sc)
+                .then_with(|| fcmp(a.neg_pp, b.neg_pp))
+                .then_with(|| a.cc.cmp(&b.cc))
+                .then_with(|| a.tie.cmp(&b.tie))
+        }
+        struct BestPick {
+            idxs: Vec<usize>,
+            key: SelKey,
+        }
+        struct SearchCtx<'a> {
+            pool: &'a [&'a CandBlock],
+            compat: &'a [Vec<bool>],
+            m: usize,
+            max_b: usize,
+            nf: f64,
+            tr: f64,
+            min_joint_recall: f64,
+            best_t1: Option<BestPick>,
+            best_t2: Option<BestPick>,
+            best_fb: Option<BestPick>,
+        }
+        fn consider(ctx: &mut SearchCtx, idxs: &[usize], cc: usize, fc: usize, pp: f64) {
+            let r_cov = cc as f64 / ctx.nf;
+            let r_free = fc as f64 / ctx.nf;
+            let sp = log2_approx(1.0 / if pp > 1e-12 { pp } else { 1e-12 });
+            let tie: Vec<i64> = idxs.iter().map(|&x| -(x as i64)).collect();
+            if r_cov >= ctx.tr && sp >= 4.0 {
+                let k1 = SelKey { sc: (0.5 + 0.5 * r_free) * sp, neg_pp: -pp, cc, tie: tie.clone() };
+                if ctx.best_t1.as_ref().map_or(true, |b| cmp_key(&k1, &b.key) == Ordering::Greater) {
+                    ctx.best_t1 = Some(BestPick { idxs: idxs.to_vec(), key: k1 });
+                }
             }
-            let joint = current.intersection(&cov[c]).count();
-            if !selected.is_empty() && (joint as f64 / nf) < p.f("target_recall") {
-                continue;
+            let sc2 = (r_cov * r_cov) * (sp / (sp + 8.0));
+            let k2 = SelKey { sc: sc2, neg_pp: -pp, cc, tie };
+            if r_cov >= ctx.min_joint_recall {
+                if ctx.best_t2.as_ref().map_or(true, |b| cmp_key(&k2, &b.key) == Ordering::Greater) {
+                    ctx.best_t2 = Some(BestPick { idxs: idxs.to_vec(), key: k2.clone() });
+                }
             }
-            let key = (
-                current_free.intersection(&cov_free[c]).count() + current_free.intersection(&base_free[c]).count(),
-                cov_free[c].len(),
-                cov[c].len(),
-                core_members[c].len(),
-                -(c as i64),
-            );
-            if best_key.map_or(true, |bk| key > bk) {
-                best = Some(c);
-                best_key = Some(key);
+            if idxs.len() == 1 {
+                if ctx.best_fb.as_ref().map_or(true, |b| cmp_key(&k2, &b.key) == Ordering::Greater) {
+                    ctx.best_fb = Some(BestPick { idxs: idxs.to_vec(), key: k2 });
+                }
             }
         }
-        match best {
-            None => break,
-            Some(b) => {
-                selected.push(b);
-                current = current.intersection(&cov[b]).copied().collect();
-                current_free = current_free.intersection(&cov_free[b]).copied().collect();
+        fn search(ctx: &mut SearchCtx, start_idx: usize, chosen: &mut Vec<usize>, cm: Option<&BitSet>, fm: Option<&BitSet>, pp: f64) {
+            for idx in start_idx..ctx.m {
+                if chosen.iter().any(|&prev| !ctx.compat[prev][idx]) {
+                    continue;
+                }
+                let cd = ctx.pool[idx];
+                let cm_new = match cm {
+                    None => cd.cov_mask.clone(),
+                    Some(prev_cm) => prev_cm.and(&cd.cov_mask),
+                };
+                let cc_new = cm_new.count();
+                let r_new = cc_new as f64 / ctx.nf;
+                if !chosen.is_empty() && r_new < ctx.min_joint_recall && r_new < ctx.tr {
+                    continue;
+                }
+                let fm_new = match fm {
+                    None => cd.free_mask.clone(),
+                    Some(prev_fm) => prev_fm.and(&cd.free_mask),
+                };
+                let fc_new = fm_new.count();
+                let pp_new = if chosen.is_empty() { cd.prev } else { pp * cd.prev };
+                chosen.push(idx);
+                consider(ctx, chosen, cc_new, fc_new, pp_new);
+                if chosen.len() < ctx.max_b && (r_new >= ctx.min_joint_recall || r_new >= ctx.tr) {
+                    search(ctx, idx + 1, chosen, Some(&cm_new), Some(&fm_new), pp_new);
+                }
+                chosen.pop();
             }
+        }
+
+        let mut ctx = SearchCtx {
+            pool: &pool,
+            compat: &compat,
+            m,
+            max_b: p.i("max_blocks"),
+            nf,
+            tr,
+            min_joint_recall,
+            best_t1: None,
+            best_t2: None,
+            best_fb: None,
+        };
+        let mut chosen_buf = Vec::new();
+        search(&mut ctx, 0, &mut chosen_buf, None, None, 1.0);
+        let chosen_pool = ctx.best_t1.or(ctx.best_t2).or(ctx.best_fb).map(|b| b.idxs);
+        if let Some(mut ordered) = chosen_pool {
+            ordered.sort_by(|&a, &b| {
+                pool[b]
+                    .free_cnt
+                    .cmp(&pool[a].free_cnt)
+                    .then_with(|| fcmp(single_map[b], single_map[a]))
+                    .then_with(|| a.cmp(&b))
+            });
+            selected = ordered.into_iter().map(|idx| pool_ids[idx]).collect();
         }
     }
 
@@ -926,15 +1178,17 @@ pub fn run_pipeline(inputs: &[(String, String)], models: &mut [StaticModel], p: 
     let mut block_nodes: Vec<Vec<usize>> = Vec::new();
     let mut provenance: HashMap<usize, &'static str> = HashMap::new();
     let mut hypo_evidence: HashMap<usize, Value> = HashMap::new();
-    for (b, &c) in selected.iter().enumerate() {
-        block_nodes.push(cand_nodes[c].clone());
-        for &i in &cand_nodes[c] {
+    for (b, &ci) in selected.iter().enumerate() {
+        let cd = &cands[ci];
+        let c = cd.parent;
+        block_nodes.push(cd.nodes.clone());
+        for &i in &cd.nodes {
             in_block.insert(i, b);
-            if repaired[c].contains(&i) {
+            if cd.repaired.contains(&i) {
                 provenance.insert(i, "repair");
-            } else if hypo_add[c].contains_key(&i) && labels[i] != c as i64 && attached.get(&i) != Some(&c) {
+            } else if cd.hypo_add.contains_key(&i) && labels[i] != c as i64 && attached.get(&i) != Some(&c) {
                 provenance.insert(i, "hyponym");
-                let (x, y, d) = hypo_add[c][&i];
+                let (x, y, d) = cd.hypo_add[&i];
                 hypo_evidence
                     .insert(i, json!({"hypernym": displays[x], "hyponym": displays[y], "key": docs[d].key}));
             } else {
@@ -972,7 +1226,7 @@ pub fn run_pipeline(inputs: &[(String, String)], models: &mut [StaticModel], p: 
                 Some(s) => pruned.push(json!({"term": disp, "subsumed_by": s})),
             }
         }
-        let c = selected[b];
+        let c = cands[selected[b]].parent;
         let bc = cover(&block_nodes[b]);
         let missing: BTreeSet<usize> = all_docs.difference(&bc).copied().collect();
         let mut sugg: Vec<(usize, f64, usize, usize)> = Vec::new();
@@ -1063,21 +1317,38 @@ pub fn run_pipeline(inputs: &[(String, String)], models: &mut [StaticModel], p: 
     let tag_prefix = p.s("tag_prefix");
     let mut concepts: Vec<(String, Option<usize>, usize, Vec<usize>)> = Vec::new();
     let mut concept_of_cluster: HashMap<usize, usize> = HashMap::new();
-    let mut order_clusters: Vec<usize> = selected.clone();
-    order_clusters.extend((0..ncl).filter(|c| !selected.contains(c)));
+    let mut sel_by_cluster: HashMap<usize, usize> = HashMap::new();
+    for (b, &ci) in selected.iter().enumerate() {
+        sel_by_cluster.insert(cands[ci].parent, b);
+    }
+    let mut order_clusters: Vec<usize> = selected.iter().map(|&ci| cands[ci].parent).collect();
+    order_clusters.extend((0..ncl).filter(|c| !sel_by_cluster.contains_key(c)));
     let mut labels_of_block: Vec<String> = vec![String::new(); selected.len()];
     for &c in &order_clusters {
-        let group = &core_members[c];
-        let bpos = selected.iter().position(|&x| x == c);
-        if bpos.is_none() && (cov[c].len() < min_df || !group.iter().any(|&i| nodes[i].is_tag())) {
-            continue; // other clusters only when grounded in an author keyword
-        }
+        let bpos = sel_by_cluster.get(&c).copied();
+        let group: Vec<usize> = if let Some(b) = bpos {
+            let sel_node_set: HashSet<usize> = block_nodes[b].iter().copied().collect();
+            let g1: Vec<usize> = core_members[c].iter().copied().filter(|i| sel_node_set.contains(i)).collect();
+            if !g1.is_empty() {
+                g1
+            } else if !cands[selected[b]].gated.is_empty() {
+                cands[selected[b]].gated.clone()
+            } else {
+                core_members[c].clone()
+            }
+        } else {
+            let g = &core_members[c];
+            if full_cov[c] < min_df || !g.iter().any(|&i| nodes[i].is_tag()) {
+                continue; // other clusters only when grounded in an author keyword
+            }
+            g.clone()
+        };
         let mut g = group.clone();
         g.sort_by(|&a, &b| {
             (nodes[b].is_tag() as i32)
                 .cmp(&(nodes[a].is_tag() as i32))
                 .then_with(|| df[b].cmp(&df[a]))
-                .then_with(|| fcmp(centrality(b, group), centrality(a, group)))
+                .then_with(|| fcmp(centrality(b, &group), centrality(a, &group)))
                 .then_with(|| displays[a].cmp(&displays[b]))
                 .then_with(|| a.cmp(&b))
         });
@@ -1168,7 +1439,7 @@ pub fn run_pipeline(inputs: &[(String, String)], models: &mut [StaticModel], p: 
                 "id": c,
                 "terms": core_members[c].iter().map(|&i| displays[i].clone()).collect::<Vec<_>>(),
                 "attached": members[c].iter().filter(|i| attached.contains_key(i)).map(|&i| displays[i].clone()).collect::<Vec<_>>(),
-                "coverage": cov[c].len(),
+                "coverage": full_cov[c],
                 "stability": r6(cinfo[c].stability),
             })
         })

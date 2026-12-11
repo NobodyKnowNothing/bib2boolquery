@@ -487,6 +487,66 @@ pub fn is_rare_word(word: &str, models: &[StaticModel]) -> bool {
     false
 }
 
+/// Frequency-rank proxy of a word in the loaded models' general-English
+/// vocabularies (lower WordPiece ID = more common; absent from base_vocab -> 30000).
+pub fn word_rank(word: &str, models: &[StaticModel]) -> usize {
+    if models.is_empty() {
+        return 30000;
+    }
+    let mut best = 30000usize;
+    for m in models {
+        let base_the = *m.vocab.get("the").unwrap_or(&0);
+        if let Some(&i) = m.vocab.get(&m.normalize(word)) {
+            if i >= 0 && i < m.base_vocab {
+                let r = if i > base_the { (i - base_the) as usize } else { 0 };
+                if r < best {
+                    best = r;
+                }
+            }
+        }
+    }
+    best
+}
+
+pub fn word_prev(word: &str, models: &[StaticModel]) -> f64 {
+    200.0 / (word_rank(word, models) + 200) as f64
+}
+
+/// Estimated corpus prevalence proxy for a term (lower = more specific).
+pub fn term_prev(norms: &[String], display: &str, models: &[StaticModel]) -> f64 {
+    if norms.len() == 1 {
+        if display.chars().filter(|&c| crate::unicode::is_upper_char(c)).count() >= 2 {
+            return 200.0 / 30200.0;
+        }
+        return word_prev(&norms[0], models);
+    }
+    let mut ws: Vec<&str> = norms.iter().map(|s| s.as_str()).filter(|w| !crate::extract::is_stop(w)).collect();
+    if ws.is_empty() {
+        ws = norms.iter().map(|s| s.as_str()).collect();
+    }
+    let mut ps: Vec<f64> = ws.iter().map(|w| word_prev(w, models)).collect();
+    ps.sort_by(|a, b| a.partial_cmp(b).unwrap());
+    let mut p = ps[0];
+    for &pj in &ps[1..] {
+        p = p * (0.25 * pj.sqrt());
+    }
+    p
+}
+
+/// Deterministic, transcendental-free base-2 logarithm for x >= 1.0.
+pub fn log2_approx(x: f64) -> f64 {
+    if x <= 1.0 {
+        return 0.0;
+    }
+    let mut q = (x * 1024.0).floor() as u64;
+    if q < 1 {
+        q = 1;
+    }
+    let e = 63 - q.leading_zeros();
+    let pow2 = 1u64 << e;
+    (e as i32 - 10) as f64 + (q - pow2) as f64 / pow2 as f64
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -511,5 +571,16 @@ mod tests {
         assert_eq!(f16_to_f32(0xc000), -2.0);
         assert_eq!(f16_to_f32(0x0001), 5.960464477539063e-8);
         assert_eq!(f16_to_f32(0x7bff), 65504.0);
+    }
+
+    #[test]
+    fn specificity_helpers() {
+        assert_eq!(log2_approx(0.5), 0.0);
+        assert_eq!(log2_approx(1.0), 0.0);
+        assert_eq!(log2_approx(2.0), 1.0);
+        assert_eq!(log2_approx(8.0), 3.0);
+        assert_eq!(log2_approx(1024.0), 10.0);
+        assert_eq!(word_rank("anything", &[]), 30000);
+        assert_eq!(term_prev(&["llm".into()], "LLM", &[]), 200.0 / 30200.0);
     }
 }

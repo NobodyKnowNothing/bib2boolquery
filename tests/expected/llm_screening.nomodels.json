@@ -44,7 +44,7 @@
   "signals": [
     {
       "name": "cooc",
-      "gate": 0.008568
+      "gate": 0.008334
     }
   ],
   "acronyms": [
@@ -72,7 +72,7 @@
       "aliases": [],
       "df": 18,
       "tag": false,
-      "cluster": 30,
+      "cluster": 56,
       "block": 1,
       "neighbors": [
         {
@@ -84,7 +84,7 @@
         },
         {
           "term": "screening process of SRs",
-          "fused": 0.958333,
+          "fused": 0.916667,
           "ranks": {
             "cooc": 2
           }
@@ -121,7 +121,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 1,
+      "cluster": 2,
       "block": null,
       "neighbors": [
         {
@@ -182,14 +182,14 @@
         },
         {
           "term": "foundation",
-          "fused": 0.789744,
+          "fused": 0.766827,
           "ranks": {
-            "cooc": 5
+            "cooc": 6
           }
         },
         {
           "term": "biomedical",
-          "fused": 0.698413,
+          "fused": 0.716387,
           "ranks": {
             "cooc": 4
           }
@@ -260,17 +260,24 @@
       "block": null,
       "neighbors": [
         {
-          "term": "systematic review screening",
-          "fused": 0.775,
+          "term": "excel",
+          "fused": 0.698077,
           "ranks": {
-            "cooc": 1
+            "cooc": 3
           }
         },
         {
-          "term": "excel",
-          "fused": 0.747807,
+          "term": "user",
+          "fused": 0.698077,
           "ranks": {
-            "cooc": 2
+            "cooc": 10
+          }
+        },
+        {
+          "term": "large language models",
+          "fused": 0.682331,
+          "ranks": {
+            "cooc": 4
           }
         },
         {
@@ -278,13 +285,6 @@
           "fused": 0.672222,
           "ranks": {
             "cooc": 8
-          }
-        },
-        {
-          "term": "large language models",
-          "fused": 0.667857,
-          "ranks": {
-            "cooc": 4
           }
         },
         {
@@ -305,7 +305,7 @@
       "aliases": [],
       "df": 4,
       "tag": false,
-      "cluster": 58,
+      "cluster": 50,
       "block": null,
       "neighbors": [
         {
@@ -317,7 +317,7 @@
         },
         {
           "term": "LLM-human",
-          "fused": 0.88141,
+          "fused": 0.85119,
           "ranks": {
             "cooc": 2
           }
@@ -337,10 +337,10 @@
           }
         },
         {
-          "term": "primary",
-          "fused": 0.65614,
+          "term": "reviewers",
+          "fused": 0.649306,
           "ranks": {
-            "cooc": 5
+            "cooc": 6
           }
         }
       ]
@@ -404,7 +404,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 50,
+      "cluster": 63,
       "block": null,
       "neighbors": [
         {
@@ -457,38 +457,38 @@
       "block": null,
       "neighbors": [
         {
-          "term": "full",
-          "fused": 0.866667,
+          "term": "literature screening",
+          "fused": 0.805556,
           "ranks": {
             "cooc": 1
           }
         },
         {
-          "term": "literature screening",
-          "fused": 0.763889,
+          "term": "input",
+          "fused": 0.766827,
+          "ranks": {
+            "cooc": 3
+          }
+        },
+        {
+          "term": "feedback",
+          "fused": 0.747807,
           "ranks": {
             "cooc": 2
           }
         },
         {
-          "term": "input",
-          "fused": 0.716387,
+          "term": "validation",
+          "fused": 0.736607,
           "ranks": {
             "cooc": 4
           }
         },
         {
-          "term": "validation",
-          "fused": 0.710417,
+          "term": "title-abstract screening",
+          "fused": 0.366667,
           "ranks": {
             "cooc": 5
-          }
-        },
-        {
-          "term": "feedback",
-          "fused": 0.423077,
-          "ranks": {
-            "cooc": 3
           }
         }
       ]
@@ -502,21 +502,21 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 38,
+      "cluster": 44,
       "block": null,
       "neighbors": [
         {
           "term": "workflows",
-          "fused": 0.958333,
+          "fused": 1.0,
           "ranks": {
-            "cooc": 2
+            "cooc": 1
           }
         },
         {
           "term": "systematic review screening",
-          "fused": 0.823529,
+          "fused": 0.802083,
           "ranks": {
-            "cooc": 1
+            "cooc": 2
           }
         },
         {
@@ -527,17 +527,17 @@
           }
         },
         {
+          "term": "systematic reviews",
+          "fused": 0.667857,
+          "ranks": {
+            "cooc": 4
+          }
+        },
+        {
           "term": "agree",
           "fused": 0.667279,
           "ranks": {
             "cooc": 7
-          }
-        },
-        {
-          "term": "ensembles",
-          "fused": 0.649306,
-          "ranks": {
-            "cooc": 6
           }
         }
       ]
@@ -551,7 +551,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 66,
+      "cluster": 62,
       "block": null,
       "neighbors": [
         {
@@ -570,7 +570,7 @@
         },
         {
           "term": "screening phase",
-          "fused": 0.825,
+          "fused": 0.85119,
           "ranks": {
             "cooc": 2
           }
@@ -600,7 +600,7 @@
       "aliases": [],
       "df": 5,
       "tag": false,
-      "cluster": 50,
+      "cluster": 63,
       "block": null,
       "neighbors": [
         {
@@ -611,17 +611,17 @@
           }
         },
         {
+          "term": "title",
+          "fused": 0.88141,
+          "ranks": {
+            "cooc": 2
+          }
+        },
+        {
           "term": "systematic review tasks",
           "fused": 0.85119,
           "ranks": {
             "cooc": 4
-          }
-        },
-        {
-          "term": "title",
-          "fused": 0.85119,
-          "ranks": {
-            "cooc": 2
           }
         },
         {
@@ -649,7 +649,7 @@
       "aliases": [],
       "df": 6,
       "tag": false,
-      "cluster": 26,
+      "cluster": 31,
       "block": null,
       "neighbors": [
         {
@@ -711,9 +711,9 @@
         },
         {
           "term": "primary studies",
-          "fused": 0.789744,
+          "fused": 0.85119,
           "ranks": {
-            "cooc": 5
+            "cooc": 4
           }
         },
         {
@@ -725,16 +725,16 @@
         },
         {
           "term": "precision",
-          "fused": 0.759524,
+          "fused": 0.733333,
           "ranks": {
-            "cooc": 4
+            "cooc": 5
           }
         },
         {
           "term": "cost",
-          "fused": 0.746606,
+          "fused": 0.712551,
           "ranks": {
-            "cooc": 7
+            "cooc": 9
           }
         }
       ]
@@ -748,7 +748,7 @@
       "aliases": [],
       "df": 7,
       "tag": false,
-      "cluster": 43,
+      "cluster": 45,
       "block": null,
       "neighbors": [
         {
@@ -767,14 +767,7 @@
         },
         {
           "term": "SESR-eval",
-          "fused": 0.802083,
-          "ranks": {
-            "cooc": 6
-          }
-        },
-        {
-          "term": "stages",
-          "fused": 0.789744,
+          "fused": 0.825,
           "ranks": {
             "cooc": 5
           }
@@ -784,6 +777,13 @@
           "fused": 0.766827,
           "ranks": {
             "cooc": 3
+          }
+        },
+        {
+          "term": "stages",
+          "fused": 0.766827,
+          "ranks": {
+            "cooc": 6
           }
         }
       ]
@@ -797,7 +797,7 @@
       "aliases": [],
       "df": 3,
       "tag": false,
-      "cluster": 43,
+      "cluster": 45,
       "block": null,
       "neighbors": [
         {
@@ -871,10 +871,10 @@
           }
         },
         {
-          "term": "screening decisions",
-          "fused": 0.423077,
+          "term": "GPT-4o",
+          "fused": 0.641667,
           "ranks": {
-            "cooc": 3
+            "cooc": 5
           }
         }
       ]
@@ -892,10 +892,10 @@
       "block": null,
       "neighbors": [
         {
-          "term": "foundation",
+          "term": "conducting",
           "fused": 0.825,
           "ranks": {
-            "cooc": 5
+            "cooc": 2
           }
         },
         {
@@ -906,15 +906,15 @@
           }
         },
         {
-          "term": "screening process",
+          "term": "foundation",
           "fused": 0.802083,
           "ranks": {
-            "cooc": 2
+            "cooc": 6
           }
         },
         {
-          "term": "conducting",
-          "fused": 0.789744,
+          "term": "screening process",
+          "fused": 0.766827,
           "ranks": {
             "cooc": 3
           }
@@ -937,7 +937,7 @@
       "aliases": [],
       "df": 3,
       "tag": false,
-      "cluster": 60,
+      "cluster": 73,
       "block": null,
       "neighbors": [
         {
@@ -955,17 +955,17 @@
           }
         },
         {
+          "term": "despite",
+          "fused": 0.88141,
+          "ranks": {
+            "cooc": 3
+          }
+        },
+        {
           "term": "maintaining",
           "fused": 0.85119,
           "ranks": {
             "cooc": 4
-          }
-        },
-        {
-          "term": "despite",
-          "fused": 0.846154,
-          "ranks": {
-            "cooc": 3
           }
         }
       ]
@@ -979,7 +979,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 45,
+      "cluster": 52,
       "block": null,
       "neighbors": [
         {
@@ -1028,7 +1028,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 56,
+      "cluster": 66,
       "block": null,
       "neighbors": [
         {
@@ -1053,17 +1053,17 @@
           }
         },
         {
-          "term": "speed",
-          "fused": 0.61875,
+          "term": "decisions",
+          "fused": 0.629085,
           "ranks": {
-            "cooc": 10
+            "cooc": 7
           }
         },
         {
-          "term": "decisions",
-          "fused": 0.595029,
+          "term": "data extraction",
+          "fused": 0.61875,
           "ranks": {
-            "cooc": 8
+            "cooc": 6
           }
         }
       ]
@@ -1077,7 +1077,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 32,
+      "cluster": 40,
       "block": null,
       "neighbors": [
         {
@@ -1127,7 +1127,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 50,
+      "cluster": 63,
       "block": null,
       "neighbors": [
         {
@@ -1176,7 +1176,7 @@
       "aliases": [],
       "df": 4,
       "tag": false,
-      "cluster": 5,
+      "cluster": 7,
       "block": null,
       "neighbors": [
         {
@@ -1225,12 +1225,12 @@
       "aliases": [],
       "df": 3,
       "tag": false,
-      "cluster": 72,
-      "block": 2,
+      "cluster": 70,
+      "block": null,
       "neighbors": [
         {
           "term": "title",
-          "fused": 0.923077,
+          "fused": 0.958333,
           "ranks": {
             "cooc": 1
           }
@@ -1257,10 +1257,10 @@
           }
         },
         {
-          "term": "high-performance",
-          "fused": 0.710417,
+          "term": "combining",
+          "fused": 0.698413,
           "ranks": {
-            "cooc": 6
+            "cooc": 8
           }
         }
       ]
@@ -1274,7 +1274,7 @@
       "aliases": [],
       "df": 3,
       "tag": false,
-      "cluster": 29,
+      "cluster": 28,
       "block": null,
       "neighbors": [
         {
@@ -1323,7 +1323,7 @@
       "aliases": [],
       "df": 4,
       "tag": false,
-      "cluster": 53,
+      "cluster": 34,
       "block": null,
       "neighbors": [
         {
@@ -1398,16 +1398,16 @@
         },
         {
           "term": "screening process of systematic",
-          "fused": 0.458333,
+          "fused": 0.733333,
           "ranks": {
             "cooc": 2
           }
         },
         {
-          "term": "biomedical",
-          "fused": 0.366667,
+          "term": "large-scale",
+          "fused": 0.61875,
           "ranks": {
-            "cooc": 5
+            "cooc": 6
           }
         }
       ]
@@ -1421,7 +1421,7 @@
       "aliases": [],
       "df": 3,
       "tag": false,
-      "cluster": 74,
+      "cluster": 71,
       "block": null,
       "neighbors": [
         {
@@ -1470,7 +1470,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 46,
+      "cluster": 49,
       "block": null,
       "neighbors": [
         {
@@ -1519,7 +1519,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 26,
+      "cluster": 31,
       "block": null,
       "neighbors": [
         {
@@ -1568,7 +1568,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 40,
+      "cluster": 43,
       "block": null,
       "neighbors": [
         {
@@ -1611,7 +1611,7 @@
       "aliases": [],
       "df": 3,
       "tag": false,
-      "cluster": 13,
+      "cluster": 15,
       "block": null,
       "neighbors": [
         {
@@ -1660,7 +1660,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 39,
+      "cluster": 41,
       "block": null,
       "neighbors": [
         {
@@ -1709,21 +1709,21 @@
       "aliases": [],
       "df": 6,
       "tag": false,
-      "cluster": 62,
+      "cluster": 74,
       "block": null,
       "neighbors": [
-        {
-          "term": "conducting systematic reviews",
-          "fused": 1.0,
-          "ranks": {
-            "cooc": 1
-          }
-        },
         {
           "term": "medical",
           "fused": 0.958333,
           "ranks": {
             "cooc": 2
+          }
+        },
+        {
+          "term": "conducting systematic reviews",
+          "fused": 0.923077,
+          "ranks": {
+            "cooc": 3
           }
         },
         {
@@ -1734,17 +1734,17 @@
           }
         },
         {
-          "term": "accelerating",
-          "fused": 0.823529,
+          "term": "screening process of systematic",
+          "fused": 0.866667,
           "ranks": {
-            "cooc": 7
+            "cooc": 1
           }
         },
         {
-          "term": "large-scale",
-          "fused": 0.802083,
+          "term": "biomedical",
+          "fused": 0.825,
           "ranks": {
-            "cooc": 6
+            "cooc": 5
           }
         }
       ]
@@ -1759,21 +1759,21 @@
       "aliases": [],
       "df": 3,
       "tag": false,
-      "cluster": 62,
+      "cluster": 75,
       "block": null,
       "neighbors": [
-        {
-          "term": "conducting",
-          "fused": 1.0,
-          "ranks": {
-            "cooc": 1
-          }
-        },
         {
           "term": "questions",
           "fused": 0.958333,
           "ranks": {
             "cooc": 2
+          }
+        },
+        {
+          "term": "conducting",
+          "fused": 0.923077,
+          "ranks": {
+            "cooc": 1
           }
         },
         {
@@ -1808,7 +1808,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 11,
+      "cluster": 12,
       "block": null,
       "neighbors": [
         {
@@ -1834,16 +1834,16 @@
         },
         {
           "term": "primary studies",
-          "fused": 0.716387,
+          "fused": 0.672222,
           "ranks": {
-            "cooc": 7
+            "cooc": 8
           }
         },
         {
           "term": "replace humans",
-          "fused": 0.595029,
+          "fused": 0.629085,
           "ranks": {
-            "cooc": 8
+            "cooc": 7
           }
         }
       ]
@@ -1857,7 +1857,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 20,
+      "cluster": 21,
       "block": null,
       "neighbors": [
         {
@@ -1893,7 +1893,7 @@
       "aliases": [],
       "df": 8,
       "tag": false,
-      "cluster": 39,
+      "cluster": 41,
       "block": null,
       "neighbors": [
         {
@@ -1912,7 +1912,7 @@
         },
         {
           "term": "baseline",
-          "fused": 0.746606,
+          "fused": 0.712551,
           "ranks": {
             "cooc": 3
           }
@@ -1942,7 +1942,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 48,
+      "cluster": 46,
       "block": null,
       "neighbors": [
         {
@@ -1991,7 +1991,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 45,
+      "cluster": 52,
       "block": null,
       "neighbors": [
         {
@@ -2017,9 +2017,9 @@
         },
         {
           "term": "data extraction",
-          "fused": 0.789744,
+          "fused": 0.815934,
           "ranks": {
-            "cooc": 5
+            "cooc": 4
           }
         },
         {
@@ -2040,7 +2040,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 37,
+      "cluster": 54,
       "block": null,
       "neighbors": [
         {
@@ -2058,13 +2058,6 @@
           }
         },
         {
-          "term": "ranking",
-          "fused": 0.892857,
-          "ranks": {
-            "cooc": 4
-          }
-        },
-        {
           "term": "explicit inclusion",
           "fused": 0.88141,
           "ranks": {
@@ -2072,8 +2065,15 @@
           }
         },
         {
-          "term": "systematic reviews",
-          "fused": 0.672222,
+          "term": "ranking",
+          "fused": 0.85119,
+          "ranks": {
+            "cooc": 4
+          }
+        },
+        {
+          "term": "reducing",
+          "fused": 0.825,
           "ranks": {
             "cooc": 5
           }
@@ -2089,7 +2089,7 @@
       "aliases": [],
       "df": 8,
       "tag": false,
-      "cluster": 69,
+      "cluster": 58,
       "block": null,
       "neighbors": [
         {
@@ -2150,14 +2150,14 @@
         },
         {
           "term": "pipeline",
-          "fused": 0.85119,
+          "fused": 0.88141,
           "ranks": {
             "cooc": 2
           }
         },
         {
           "term": "create",
-          "fused": 0.789744,
+          "fused": 0.815934,
           "ranks": {
             "cooc": 3
           }
@@ -2188,7 +2188,7 @@
       "aliases": [],
       "df": 5,
       "tag": false,
-      "cluster": 49,
+      "cluster": 47,
       "block": null,
       "neighbors": [
         {
@@ -2213,17 +2213,17 @@
           }
         },
         {
+          "term": "low cost",
+          "fused": 0.728632,
+          "ranks": {
+            "cooc": 3
+          }
+        },
+        {
           "term": "mean",
           "fused": 0.710417,
           "ranks": {
             "cooc": 6
-          }
-        },
-        {
-          "term": "low cost",
-          "fused": 0.698077,
-          "ranks": {
-            "cooc": 3
           }
         }
       ]
@@ -2237,7 +2237,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 49,
+      "cluster": 47,
       "block": null,
       "neighbors": [
         {
@@ -2286,7 +2286,7 @@
       "aliases": [],
       "df": 3,
       "tag": false,
-      "cluster": 58,
+      "cluster": 50,
       "block": null,
       "neighbors": [
         {
@@ -2321,7 +2321,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 36,
+      "cluster": 68,
       "block": null,
       "neighbors": [
         {
@@ -2333,14 +2333,21 @@
         },
         {
           "term": "boundary",
-          "fused": 0.846154,
+          "fused": 0.88141,
           "ranks": {
-            "cooc": 3
+            "cooc": 2
+          }
+        },
+        {
+          "term": "health",
+          "fused": 0.747807,
+          "ranks": {
+            "cooc": 9
           }
         },
         {
           "term": "high sensitivity",
-          "fused": 0.613003,
+          "fused": 0.598529,
           "ranks": {
             "cooc": 7
           }
@@ -2350,13 +2357,6 @@
           "fused": 0.580556,
           "ranks": {
             "cooc": 8
-          }
-        },
-        {
-          "term": "health",
-          "fused": 0.458333,
-          "ranks": {
-            "cooc": null
           }
         }
       ]
@@ -2370,7 +2370,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 8,
+      "cluster": 10,
       "block": null,
       "neighbors": [
         {
@@ -2420,7 +2420,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 15,
+      "cluster": 53,
       "block": null,
       "neighbors": [
         {
@@ -2432,14 +2432,14 @@
         },
         {
           "term": "low cost",
-          "fused": 0.84375,
+          "fused": 0.866667,
           "ranks": {
             "cooc": 1
           }
         },
         {
           "term": "reviewers",
-          "fused": 0.815934,
+          "fused": 0.789744,
           "ranks": {
             "cooc": 3
           }
@@ -2474,34 +2474,34 @@
       "neighbors": [
         {
           "term": "manual screening",
-          "fused": 0.892857,
+          "fused": 0.84375,
           "ranks": {
             "cooc": 1
           }
         },
         {
-          "term": "low cost",
-          "fused": 0.458333,
+          "term": "reducing",
+          "fused": 0.781863,
           "ranks": {
             "cooc": 2
           }
         },
         {
-          "term": "manual",
+          "term": "low cost",
           "fused": 0.423077,
           "ranks": {
             "cooc": 3
           }
         },
         {
-          "term": "evidence synthesis",
+          "term": "manual",
           "fused": 0.392857,
           "ranks": {
             "cooc": 4
           }
         },
         {
-          "term": "software engineering",
+          "term": "evidence synthesis",
           "fused": 0.366667,
           "ranks": {
             "cooc": 5
@@ -2524,7 +2524,7 @@
       "neighbors": [
         {
           "term": "practice",
-          "fused": 0.892857,
+          "fused": 0.866667,
           "ranks": {
             "cooc": 1
           }
@@ -2600,10 +2600,10 @@
           }
         },
         {
-          "term": "ranking",
-          "fused": 0.598529,
+          "term": "neural",
+          "fused": 0.580556,
           "ranks": {
-            "cooc": 7
+            "cooc": 10
           }
         }
       ]
@@ -2666,7 +2666,7 @@
       "aliases": [],
       "df": 3,
       "tag": false,
-      "cluster": -1,
+      "cluster": 37,
       "block": null,
       "neighbors": [
         {
@@ -2715,7 +2715,7 @@
       "aliases": [],
       "df": 3,
       "tag": false,
-      "cluster": 50,
+      "cluster": 63,
       "block": null,
       "neighbors": [
         {
@@ -2764,7 +2764,7 @@
       "aliases": [],
       "df": 5,
       "tag": false,
-      "cluster": 71,
+      "cluster": 65,
       "block": null,
       "neighbors": [
         {
@@ -2814,7 +2814,7 @@
       "aliases": [],
       "df": 4,
       "tag": false,
-      "cluster": 57,
+      "cluster": 67,
       "block": null,
       "neighbors": [
         {
@@ -2847,7 +2847,7 @@
         },
         {
           "term": "generative artificial intelligence",
-          "fused": 0.825,
+          "fused": 0.789744,
           "ranks": {
             "cooc": 5
           }
@@ -2863,7 +2863,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 13,
+      "cluster": 15,
       "block": null,
       "neighbors": [
         {
@@ -2967,14 +2967,14 @@
         },
         {
           "term": "learning",
-          "fused": 0.698413,
+          "fused": 0.682331,
           "ranks": {
             "cooc": 4
           }
         },
         {
-          "term": "inform",
-          "fused": 0.641667,
+          "term": "reducing",
+          "fused": 0.65614,
           "ranks": {
             "cooc": 5
           }
@@ -2990,7 +2990,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 52,
+      "cluster": 33,
       "block": null,
       "neighbors": [
         {
@@ -3039,7 +3039,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 3,
+      "cluster": 5,
       "block": null,
       "neighbors": [
         {
@@ -3102,7 +3102,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 75,
+      "cluster": 38,
       "block": null,
       "neighbors": [
         {
@@ -3135,7 +3135,7 @@
         },
         {
           "term": "streamline",
-          "fused": 0.736607,
+          "fused": 0.766827,
           "ranks": {
             "cooc": 6
           }
@@ -3152,7 +3152,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 32,
+      "cluster": 40,
       "block": null,
       "neighbors": [
         {
@@ -3187,7 +3187,7 @@
       "aliases": [],
       "df": 6,
       "tag": false,
-      "cluster": 15,
+      "cluster": 53,
       "block": null,
       "neighbors": [
         {
@@ -3198,17 +3198,17 @@
           }
         },
         {
+          "term": "web",
+          "fused": 0.802083,
+          "ranks": {
+            "cooc": 6
+          }
+        },
+        {
           "term": "questions",
           "fused": 0.781863,
           "ranks": {
             "cooc": 2
-          }
-        },
-        {
-          "term": "web",
-          "fused": 0.766827,
-          "ranks": {
-            "cooc": 6
           }
         },
         {
@@ -3219,10 +3219,10 @@
           }
         },
         {
-          "term": "systematic review creation",
-          "fused": 0.641667,
+          "term": "clinical",
+          "fused": 0.580556,
           "ranks": {
-            "cooc": 10
+            "cooc": 8
           }
         }
       ]
@@ -3237,7 +3237,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 41,
+      "cluster": 59,
       "block": null,
       "neighbors": [
         {
@@ -3287,7 +3287,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 59,
+      "cluster": 72,
       "block": null,
       "neighbors": [
         {
@@ -3315,7 +3315,7 @@
       "aliases": [],
       "df": 5,
       "tag": false,
-      "cluster": 27,
+      "cluster": 32,
       "block": null,
       "neighbors": [
         {
@@ -3365,7 +3365,7 @@
       "aliases": [],
       "df": 4,
       "tag": false,
-      "cluster": 67,
+      "cluster": 26,
       "block": null,
       "neighbors": [
         {
@@ -3390,17 +3390,17 @@
           }
         },
         {
-          "term": "reviewers",
-          "fused": 0.759524,
-          "ranks": {
-            "cooc": 4
-          }
-        },
-        {
           "term": "medical",
           "fused": 0.747807,
           "ranks": {
             "cooc": 2
+          }
+        },
+        {
+          "term": "reviewers",
+          "fused": 0.736607,
+          "ranks": {
+            "cooc": 4
           }
         }
       ]
@@ -3414,7 +3414,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 35,
+      "cluster": 55,
       "block": null,
       "neighbors": [
         {
@@ -3433,20 +3433,20 @@
         },
         {
           "term": "ranking",
-          "fused": 0.789744,
-          "ranks": {
-            "cooc": 3
-          }
-        },
-        {
-          "term": "systematic reviews",
-          "fused": 0.392857,
+          "fused": 0.716387,
           "ranks": {
             "cooc": 4
           }
         },
         {
           "term": "systematic review screening",
+          "fused": 0.423077,
+          "ranks": {
+            "cooc": 3
+          }
+        },
+        {
+          "term": "systematic review automation",
           "fused": 0.366667,
           "ranks": {
             "cooc": 5
@@ -3463,39 +3463,39 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": -1,
+      "cluster": 1,
       "block": null,
       "neighbors": [
         {
-          "term": "low cost",
-          "fused": 0.5,
+          "term": "recover",
+          "fused": 1.0,
           "ranks": {
             "cooc": 1
           }
         },
         {
-          "term": "burden",
+          "term": "low cost",
           "fused": 0.458333,
           "ranks": {
             "cooc": 2
           }
         },
         {
-          "term": "full-text",
+          "term": "burden",
           "fused": 0.423077,
           "ranks": {
             "cooc": 3
           }
         },
         {
-          "term": "data extraction",
+          "term": "full-text",
           "fused": 0.392857,
           "ranks": {
             "cooc": 4
           }
         },
         {
-          "term": "full-text screening",
+          "term": "data extraction",
           "fused": 0.366667,
           "ranks": {
             "cooc": 5
@@ -3512,7 +3512,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": -1,
+      "cluster": 38,
       "block": null,
       "neighbors": [
         {
@@ -3561,42 +3561,42 @@
       "aliases": [],
       "df": 3,
       "tag": false,
-      "cluster": 68,
+      "cluster": 58,
       "block": null,
       "neighbors": [
         {
-          "term": "full",
-          "fused": 0.923077,
+          "term": "reasoning",
+          "fused": 0.958333,
           "ranks": {
             "cooc": 1
           }
         },
         {
-          "term": "reasoning",
-          "fused": 0.916667,
+          "term": "fine-tuned",
+          "fused": 0.825,
           "ranks": {
             "cooc": 2
           }
         },
         {
-          "term": "fine-tuned",
+          "term": "input",
           "fused": 0.789744,
           "ranks": {
-            "cooc": 3
+            "cooc": 5
           }
         },
         {
-          "term": "inclusion",
-          "fused": 0.690196,
+          "term": "assisting",
+          "fused": 0.747807,
           "ranks": {
-            "cooc": 7
+            "cooc": 9
           }
         },
         {
           "term": "capabilities",
-          "fused": 0.682331,
+          "fused": 0.712551,
           "ranks": {
-            "cooc": 4
+            "cooc": 3
           }
         }
       ]
@@ -3610,7 +3610,7 @@
       "aliases": [],
       "df": 3,
       "tag": false,
-      "cluster": 39,
+      "cluster": 41,
       "block": null,
       "neighbors": [
         {
@@ -3659,7 +3659,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 9,
+      "cluster": 4,
       "block": null,
       "neighbors": [
         {
@@ -3670,17 +3670,17 @@
           }
         },
         {
-          "term": "range",
-          "fused": 0.825,
-          "ranks": {
-            "cooc": 5
-          }
-        },
-        {
           "term": "screening process of systematic",
           "fused": 0.789474,
           "ranks": {
             "cooc": 1
+          }
+        },
+        {
+          "term": "range",
+          "fused": 0.781863,
+          "ranks": {
+            "cooc": 7
           }
         },
         {
@@ -3692,7 +3692,7 @@
         },
         {
           "term": "full-text",
-          "fused": 0.736607,
+          "fused": 0.759524,
           "ranks": {
             "cooc": 4
           }
@@ -3708,8 +3708,8 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 48,
-      "block": null,
+      "cluster": 46,
+      "block": 2,
       "neighbors": [
         {
           "term": "costly",
@@ -3733,17 +3733,17 @@
           }
         },
         {
+          "term": "feedback",
+          "fused": 0.825,
+          "ranks": {
+            "cooc": 5
+          }
+        },
+        {
           "term": "individual",
           "fused": 0.802083,
           "ranks": {
             "cooc": 6
-          }
-        },
-        {
-          "term": "feedback",
-          "fused": 0.789744,
-          "ranks": {
-            "cooc": 5
           }
         }
       ]
@@ -3757,7 +3757,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 17,
+      "cluster": 18,
       "block": null,
       "neighbors": [
         {
@@ -3776,7 +3776,7 @@
         },
         {
           "term": "systematic review automation",
-          "fused": 0.802083,
+          "fused": 0.825,
           "ranks": {
             "cooc": 2
           }
@@ -3806,7 +3806,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 53,
+      "cluster": 34,
       "block": null,
       "neighbors": [
         {
@@ -3818,14 +3818,14 @@
         },
         {
           "term": "biomedical",
-          "fused": 0.825,
+          "fused": 0.802083,
           "ranks": {
             "cooc": 2
           }
         },
         {
           "term": "accelerating",
-          "fused": 0.789744,
+          "fused": 0.766827,
           "ranks": {
             "cooc": 3
           }
@@ -3848,55 +3848,6 @@
     },
     {
       "id": 80,
-      "term": "full",
-      "variants": [
-        "full"
-      ],
-      "aliases": [],
-      "df": 10,
-      "tag": false,
-      "cluster": 68,
-      "block": null,
-      "neighbors": [
-        {
-          "term": "full-text",
-          "fused": 0.958333,
-          "ranks": {
-            "cooc": 1
-          }
-        },
-        {
-          "term": "feedback",
-          "fused": 0.923077,
-          "ranks": {
-            "cooc": 3
-          }
-        },
-        {
-          "term": "assisting",
-          "fused": 0.866667,
-          "ranks": {
-            "cooc": 5
-          }
-        },
-        {
-          "term": "input",
-          "fused": 0.85119,
-          "ranks": {
-            "cooc": 4
-          }
-        },
-        {
-          "term": "full-text screening",
-          "fused": 0.825,
-          "ranks": {
-            "cooc": 2
-          }
-        }
-      ]
-    },
-    {
-      "id": 81,
       "term": "full-text",
       "variants": [
         "full-text",
@@ -3905,7 +3856,7 @@
       "aliases": [],
       "df": 5,
       "tag": false,
-      "cluster": 68,
+      "cluster": 69,
       "block": null,
       "neighbors": [
         {
@@ -3916,37 +3867,37 @@
           }
         },
         {
-          "term": "full",
-          "fused": 0.958333,
+          "term": "text",
+          "fused": 0.916667,
           "ranks": {
             "cooc": 2
           }
         },
         {
-          "term": "text",
-          "fused": 0.88141,
+          "term": "low cost",
+          "fused": 0.85119,
           "ranks": {
-            "cooc": 3
+            "cooc": 4
           }
         },
         {
-          "term": "low cost",
-          "fused": 0.825,
+          "term": "final",
+          "fused": 0.759524,
           "ranks": {
             "cooc": 5
           }
         },
         {
-          "term": "final",
-          "fused": 0.736607,
+          "term": "manual",
+          "fused": 0.746606,
           "ranks": {
-            "cooc": 6
+            "cooc": 7
           }
         }
       ]
     },
     {
-      "id": 82,
+      "id": 81,
       "term": "full-text screening",
       "variants": [
         "full-text screening",
@@ -3955,7 +3906,7 @@
       "aliases": [],
       "df": 4,
       "tag": false,
-      "cluster": 68,
+      "cluster": 69,
       "block": null,
       "neighbors": [
         {
@@ -3973,13 +3924,6 @@
           }
         },
         {
-          "term": "full",
-          "fused": 0.825,
-          "ranks": {
-            "cooc": 5
-          }
-        },
-        {
           "term": "screening",
           "fused": 0.825,
           "ranks": {
@@ -3992,11 +3936,18 @@
           "ranks": {
             "cooc": 4
           }
+        },
+        {
+          "term": "final",
+          "fused": 0.672222,
+          "ranks": {
+            "cooc": 5
+          }
         }
       ]
     },
     {
-      "id": 83,
+      "id": 82,
       "term": "gains",
       "variants": [
         "gains",
@@ -4005,7 +3956,7 @@
       "aliases": [],
       "df": 3,
       "tag": false,
-      "cluster": 2,
+      "cluster": 3,
       "block": null,
       "neighbors": [
         {
@@ -4018,7 +3969,7 @@
       ]
     },
     {
-      "id": 84,
+      "id": 83,
       "term": "gap",
       "variants": [
         "gap"
@@ -4046,7 +3997,7 @@
       ]
     },
     {
-      "id": 85,
+      "id": 84,
       "term": "gemini",
       "variants": [
         "gemini"
@@ -4095,7 +4046,7 @@
       ]
     },
     {
-      "id": 86,
+      "id": 85,
       "term": "generalizability",
       "variants": [
         "generalizability"
@@ -4103,7 +4054,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 4,
+      "cluster": 6,
       "block": null,
       "neighbors": [
         {
@@ -4144,7 +4095,7 @@
       ]
     },
     {
-      "id": 87,
+      "id": 86,
       "term": "generate",
       "variants": [
         "generate",
@@ -4153,7 +4104,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 34,
+      "cluster": 36,
       "block": null,
       "neighbors": [
         {
@@ -4194,7 +4145,7 @@
       ]
     },
     {
-      "id": 88,
+      "id": 87,
       "term": "generative artificial intelligence",
       "variants": [
         "generative artificial intelligence"
@@ -4202,7 +4153,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 41,
+      "cluster": 59,
       "block": null,
       "neighbors": [
         {
@@ -4214,16 +4165,16 @@
         },
         {
           "term": "open-source",
-          "fused": 0.846154,
+          "fused": 0.88141,
           "ranks": {
-            "cooc": 3
+            "cooc": 2
           }
         },
         {
           "term": "efforts",
-          "fused": 0.825,
+          "fused": 0.789744,
           "ranks": {
-            "cooc": 2
+            "cooc": 3
           }
         },
         {
@@ -4232,18 +4183,11 @@
           "ranks": {
             "cooc": 4
           }
-        },
-        {
-          "term": "full",
-          "fused": 0.366667,
-          "ranks": {
-            "cooc": 5
-          }
         }
       ]
     },
     {
-      "id": 89,
+      "id": 88,
       "term": "GPT-3",
       "variants": [
         "GPT-3"
@@ -4292,7 +4236,7 @@
       ]
     },
     {
-      "id": 90,
+      "id": 89,
       "term": "GPT-4",
       "variants": [
         "GPT-4"
@@ -4300,7 +4244,7 @@
       "aliases": [],
       "df": 6,
       "tag": false,
-      "cluster": 46,
+      "cluster": 49,
       "block": null,
       "neighbors": [
         {
@@ -4341,7 +4285,7 @@
       ]
     },
     {
-      "id": 91,
+      "id": 90,
       "term": "GPT-4's",
       "variants": [
         "GPT-4's"
@@ -4349,7 +4293,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 46,
+      "cluster": 49,
       "block": null,
       "neighbors": [
         {
@@ -4390,7 +4334,7 @@
       ]
     },
     {
-      "id": 92,
+      "id": 91,
       "term": "GPT-4o",
       "variants": [
         "GPT-4o"
@@ -4398,7 +4342,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 29,
+      "cluster": 28,
       "block": null,
       "neighbors": [
         {
@@ -4439,56 +4383,7 @@
       ]
     },
     {
-      "id": 93,
-      "term": "greater",
-      "variants": [
-        "greater"
-      ],
-      "aliases": [],
-      "df": 2,
-      "tag": false,
-      "cluster": 64,
-      "block": null,
-      "neighbors": [
-        {
-          "term": "web",
-          "fused": 1.0,
-          "ranks": {
-            "cooc": 1
-          }
-        },
-        {
-          "term": "fine-tuned",
-          "fused": 0.747807,
-          "ranks": {
-            "cooc": 2
-          }
-        },
-        {
-          "term": "GPT-4's",
-          "fused": 0.423077,
-          "ranks": {
-            "cooc": 3
-          }
-        },
-        {
-          "term": "search",
-          "fused": 0.392857,
-          "ranks": {
-            "cooc": 4
-          }
-        },
-        {
-          "term": "relevance",
-          "fused": 0.366667,
-          "ranks": {
-            "cooc": 5
-          }
-        }
-      ]
-    },
-    {
-      "id": 94,
+      "id": 92,
       "term": "guidelines",
       "variants": [
         "guidelines"
@@ -4537,7 +4432,7 @@
       ]
     },
     {
-      "id": 95,
+      "id": 93,
       "term": "guiding",
       "variants": [
         "guiding"
@@ -4545,7 +4440,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 19,
+      "cluster": 25,
       "block": null,
       "neighbors": [
         {
@@ -4577,16 +4472,16 @@
           }
         },
         {
-          "term": "intervention",
-          "fused": 0.733333,
+          "term": "mode",
+          "fused": 0.710417,
           "ranks": {
-            "cooc": 10
+            "cooc": 5
           }
         }
       ]
     },
     {
-      "id": 96,
+      "id": 94,
       "term": "hallucination",
       "variants": [
         "hallucination",
@@ -4600,7 +4495,7 @@
       "neighbors": []
     },
     {
-      "id": 97,
+      "id": 95,
       "term": "health",
       "variants": [
         "health"
@@ -4619,6 +4514,13 @@
           }
         },
         {
+          "term": "despite",
+          "fused": 0.747807,
+          "ranks": {
+            "cooc": 2
+          }
+        },
+        {
           "term": "keyword",
           "fused": 0.733333,
           "ranks": {
@@ -4633,13 +4535,6 @@
           }
         },
         {
-          "term": "despite",
-          "fused": 0.458333,
-          "ranks": {
-            "cooc": 2
-          }
-        },
-        {
           "term": "decisions",
           "fused": 0.392857,
           "ranks": {
@@ -4649,56 +4544,7 @@
       ]
     },
     {
-      "id": 98,
-      "term": "high-performance",
-      "variants": [
-        "high-performance"
-      ],
-      "aliases": [],
-      "df": 2,
-      "tag": false,
-      "cluster": 72,
-      "block": 2,
-      "neighbors": [
-        {
-          "term": "title",
-          "fused": 1.0,
-          "ranks": {
-            "cooc": 1
-          }
-        },
-        {
-          "term": "streamline",
-          "fused": 0.958333,
-          "ranks": {
-            "cooc": 2
-          }
-        },
-        {
-          "term": "screening phase",
-          "fused": 0.846154,
-          "ranks": {
-            "cooc": 3
-          }
-        },
-        {
-          "term": "low cost",
-          "fused": 0.759524,
-          "ranks": {
-            "cooc": 4
-          }
-        },
-        {
-          "term": "classification",
-          "fused": 0.710417,
-          "ranks": {
-            "cooc": 5
-          }
-        }
-      ]
-    },
-    {
-      "id": 99,
+      "id": 96,
       "term": "high recall",
       "variants": [
         "high recall"
@@ -4706,7 +4552,7 @@
       "aliases": [],
       "df": 4,
       "tag": false,
-      "cluster": 59,
+      "cluster": 72,
       "block": null,
       "neighbors": [
         {
@@ -4732,9 +4578,9 @@
         },
         {
           "term": "negative",
-          "fused": 0.759524,
+          "fused": 0.785714,
           "ranks": {
-            "cooc": 5
+            "cooc": 4
           }
         },
         {
@@ -4747,7 +4593,7 @@
       ]
     },
     {
-      "id": 100,
+      "id": 97,
       "term": "high sensitivity",
       "variants": [
         "high sensitivity"
@@ -4755,7 +4601,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 63,
+      "cluster": 64,
       "block": null,
       "neighbors": [
         {
@@ -4774,14 +4620,14 @@
         },
         {
           "term": "systematic review screening",
-          "fused": 0.728632,
+          "fused": 0.698077,
           "ranks": {
             "cooc": 3
           }
         },
         {
           "term": "systematic review automation",
-          "fused": 0.698413,
+          "fused": 0.682331,
           "ranks": {
             "cooc": 4
           }
@@ -4796,7 +4642,7 @@
       ]
     },
     {
-      "id": 101,
+      "id": 98,
       "term": "highlighting",
       "variants": [
         "highlighting"
@@ -4804,7 +4650,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 26,
+      "cluster": 31,
       "block": null,
       "neighbors": [
         {
@@ -4845,7 +4691,7 @@
       ]
     },
     {
-      "id": 102,
+      "id": 99,
       "term": "hour",
       "variants": [
         "hour",
@@ -4874,7 +4720,7 @@
       ]
     },
     {
-      "id": 103,
+      "id": 100,
       "term": "human experts",
       "variants": [
         "human experts"
@@ -4893,28 +4739,28 @@
           }
         },
         {
-          "term": "high-performance",
+          "term": "large language models",
           "fused": 0.458333,
           "ranks": {
             "cooc": 2
           }
         },
         {
-          "term": "large language models",
+          "term": "screening phase",
           "fused": 0.423077,
           "ranks": {
             "cooc": 3
           }
         },
         {
-          "term": "screening phase",
+          "term": "principles",
           "fused": 0.392857,
           "ranks": {
             "cooc": 4
           }
         },
         {
-          "term": "principles",
+          "term": "rapid development",
           "fused": 0.366667,
           "ranks": {
             "cooc": 5
@@ -4923,7 +4769,7 @@
       ]
     },
     {
-      "id": 104,
+      "id": 101,
       "term": "human judgment",
       "variants": [
         "human judgment"
@@ -4931,7 +4777,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 6,
+      "cluster": 8,
       "block": null,
       "neighbors": [
         {
@@ -4972,7 +4818,7 @@
       ]
     },
     {
-      "id": 105,
+      "id": 102,
       "term": "human oversight",
       "variants": [
         "human oversight"
@@ -4980,7 +4826,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 37,
+      "cluster": 54,
       "block": null,
       "neighbors": [
         {
@@ -5014,7 +4860,7 @@
       ]
     },
     {
-      "id": 106,
+      "id": 103,
       "term": "human reviewers",
       "variants": [
         "human reviewers"
@@ -5022,7 +4868,7 @@
       "aliases": [],
       "df": 3,
       "tag": false,
-      "cluster": 51,
+      "cluster": 17,
       "block": null,
       "neighbors": [
         {
@@ -5035,7 +4881,7 @@
       ]
     },
     {
-      "id": 107,
+      "id": 104,
       "term": "iii",
       "variants": [
         "iii"
@@ -5056,7 +4902,7 @@
       ]
     },
     {
-      "id": 108,
+      "id": 105,
       "term": "imbalance",
       "variants": [
         "imbalance"
@@ -5064,7 +4910,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 10,
+      "cluster": 11,
       "block": null,
       "neighbors": [
         {
@@ -5091,7 +4937,7 @@
       ]
     },
     {
-      "id": 109,
+      "id": 106,
       "term": "inclusion",
       "variants": [
         "inclusion"
@@ -5099,7 +4945,7 @@
       "aliases": [],
       "df": 11,
       "tag": false,
-      "cluster": 35,
+      "cluster": 55,
       "block": null,
       "neighbors": [
         {
@@ -5140,7 +4986,7 @@
       ]
     },
     {
-      "id": 110,
+      "id": 107,
       "term": "individual",
       "variants": [
         "individual"
@@ -5189,7 +5035,7 @@
       ]
     },
     {
-      "id": 111,
+      "id": 108,
       "term": "inference",
       "variants": [
         "inference"
@@ -5210,7 +5056,7 @@
       ]
     },
     {
-      "id": 112,
+      "id": 109,
       "term": "inform",
       "variants": [
         "inform"
@@ -5218,7 +5064,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 19,
+      "cluster": 25,
       "block": null,
       "neighbors": [
         {
@@ -5259,7 +5105,7 @@
       ]
     },
     {
-      "id": 113,
+      "id": 110,
       "term": "input",
       "variants": [
         "input",
@@ -5268,7 +5114,7 @@
       "aliases": [],
       "df": 3,
       "tag": false,
-      "cluster": 46,
+      "cluster": 49,
       "block": null,
       "neighbors": [
         {
@@ -5279,37 +5125,37 @@
           }
         },
         {
-          "term": "full",
-          "fused": 0.85119,
-          "ranks": {
-            "cooc": 2
-          }
-        },
-        {
-          "term": "GPT-4",
-          "fused": 0.728632,
+          "term": "feedback",
+          "fused": 0.789744,
           "ranks": {
             "cooc": 3
           }
         },
         {
           "term": "assisting",
-          "fused": 0.716387,
+          "fused": 0.766827,
           "ranks": {
-            "cooc": 7
+            "cooc": 6
           }
         },
         {
-          "term": "feedback",
-          "fused": 0.61875,
+          "term": "GPT-4",
+          "fused": 0.763889,
           "ranks": {
-            "cooc": 6
+            "cooc": 2
+          }
+        },
+        {
+          "term": "data extraction",
+          "fused": 0.392857,
+          "ranks": {
+            "cooc": 4
           }
         }
       ]
     },
     {
-      "id": 114,
+      "id": 111,
       "term": "instruction",
       "variants": [
         "instruction"
@@ -5317,7 +5163,7 @@
       "aliases": [],
       "df": 3,
       "tag": false,
-      "cluster": 28,
+      "cluster": 27,
       "block": null,
       "neighbors": [
         {
@@ -5358,7 +5204,7 @@
       ]
     },
     {
-      "id": 115,
+      "id": 112,
       "term": "interface",
       "variants": [
         "interface",
@@ -5367,7 +5213,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 54,
+      "cluster": 60,
       "block": null,
       "neighbors": [
         {
@@ -5408,7 +5254,7 @@
       ]
     },
     {
-      "id": 116,
+      "id": 113,
       "term": "intervention",
       "variants": [
         "intervention",
@@ -5428,13 +5274,6 @@
           }
         },
         {
-          "term": "guiding",
-          "fused": 0.733333,
-          "ranks": {
-            "cooc": 2
-          }
-        },
-        {
           "term": "health",
           "fused": 0.728632,
           "ranks": {
@@ -5442,23 +5281,30 @@
           }
         },
         {
-          "term": "reviewers",
-          "fused": 0.672222,
+          "term": "guiding",
+          "fused": 0.698077,
           "ranks": {
-            "cooc": 5
+            "cooc": 3
+          }
+        },
+        {
+          "term": "reviewers",
+          "fused": 0.682331,
+          "ranks": {
+            "cooc": 4
           }
         },
         {
           "term": "low cost",
-          "fused": 0.423077,
+          "fused": 0.458333,
           "ranks": {
-            "cooc": 3
+            "cooc": 2
           }
         }
       ]
     },
     {
-      "id": 117,
+      "id": 114,
       "term": "iterative",
       "variants": [
         "iterative"
@@ -5466,7 +5312,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 65,
+      "cluster": 61,
       "block": null,
       "neighbors": [
         {
@@ -5507,7 +5353,7 @@
       ]
     },
     {
-      "id": 118,
+      "id": 115,
       "term": "keyword",
       "variants": [
         "keyword",
@@ -5557,7 +5403,7 @@
       ]
     },
     {
-      "id": 119,
+      "id": 116,
       "term": "labels",
       "variants": [
         "labels",
@@ -5566,7 +5412,7 @@
       "aliases": [],
       "df": 3,
       "tag": false,
-      "cluster": 7,
+      "cluster": 9,
       "block": null,
       "neighbors": [
         {
@@ -5578,27 +5424,27 @@
         },
         {
           "term": "retrieval-augmented generation",
-          "fused": 0.85119,
+          "fused": 0.88141,
           "ranks": {
-            "cooc": 4
+            "cooc": 3
           }
         },
         {
-          "term": "full",
+          "term": "title-abstract screening",
           "fused": 0.458333,
           "ranks": {
             "cooc": 2
           }
         },
         {
-          "term": "title-abstract screening",
-          "fused": 0.423077,
+          "term": "abstract screening",
+          "fused": 0.392857,
           "ranks": {
-            "cooc": 3
+            "cooc": 4
           }
         },
         {
-          "term": "abstract screening",
+          "term": "screening",
           "fused": 0.366667,
           "ranks": {
             "cooc": 5
@@ -5607,7 +5453,7 @@
       ]
     },
     {
-      "id": 120,
+      "id": 117,
       "term": "labor",
       "variants": [
         "labor"
@@ -5615,7 +5461,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 12,
+      "cluster": 14,
       "block": null,
       "neighbors": [
         {
@@ -5656,7 +5502,7 @@
       ]
     },
     {
-      "id": 121,
+      "id": 118,
       "term": "labour",
       "variants": [
         "labour"
@@ -5664,7 +5510,7 @@
       "aliases": [],
       "df": 3,
       "tag": false,
-      "cluster": 12,
+      "cluster": 14,
       "block": null,
       "neighbors": [
         {
@@ -5696,16 +5542,16 @@
           }
         },
         {
-          "term": "computational",
-          "fused": 0.667279,
+          "term": "reviewers",
+          "fused": 0.667857,
           "ranks": {
-            "cooc": 6
+            "cooc": 4
           }
         }
       ]
     },
     {
-      "id": 122,
+      "id": 119,
       "term": "lack",
       "variants": [
         "lack"
@@ -5713,7 +5559,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 55,
+      "cluster": 57,
       "block": null,
       "neighbors": [
         {
@@ -5746,7 +5592,7 @@
         },
         {
           "term": "screening performance",
-          "fused": 0.641667,
+          "fused": 0.366667,
           "ranks": {
             "cooc": 5
           }
@@ -5754,7 +5600,7 @@
       ]
     },
     {
-      "id": 123,
+      "id": 120,
       "term": "large language models",
       "variants": [
         "LLMs",
@@ -5767,7 +5613,7 @@
       ],
       "df": 27,
       "tag": false,
-      "cluster": 75,
+      "cluster": 38,
       "block": 2,
       "neighbors": [
         {
@@ -5778,17 +5624,17 @@
           }
         },
         {
+          "term": "streamline",
+          "fused": 0.958333,
+          "ranks": {
+            "cooc": 2
+          }
+        },
+        {
           "term": "replace humans",
           "fused": 0.923077,
           "ranks": {
             "cooc": 3
-          }
-        },
-        {
-          "term": "streamline",
-          "fused": 0.916667,
-          "ranks": {
-            "cooc": 2
           }
         },
         {
@@ -5800,7 +5646,7 @@
         },
         {
           "term": "low cost",
-          "fused": 0.716387,
+          "fused": 0.736607,
           "ranks": {
             "cooc": 4
           }
@@ -5808,7 +5654,7 @@
       ]
     },
     {
-      "id": 124,
+      "id": 121,
       "term": "large-scale",
       "variants": [
         "large-scale"
@@ -5816,7 +5662,7 @@
       "aliases": [],
       "df": 3,
       "tag": false,
-      "cluster": 3,
+      "cluster": 5,
       "block": null,
       "neighbors": [
         {
@@ -5849,7 +5695,7 @@
         },
         {
           "term": "full-text",
-          "fused": 0.667857,
+          "fused": 0.682331,
           "ranks": {
             "cooc": 4
           }
@@ -5857,7 +5703,7 @@
       ]
     },
     {
-      "id": 125,
+      "id": 122,
       "term": "large volumes",
       "variants": [
         "large volumes",
@@ -5866,7 +5712,7 @@
       "aliases": [],
       "df": 3,
       "tag": false,
-      "cluster": 37,
+      "cluster": 54,
       "block": null,
       "neighbors": [
         {
@@ -5907,7 +5753,7 @@
       ]
     },
     {
-      "id": 126,
+      "id": 123,
       "term": "learning",
       "variants": [
         "learning"
@@ -5915,7 +5761,7 @@
       "aliases": [],
       "df": 3,
       "tag": false,
-      "cluster": 39,
+      "cluster": 41,
       "block": null,
       "neighbors": [
         {
@@ -5956,7 +5802,7 @@
       ]
     },
     {
-      "id": 127,
+      "id": 124,
       "term": "literature screening",
       "variants": [
         "literature screening"
@@ -5964,7 +5810,7 @@
       "aliases": [],
       "df": 4,
       "tag": false,
-      "cluster": 46,
+      "cluster": 49,
       "block": null,
       "neighbors": [
         {
@@ -5976,7 +5822,7 @@
         },
         {
           "term": "assisting",
-          "fused": 0.763889,
+          "fused": 0.805556,
           "ranks": {
             "cooc": 8
           }
@@ -5989,23 +5835,23 @@
           }
         },
         {
-          "term": "manual screening",
-          "fused": 0.746606,
-          "ranks": {
-            "cooc": 3
-          }
-        },
-        {
           "term": "time savings",
           "fused": 0.736607,
           "ranks": {
             "cooc": 6
           }
+        },
+        {
+          "term": "manual screening",
+          "fused": 0.712551,
+          "ranks": {
+            "cooc": 3
+          }
         }
       ]
     },
     {
-      "id": 128,
+      "id": 125,
       "term": "literature search",
       "variants": [
         "literature search"
@@ -6013,7 +5859,7 @@
       "aliases": [],
       "df": 3,
       "tag": false,
-      "cluster": 33,
+      "cluster": 35,
       "block": null,
       "neighbors": [
         {
@@ -6054,7 +5900,7 @@
       ]
     },
     {
-      "id": 129,
+      "id": 126,
       "term": "LLaMA",
       "variants": [
         "LLaMA"
@@ -6088,7 +5934,7 @@
         },
         {
           "term": "baseline",
-          "fused": 0.728632,
+          "fused": 0.698077,
           "ranks": {
             "cooc": 3
           }
@@ -6103,7 +5949,7 @@
       ]
     },
     {
-      "id": 130,
+      "id": 127,
       "term": "LLM-human",
       "variants": [
         "LLM-human"
@@ -6111,7 +5957,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 63,
+      "cluster": 64,
       "block": null,
       "neighbors": [
         {
@@ -6123,9 +5969,9 @@
         },
         {
           "term": "agreement",
-          "fused": 0.88141,
+          "fused": 0.85119,
           "ranks": {
-            "cooc": 3
+            "cooc": 4
           }
         },
         {
@@ -6143,16 +5989,16 @@
           }
         },
         {
-          "term": "rapid development",
-          "fused": 0.55,
+          "term": "large language models",
+          "fused": 0.641667,
           "ranks": {
-            "cooc": 10
+            "cooc": 5
           }
         }
       ]
     },
     {
-      "id": 131,
+      "id": 128,
       "term": "LLM screening",
       "variants": [
         "LLM screening"
@@ -6160,7 +6006,7 @@
       "aliases": [],
       "df": 5,
       "tag": false,
-      "cluster": 25,
+      "cluster": 30,
       "block": null,
       "neighbors": [
         {
@@ -6201,7 +6047,7 @@
       ]
     },
     {
-      "id": 132,
+      "id": 129,
       "term": "LLM screening performance",
       "variants": [
         "LLM screening performance"
@@ -6209,7 +6055,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 25,
+      "cluster": 30,
       "block": null,
       "neighbors": [
         {
@@ -6250,7 +6096,7 @@
       ]
     },
     {
-      "id": 133,
+      "id": 130,
       "term": "locally hosted models",
       "variants": [
         "locally hosted models"
@@ -6263,7 +6109,7 @@
       "neighbors": []
     },
     {
-      "id": 134,
+      "id": 131,
       "term": "low cost",
       "variants": [
         "low cost"
@@ -6271,7 +6117,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 56,
+      "cluster": 66,
       "block": null,
       "neighbors": [
         {
@@ -6297,14 +6143,14 @@
         },
         {
           "term": "disagreement",
-          "fused": 0.84375,
+          "fused": 0.866667,
           "ranks": {
-            "cooc": 6
+            "cooc": 5
           }
         },
         {
           "term": "full-text",
-          "fused": 0.825,
+          "fused": 0.85119,
           "ranks": {
             "cooc": 2
           }
@@ -6312,7 +6158,7 @@
       ]
     },
     {
-      "id": 135,
+      "id": 132,
       "term": "maintaining",
       "variants": [
         "maintaining"
@@ -6320,7 +6166,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 36,
+      "cluster": 68,
       "block": null,
       "neighbors": [
         {
@@ -6361,7 +6207,7 @@
       ]
     },
     {
-      "id": 136,
+      "id": 133,
       "term": "manual",
       "variants": [
         "manual"
@@ -6369,7 +6215,7 @@
       "aliases": [],
       "df": 7,
       "tag": false,
-      "cluster": 65,
+      "cluster": 61,
       "block": null,
       "neighbors": [
         {
@@ -6395,14 +6241,14 @@
         },
         {
           "term": "reporting",
-          "fused": 0.84375,
+          "fused": 0.823529,
           "ranks": {
-            "cooc": 6
+            "cooc": 7
           }
         },
         {
           "term": "full-text",
-          "fused": 0.728632,
+          "fused": 0.746606,
           "ranks": {
             "cooc": 3
           }
@@ -6410,7 +6256,7 @@
       ]
     },
     {
-      "id": 137,
+      "id": 134,
       "term": "manual screening",
       "variants": [
         "manual screening"
@@ -6418,7 +6264,7 @@
       "aliases": [],
       "df": 3,
       "tag": false,
-      "cluster": 65,
+      "cluster": 61,
       "block": null,
       "neighbors": [
         {
@@ -6430,16 +6276,9 @@
         },
         {
           "term": "web",
-          "fused": 0.916667,
+          "fused": 0.958333,
           "ranks": {
             "cooc": 2
-          }
-        },
-        {
-          "term": "discussion",
-          "fused": 0.892857,
-          "ranks": {
-            "cooc": 4
           }
         },
         {
@@ -6450,16 +6289,23 @@
           }
         },
         {
-          "term": "literature screening",
-          "fused": 0.746606,
+          "term": "discussion",
+          "fused": 0.84375,
           "ranks": {
-            "cooc": 7
+            "cooc": 6
+          }
+        },
+        {
+          "term": "reducing",
+          "fused": 0.815934,
+          "ranks": {
+            "cooc": 4
           }
         }
       ]
     },
     {
-      "id": 138,
+      "id": 135,
       "term": "MCC",
       "variants": [
         "MCC"
@@ -6467,7 +6313,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 8,
+      "cluster": 10,
       "block": null,
       "neighbors": [
         {
@@ -6502,13 +6348,13 @@
           "term": "secondary studies",
           "fused": 0.710417,
           "ranks": {
-            "cooc": 5
+            "cooc": 6
           }
         }
       ]
     },
     {
-      "id": 139,
+      "id": 136,
       "term": "mean",
       "variants": [
         "mean"
@@ -6516,7 +6362,7 @@
       "aliases": [],
       "df": 3,
       "tag": false,
-      "cluster": 47,
+      "cluster": 48,
       "block": null,
       "neighbors": [
         {
@@ -6557,7 +6403,7 @@
       ]
     },
     {
-      "id": 140,
+      "id": 137,
       "term": "median",
       "variants": [
         "median"
@@ -6592,7 +6438,7 @@
       ]
     },
     {
-      "id": 141,
+      "id": 138,
       "term": "medical",
       "variants": [
         "medical"
@@ -6600,7 +6446,7 @@
       "aliases": [],
       "df": 5,
       "tag": false,
-      "cluster": 61,
+      "cluster": 74,
       "block": null,
       "neighbors": [
         {
@@ -6632,16 +6478,16 @@
           }
         },
         {
-          "term": "screening process of systematic",
-          "fused": 0.728632,
+          "term": "biomedical",
+          "fused": 0.733333,
           "ranks": {
-            "cooc": 3
+            "cooc": 5
           }
         }
       ]
     },
     {
-      "id": 142,
+      "id": 139,
       "term": "medical systematic reviews",
       "variants": [
         "medical systematic reviews",
@@ -6650,7 +6496,7 @@
       "aliases": [],
       "df": 3,
       "tag": false,
-      "cluster": 61,
+      "cluster": 74,
       "block": null,
       "neighbors": [
         {
@@ -6682,16 +6528,16 @@
           }
         },
         {
-          "term": "search strategy",
-          "fused": 0.690196,
+          "term": "low cost",
+          "fused": 0.698077,
           "ranks": {
-            "cooc": 5
+            "cooc": 3
           }
         }
       ]
     },
     {
-      "id": 143,
+      "id": 140,
       "term": "medicine",
       "variants": [
         "medicine"
@@ -6699,7 +6545,7 @@
       "aliases": [],
       "df": 4,
       "tag": false,
-      "cluster": 19,
+      "cluster": 25,
       "block": null,
       "neighbors": [
         {
@@ -6740,7 +6586,7 @@
       ]
     },
     {
-      "id": 144,
+      "id": 141,
       "term": "meta-analyses",
       "variants": [
         "meta-analyses"
@@ -6748,7 +6594,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 26,
+      "cluster": 31,
       "block": null,
       "neighbors": [
         {
@@ -6789,7 +6635,7 @@
       ]
     },
     {
-      "id": 145,
+      "id": 142,
       "term": "metrics",
       "variants": [
         "metrics",
@@ -6798,7 +6644,7 @@
       "aliases": [],
       "df": 4,
       "tag": false,
-      "cluster": 31,
+      "cluster": 39,
       "block": null,
       "neighbors": [
         {
@@ -6823,23 +6669,23 @@
           }
         },
         {
-          "term": "reviewers",
-          "fused": 0.61875,
+          "term": "reducing",
+          "fused": 0.392857,
           "ranks": {
-            "cooc": 6
+            "cooc": 4
           }
         },
         {
-          "term": "embedding",
-          "fused": 0.613003,
+          "term": "data extraction",
+          "fused": 0.366667,
           "ranks": {
-            "cooc": 7
+            "cooc": 5
           }
         }
       ]
     },
     {
-      "id": 146,
+      "id": 143,
       "term": "mistral",
       "variants": [
         "mistral"
@@ -6879,16 +6725,16 @@
           }
         },
         {
-          "term": "secondary studies",
-          "fused": 0.564474,
+          "term": "GPT-4",
+          "fused": 0.392857,
           "ranks": {
-            "cooc": 9
+            "cooc": 4
           }
         }
       ]
     },
     {
-      "id": 147,
+      "id": 144,
       "term": "mode",
       "variants": [
         "mode"
@@ -6896,7 +6742,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 70,
+      "cluster": 22,
       "block": null,
       "neighbors": [
         {
@@ -6937,7 +6783,7 @@
       ]
     },
     {
-      "id": 148,
+      "id": 145,
       "term": "natural language processing",
       "variants": [
         "natural language processing"
@@ -6945,8 +6791,8 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 17,
-      "block": null,
+      "cluster": 18,
+      "block": 2,
       "neighbors": [
         {
           "term": "processing",
@@ -6986,7 +6832,7 @@
       ]
     },
     {
-      "id": 149,
+      "id": 146,
       "term": "nature",
       "variants": [
         "nature"
@@ -6994,7 +6840,7 @@
       "aliases": [],
       "df": 3,
       "tag": false,
-      "cluster": 71,
+      "cluster": 65,
       "block": null,
       "neighbors": [
         {
@@ -7035,7 +6881,7 @@
       ]
     },
     {
-      "id": 150,
+      "id": 147,
       "term": "negative",
       "variants": [
         "negative"
@@ -7043,7 +6889,7 @@
       "aliases": [],
       "df": 4,
       "tag": false,
-      "cluster": 76,
+      "cluster": 38,
       "block": null,
       "neighbors": [
         {
@@ -7069,7 +6915,7 @@
         },
         {
           "term": "high recall",
-          "fused": 0.759524,
+          "fused": 0.785714,
           "ranks": {
             "cooc": 4
           }
@@ -7084,7 +6930,7 @@
       ]
     },
     {
-      "id": 151,
+      "id": 148,
       "term": "negative rate",
       "variants": [
         "negative rate"
@@ -7092,7 +6938,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 76,
+      "cluster": 38,
       "block": null,
       "neighbors": [
         {
@@ -7133,7 +6979,7 @@
       ]
     },
     {
-      "id": 152,
+      "id": 149,
       "term": "neural",
       "variants": [
         "neural"
@@ -7152,17 +6998,17 @@
           }
         },
         {
+          "term": "ranking",
+          "fused": 0.958333,
+          "ranks": {
+            "cooc": 2
+          }
+        },
+        {
           "term": "embedding",
           "fused": 0.923077,
           "ranks": {
             "cooc": 3
-          }
-        },
-        {
-          "term": "ranking",
-          "fused": 0.916667,
-          "ranks": {
-            "cooc": 2
           }
         },
         {
@@ -7182,7 +7028,7 @@
       ]
     },
     {
-      "id": 153,
+      "id": 150,
       "term": "open-source",
       "variants": [
         "open-source"
@@ -7190,7 +7036,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 54,
+      "cluster": 60,
       "block": null,
       "neighbors": [
         {
@@ -7202,7 +7048,7 @@
         },
         {
           "term": "generative artificial intelligence",
-          "fused": 0.846154,
+          "fused": 0.88141,
           "ranks": {
             "cooc": 3
           }
@@ -7216,7 +7062,7 @@
         },
         {
           "term": "SESR-eval",
-          "fused": 0.672222,
+          "fused": 0.65614,
           "ranks": {
             "cooc": 5
           }
@@ -7231,7 +7077,7 @@
       ]
     },
     {
-      "id": 154,
+      "id": 151,
       "term": "open-weight LLM",
       "variants": [
         "open-weight LLM",
@@ -7245,7 +7091,7 @@
       "neighbors": []
     },
     {
-      "id": 155,
+      "id": 152,
       "term": "OpenAI",
       "variants": [
         "OpenAI"
@@ -7253,7 +7099,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 5,
+      "cluster": 7,
       "block": null,
       "neighbors": [
         {
@@ -7294,7 +7140,7 @@
       ]
     },
     {
-      "id": 156,
+      "id": 153,
       "term": "opportunities",
       "variants": [
         "opportunities",
@@ -7344,7 +7190,7 @@
       ]
     },
     {
-      "id": 157,
+      "id": 154,
       "term": "outputs",
       "variants": [
         "outputs",
@@ -7353,7 +7199,7 @@
       "aliases": [],
       "df": 5,
       "tag": false,
-      "cluster": 50,
+      "cluster": 63,
       "block": null,
       "neighbors": [
         {
@@ -7394,7 +7240,7 @@
       ]
     },
     {
-      "id": 158,
+      "id": 155,
       "term": "package",
       "variants": [
         "package",
@@ -7428,14 +7274,14 @@
           }
         },
         {
-          "term": "full",
+          "term": "text",
           "fused": 0.392857,
           "ranks": {
             "cooc": 4
           }
         },
         {
-          "term": "text",
+          "term": "reducing",
           "fused": 0.366667,
           "ranks": {
             "cooc": 5
@@ -7444,7 +7290,7 @@
       ]
     },
     {
-      "id": 159,
+      "id": 156,
       "term": "perfect",
       "variants": [
         "perfect"
@@ -7452,7 +7298,7 @@
       "aliases": [],
       "df": 3,
       "tag": false,
-      "cluster": 63,
+      "cluster": 64,
       "block": null,
       "neighbors": [
         {
@@ -7486,7 +7332,7 @@
       ]
     },
     {
-      "id": 160,
+      "id": 157,
       "term": "performance improvement",
       "variants": [
         "performance improvement",
@@ -7495,7 +7341,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 4,
+      "cluster": 6,
       "block": null,
       "neighbors": [
         {
@@ -7508,7 +7354,7 @@
       ]
     },
     {
-      "id": 161,
+      "id": 158,
       "term": "PICO",
       "variants": [
         "PICO"
@@ -7516,7 +7362,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 22,
+      "cluster": 29,
       "block": null,
       "neighbors": [
         {
@@ -7557,7 +7403,7 @@
       ]
     },
     {
-      "id": 162,
+      "id": 159,
       "term": "pipeline",
       "variants": [
         "pipeline"
@@ -7565,7 +7411,7 @@
       "aliases": [],
       "df": 3,
       "tag": false,
-      "cluster": 74,
+      "cluster": 71,
       "block": null,
       "neighbors": [
         {
@@ -7584,16 +7430,16 @@
         },
         {
           "term": "data extraction",
-          "fused": 0.85119,
+          "fused": 0.88141,
           "ranks": {
-            "cooc": 4
+            "cooc": 3
           }
         },
         {
           "term": "screening phase",
-          "fused": 0.766827,
+          "fused": 0.759524,
           "ranks": {
-            "cooc": 3
+            "cooc": 4
           }
         },
         {
@@ -7606,7 +7452,7 @@
       ]
     },
     {
-      "id": 163,
+      "id": 160,
       "term": "positive",
       "variants": [
         "positive",
@@ -7615,7 +7461,7 @@
       "aliases": [],
       "df": 4,
       "tag": false,
-      "cluster": -1,
+      "cluster": 37,
       "block": null,
       "neighbors": [
         {
@@ -7656,7 +7502,7 @@
       ]
     },
     {
-      "id": 164,
+      "id": 161,
       "term": "practice",
       "variants": [
         "practice"
@@ -7664,7 +7510,7 @@
       "aliases": [],
       "df": 4,
       "tag": false,
-      "cluster": 20,
+      "cluster": 21,
       "block": null,
       "neighbors": [
         {
@@ -7676,9 +7522,9 @@
         },
         {
           "term": "domain",
-          "fused": 0.892857,
+          "fused": 0.866667,
           "ranks": {
-            "cooc": 4
+            "cooc": 5
           }
         },
         {
@@ -7689,23 +7535,23 @@
           }
         },
         {
+          "term": "reducing",
+          "fused": 0.785714,
+          "ranks": {
+            "cooc": 4
+          }
+        },
+        {
           "term": "screening process of SRs",
           "fused": 0.763889,
           "ranks": {
             "cooc": 2
           }
-        },
-        {
-          "term": "synthesizing",
-          "fused": 0.710417,
-          "ranks": {
-            "cooc": 6
-          }
         }
       ]
     },
     {
-      "id": 165,
+      "id": 162,
       "term": "precision",
       "variants": [
         "precision"
@@ -7713,7 +7559,7 @@
       "aliases": [],
       "df": 3,
       "tag": false,
-      "cluster": 47,
+      "cluster": 48,
       "block": null,
       "neighbors": [
         {
@@ -7746,7 +7592,7 @@
         },
         {
           "term": "baseline",
-          "fused": 0.759524,
+          "fused": 0.733333,
           "ranks": {
             "cooc": 5
           }
@@ -7754,7 +7600,7 @@
       ]
     },
     {
-      "id": 166,
+      "id": 163,
       "term": "primary",
       "variants": [
         "primary"
@@ -7762,7 +7608,7 @@
       "aliases": [],
       "df": 4,
       "tag": false,
-      "cluster": 31,
+      "cluster": 39,
       "block": null,
       "neighbors": [
         {
@@ -7803,7 +7649,7 @@
       ]
     },
     {
-      "id": 167,
+      "id": 164,
       "term": "primary studies",
       "variants": [
         "primary studies",
@@ -7812,7 +7658,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 31,
+      "cluster": 39,
       "block": null,
       "neighbors": [
         {
@@ -7823,37 +7669,37 @@
           }
         },
         {
-          "term": "replace humans",
+          "term": "baseline",
           "fused": 0.85119,
           "ranks": {
             "cooc": 2
           }
         },
         {
-          "term": "baseline",
-          "fused": 0.789744,
+          "term": "replace humans",
+          "fused": 0.815934,
           "ranks": {
             "cooc": 3
           }
         },
         {
           "term": "containing",
-          "fused": 0.716387,
+          "fused": 0.672222,
           "ranks": {
-            "cooc": 4
+            "cooc": 5
           }
         },
         {
           "term": "full-text",
-          "fused": 0.366667,
+          "fused": 0.392857,
           "ranks": {
-            "cooc": 5
+            "cooc": 4
           }
         }
       ]
     },
     {
-      "id": 168,
+      "id": 165,
       "term": "principles",
       "variants": [
         "principles"
@@ -7887,7 +7733,7 @@
         },
         {
           "term": "standard",
-          "fused": 0.710417,
+          "fused": 0.736607,
           "ranks": {
             "cooc": 6
           }
@@ -7902,7 +7748,7 @@
       ]
     },
     {
-      "id": 169,
+      "id": 166,
       "term": "PRISMA",
       "variants": [
         "PRISMA"
@@ -7910,7 +7756,7 @@
       "aliases": [],
       "df": 3,
       "tag": false,
-      "cluster": 21,
+      "cluster": 20,
       "block": null,
       "neighbors": [
         {
@@ -7951,7 +7797,7 @@
       ]
     },
     {
-      "id": 170,
+      "id": 167,
       "term": "PRISMA guidelines",
       "variants": [
         "PRISMA guidelines"
@@ -7959,7 +7805,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 21,
+      "cluster": 20,
       "block": null,
       "neighbors": [
         {
@@ -7979,7 +7825,7 @@
       ]
     },
     {
-      "id": 171,
+      "id": 168,
       "term": "processing",
       "variants": [
         "processing"
@@ -7987,8 +7833,8 @@
       "aliases": [],
       "df": 3,
       "tag": false,
-      "cluster": 17,
-      "block": null,
+      "cluster": 18,
+      "block": 2,
       "neighbors": [
         {
           "term": "natural language processing",
@@ -8005,30 +7851,30 @@
           }
         },
         {
-          "term": "ensembles",
-          "fused": 0.712551,
-          "ranks": {
-            "cooc": 3
-          }
-        },
-        {
           "term": "replace humans",
-          "fused": 0.710417,
+          "fused": 0.733333,
           "ranks": {
             "cooc": 5
           }
         },
         {
           "term": "streamline",
-          "fused": 0.682331,
+          "fused": 0.716387,
           "ranks": {
             "cooc": 4
+          }
+        },
+        {
+          "term": "ensembles",
+          "fused": 0.712551,
+          "ranks": {
+            "cooc": 3
           }
         }
       ]
     },
     {
-      "id": 172,
+      "id": 169,
       "term": "promise",
       "variants": [
         "promise"
@@ -8036,7 +7882,7 @@
       "aliases": [],
       "df": 5,
       "tag": false,
-      "cluster": 28,
+      "cluster": 27,
       "block": null,
       "neighbors": [
         {
@@ -8077,7 +7923,7 @@
       ]
     },
     {
-      "id": 173,
+      "id": 170,
       "term": "prompts",
       "variants": [
         "prompts",
@@ -8086,7 +7932,7 @@
       "aliases": [],
       "df": 9,
       "tag": false,
-      "cluster": 10,
+      "cluster": 11,
       "block": null,
       "neighbors": [
         {
@@ -8112,14 +7958,14 @@
         },
         {
           "term": "screening performance",
-          "fused": 0.759524,
+          "fused": 0.736607,
           "ranks": {
             "cooc": 4
           }
         },
         {
           "term": "search",
-          "fused": 0.690196,
+          "fused": 0.672222,
           "ranks": {
             "cooc": 5
           }
@@ -8127,7 +7973,7 @@
       ]
     },
     {
-      "id": 174,
+      "id": 171,
       "term": "prompt engineering",
       "variants": [
         "prompt engineering"
@@ -8135,7 +7981,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 10,
+      "cluster": 11,
       "block": null,
       "neighbors": [
         {
@@ -8176,7 +8022,7 @@
       ]
     },
     {
-      "id": 175,
+      "id": 172,
       "term": "prompting",
       "variants": [
         "prompting"
@@ -8184,7 +8030,7 @@
       "aliases": [],
       "df": 5,
       "tag": false,
-      "cluster": 70,
+      "cluster": 22,
       "block": null,
       "neighbors": [
         {
@@ -8225,7 +8071,7 @@
       ]
     },
     {
-      "id": 176,
+      "id": 173,
       "term": "publications",
       "variants": [
         "publications",
@@ -8267,15 +8113,15 @@
         },
         {
           "term": "researchers",
-          "fused": 0.65614,
+          "fused": 0.641667,
           "ranks": {
-            "cooc": 9
+            "cooc": 10
           }
         }
       ]
     },
     {
-      "id": 177,
+      "id": 174,
       "term": "published systematic review",
       "variants": [
         "published systematic review",
@@ -8284,7 +8130,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 57,
+      "cluster": 67,
       "block": null,
       "neighbors": [
         {
@@ -8304,7 +8150,7 @@
       ]
     },
     {
-      "id": 178,
+      "id": 175,
       "term": "qualitative",
       "variants": [
         "qualitative"
@@ -8312,7 +8158,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 52,
+      "cluster": 33,
       "block": null,
       "neighbors": [
         {
@@ -8353,7 +8199,7 @@
       ]
     },
     {
-      "id": 179,
+      "id": 176,
       "term": "quality",
       "variants": [
         "quality"
@@ -8361,7 +8207,7 @@
       "aliases": [],
       "df": 3,
       "tag": false,
-      "cluster": 2,
+      "cluster": 3,
       "block": null,
       "neighbors": [
         {
@@ -8402,7 +8248,7 @@
       ]
     },
     {
-      "id": 180,
+      "id": 177,
       "term": "query",
       "variants": [
         "query",
@@ -8411,7 +8257,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 34,
+      "cluster": 36,
       "block": null,
       "neighbors": [
         {
@@ -8452,7 +8298,7 @@
       ]
     },
     {
-      "id": 181,
+      "id": 178,
       "term": "questions",
       "variants": [
         "questions"
@@ -8460,7 +8306,7 @@
       "aliases": [],
       "df": 3,
       "tag": false,
-      "cluster": -1,
+      "cluster": 75,
       "block": null,
       "neighbors": [
         {
@@ -8501,7 +8347,7 @@
       ]
     },
     {
-      "id": 182,
+      "id": 179,
       "term": "range",
       "variants": [
         "range"
@@ -8509,7 +8355,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 47,
+      "cluster": 48,
       "block": null,
       "neighbors": [
         {
@@ -8527,13 +8373,6 @@
           }
         },
         {
-          "term": "final",
-          "fused": 0.825,
-          "ranks": {
-            "cooc": 2
-          }
-        },
-        {
           "term": "sensitivity",
           "fused": 0.789744,
           "ranks": {
@@ -8541,8 +8380,15 @@
           }
         },
         {
+          "term": "final",
+          "fused": 0.781863,
+          "ranks": {
+            "cooc": 2
+          }
+        },
+        {
           "term": "baseline",
-          "fused": 0.710417,
+          "fused": 0.690196,
           "ranks": {
             "cooc": 5
           }
@@ -8550,7 +8396,7 @@
       ]
     },
     {
-      "id": 183,
+      "id": 180,
       "term": "ranking",
       "variants": [
         "ranking"
@@ -8563,16 +8409,16 @@
       "neighbors": [
         {
           "term": "neural",
-          "fused": 0.916667,
+          "fused": 0.958333,
           "ranks": {
-            "cooc": 2
+            "cooc": 1
           }
         },
         {
           "term": "creating",
-          "fused": 0.892857,
+          "fused": 0.85119,
           "ranks": {
-            "cooc": 1
+            "cooc": 2
           }
         },
         {
@@ -8584,22 +8430,22 @@
         },
         {
           "term": "explicit inclusion",
-          "fused": 0.789744,
+          "fused": 0.716387,
           "ranks": {
-            "cooc": 5
+            "cooc": 7
           }
         },
         {
-          "term": "dynamic",
-          "fused": 0.598529,
+          "term": "systematic reviews",
+          "fused": 0.423077,
           "ranks": {
-            "cooc": 10
+            "cooc": 3
           }
         }
       ]
     },
     {
-      "id": 184,
+      "id": 181,
       "term": "rapid",
       "variants": [
         "rapid"
@@ -8607,7 +8453,7 @@
       "aliases": [],
       "df": 4,
       "tag": false,
-      "cluster": 66,
+      "cluster": 62,
       "block": null,
       "neighbors": [
         {
@@ -8648,7 +8494,7 @@
       ]
     },
     {
-      "id": 185,
+      "id": 182,
       "term": "rapid development",
       "variants": [
         "rapid development"
@@ -8656,7 +8502,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 55,
+      "cluster": 57,
       "block": null,
       "neighbors": [
         {
@@ -8674,17 +8520,10 @@
           }
         },
         {
-          "term": "high-performance",
-          "fused": 0.667857,
-          "ranks": {
-            "cooc": 4
-          }
-        },
-        {
           "term": "LLM-human",
-          "fused": 0.55,
+          "fused": 0.578947,
           "ranks": {
-            "cooc": 10
+            "cooc": 9
           }
         },
         {
@@ -8693,11 +8532,18 @@
           "ranks": {
             "cooc": 3
           }
+        },
+        {
+          "term": "large language models",
+          "fused": 0.392857,
+          "ranks": {
+            "cooc": 4
+          }
         }
       ]
     },
     {
-      "id": 186,
+      "id": 183,
       "term": "ready",
       "variants": [
         "ready"
@@ -8718,7 +8564,7 @@
       ]
     },
     {
-      "id": 187,
+      "id": 184,
       "term": "reasoning",
       "variants": [
         "reasoning"
@@ -8726,7 +8572,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 69,
+      "cluster": 58,
       "block": null,
       "neighbors": [
         {
@@ -8738,7 +8584,7 @@
         },
         {
           "term": "feedback",
-          "fused": 0.916667,
+          "fused": 0.958333,
           "ranks": {
             "cooc": 2
           }
@@ -8767,7 +8613,7 @@
       ]
     },
     {
-      "id": 188,
+      "id": 185,
       "term": "recall",
       "variants": [
         "recall"
@@ -8775,7 +8621,7 @@
       "aliases": [],
       "df": 10,
       "tag": false,
-      "cluster": 63,
+      "cluster": 64,
       "block": null,
       "neighbors": [
         {
@@ -8816,7 +8662,7 @@
       ]
     },
     {
-      "id": 189,
+      "id": 186,
       "term": "recommendations",
       "variants": [
         "recommendations"
@@ -8824,7 +8670,7 @@
       "aliases": [],
       "df": 3,
       "tag": false,
-      "cluster": 60,
+      "cluster": 73,
       "block": null,
       "neighbors": [
         {
@@ -8851,7 +8697,7 @@
       ]
     },
     {
-      "id": 190,
+      "id": 187,
       "term": "records",
       "variants": [
         "records"
@@ -8893,6 +8739,139 @@
       ]
     },
     {
+      "id": 188,
+      "term": "recover",
+      "variants": [
+        "recover"
+      ],
+      "aliases": [],
+      "df": 2,
+      "tag": false,
+      "cluster": 1,
+      "block": null,
+      "neighbors": [
+        {
+          "term": "extracting data",
+          "fused": 1.0,
+          "ranks": {
+            "cooc": 1
+          }
+        },
+        {
+          "term": "systematic review screening",
+          "fused": 0.458333,
+          "ranks": {
+            "cooc": 2
+          }
+        },
+        {
+          "term": "systematic review automation",
+          "fused": 0.423077,
+          "ranks": {
+            "cooc": 3
+          }
+        },
+        {
+          "term": "excel",
+          "fused": 0.392857,
+          "ranks": {
+            "cooc": 4
+          }
+        },
+        {
+          "term": "large language models",
+          "fused": 0.366667,
+          "ranks": {
+            "cooc": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": 189,
+      "term": "reducing",
+      "variants": [
+        "reducing"
+      ],
+      "aliases": [],
+      "df": 2,
+      "tag": false,
+      "cluster": 17,
+      "block": null,
+      "neighbors": [
+        {
+          "term": "reviewers",
+          "fused": 0.958333,
+          "ranks": {
+            "cooc": 1
+          }
+        },
+        {
+          "term": "creating",
+          "fused": 0.825,
+          "ranks": {
+            "cooc": 2
+          }
+        },
+        {
+          "term": "manual screening",
+          "fused": 0.815934,
+          "ranks": {
+            "cooc": 3
+          }
+        },
+        {
+          "term": "practice",
+          "fused": 0.785714,
+          "ranks": {
+            "cooc": 4
+          }
+        },
+        {
+          "term": "discussion",
+          "fused": 0.781863,
+          "ranks": {
+            "cooc": 7
+          }
+        }
+      ]
+    },
+    {
+      "id": 190,
+      "term": "refinement",
+      "variants": [
+        "refinement"
+      ],
+      "aliases": [],
+      "df": 2,
+      "tag": false,
+      "cluster": -1,
+      "block": null,
+      "neighbors": [
+        {
+          "term": "screening performance",
+          "fused": 0.866667,
+          "ranks": {
+            "cooc": 1
+          }
+        },
+        {
+          "term": "title",
+          "fused": 0.458333,
+          "ranks": {
+            "cooc": 2
+          }
+        },
+        {
+          "term": "screening",
+          "fused": 0.423077,
+          "ranks": {
+            "cooc": 3
+          }
+        }
+      ]
+    },
+    {
       "id": 191,
       "term": "relevance",
       "variants": [
@@ -8909,6 +8888,13 @@
           "fused": 0.88141,
           "ranks": {
             "cooc": 2
+          }
+        },
+        {
+          "term": "fine-tuned",
+          "fused": 0.682331,
+          "ranks": {
+            "cooc": 4
           }
         },
         {
@@ -8931,13 +8917,6 @@
           "ranks": {
             "cooc": null
           }
-        },
-        {
-          "term": "low cost",
-          "fused": 0.392857,
-          "ranks": {
-            "cooc": 4
-          }
         }
       ]
     },
@@ -8950,7 +8929,7 @@
       "aliases": [],
       "df": 4,
       "tag": false,
-      "cluster": 1,
+      "cluster": 2,
       "block": null,
       "neighbors": [
         {
@@ -9012,14 +8991,14 @@
         },
         {
           "term": "primary studies",
-          "fused": 0.85119,
+          "fused": 0.815934,
           "ranks": {
             "cooc": 4
           }
         },
         {
           "term": "streamline",
-          "fused": 0.789744,
+          "fused": 0.815934,
           "ranks": {
             "cooc": 3
           }
@@ -9033,9 +9012,9 @@
         },
         {
           "term": "processing",
-          "fused": 0.710417,
+          "fused": 0.733333,
           "ranks": {
-            "cooc": 6
+            "cooc": 5
           }
         }
       ]
@@ -9054,7 +9033,7 @@
       "neighbors": [
         {
           "term": "manual",
-          "fused": 0.84375,
+          "fused": 0.823529,
           "ranks": {
             "cooc": 1
           }
@@ -9099,7 +9078,7 @@
       "aliases": [],
       "df": 9,
       "tag": false,
-      "cluster": 40,
+      "cluster": 43,
       "block": null,
       "neighbors": [
         {
@@ -9132,7 +9111,7 @@
         },
         {
           "term": "publications",
-          "fused": 0.65614,
+          "fused": 0.641667,
           "ranks": {
             "cooc": 5
           }
@@ -9148,7 +9127,7 @@
       "aliases": [],
       "df": 4,
       "tag": false,
-      "cluster": 12,
+      "cluster": 14,
       "block": null,
       "neighbors": [
         {
@@ -9197,7 +9176,7 @@
       "aliases": [],
       "df": 4,
       "tag": false,
-      "cluster": 7,
+      "cluster": 9,
       "block": null,
       "neighbors": [
         {
@@ -9216,7 +9195,7 @@
         },
         {
           "term": "GPT-4's",
-          "fused": 0.728632,
+          "fused": 0.698077,
           "ranks": {
             "cooc": 3
           }
@@ -9249,12 +9228,12 @@
       ],
       "df": 2,
       "tag": false,
-      "cluster": 7,
+      "cluster": 9,
       "block": null,
       "neighbors": [
         {
           "term": "labels",
-          "fused": 0.85119,
+          "fused": 0.88141,
           "ranks": {
             "cooc": 2
           }
@@ -9320,7 +9299,7 @@
       "aliases": [],
       "df": 4,
       "tag": false,
-      "cluster": 51,
+      "cluster": 17,
       "block": null,
       "neighbors": [
         {
@@ -9331,31 +9310,31 @@
           }
         },
         {
-          "term": "screening time",
-          "fused": 0.88141,
+          "term": "reducing",
+          "fused": 0.958333,
           "ranks": {
             "cooc": 2
           }
         },
         {
-          "term": "disagreement",
-          "fused": 0.815934,
+          "term": "screening time",
+          "fused": 0.846154,
           "ranks": {
-            "cooc": 4
+            "cooc": 3
           }
         },
         {
-          "term": "experts",
-          "fused": 0.759524,
+          "term": "disagreement",
+          "fused": 0.789744,
           "ranks": {
             "cooc": 5
           }
         },
         {
-          "term": "manual screening",
-          "fused": 0.728632,
+          "term": "experts",
+          "fused": 0.736607,
           "ranks": {
-            "cooc": 3
+            "cooc": 6
           }
         }
       ]
@@ -9390,7 +9369,7 @@
       "aliases": [],
       "df": 5,
       "tag": false,
-      "cluster": 3,
+      "cluster": 5,
       "block": null,
       "neighbors": [
         {
@@ -9439,7 +9418,7 @@
       "aliases": [],
       "df": 7,
       "tag": false,
-      "cluster": 14,
+      "cluster": 13,
       "block": null,
       "neighbors": [
         {
@@ -9458,9 +9437,9 @@
         },
         {
           "term": "empirical",
-          "fused": 0.667279,
+          "fused": 0.649306,
           "ranks": {
-            "cooc": 7
+            "cooc": 8
           }
         },
         {
@@ -9488,7 +9467,7 @@
       "aliases": [],
       "df": 5,
       "tag": false,
-      "cluster": 6,
+      "cluster": 8,
       "block": null,
       "neighbors": [
         {
@@ -9537,7 +9516,7 @@
       "aliases": [],
       "df": 29,
       "tag": false,
-      "cluster": 30,
+      "cluster": 56,
       "block": 1,
       "neighbors": [
         {
@@ -9549,7 +9528,7 @@
         },
         {
           "term": "screening process of SRs",
-          "fused": 0.85119,
+          "fused": 0.88141,
           "ranks": {
             "cooc": 2
           }
@@ -9586,7 +9565,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 8,
+      "cluster": 10,
       "block": null,
       "neighbors": [
         {
@@ -9635,7 +9614,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 26,
+      "cluster": 31,
       "block": null,
       "neighbors": [
         {
@@ -9685,7 +9664,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 49,
+      "cluster": 47,
       "block": null,
       "neighbors": [
         {
@@ -9734,7 +9713,7 @@
       "aliases": [],
       "df": 6,
       "tag": false,
-      "cluster": 25,
+      "cluster": 30,
       "block": null,
       "neighbors": [
         {
@@ -9742,6 +9721,13 @@
           "fused": 0.958333,
           "ranks": {
             "cooc": 1
+          }
+        },
+        {
+          "term": "refinement",
+          "fused": 0.866667,
+          "ranks": {
+            "cooc": 5
           }
         },
         {
@@ -9760,14 +9746,7 @@
         },
         {
           "term": "prompts",
-          "fused": 0.759524,
-          "ranks": {
-            "cooc": 5
-          }
-        },
-        {
-          "term": "GPT-4's",
-          "fused": 0.6875,
+          "fused": 0.736607,
           "ranks": {
             "cooc": 6
           }
@@ -9784,42 +9763,42 @@
       "aliases": [],
       "df": 3,
       "tag": false,
-      "cluster": 73,
+      "cluster": 70,
       "block": null,
       "neighbors": [
         {
-          "term": "text",
+          "term": "title",
           "fused": 1.0,
           "ranks": {
             "cooc": 1
           }
         },
         {
-          "term": "title",
-          "fused": 0.916667,
+          "term": "text",
+          "fused": 0.958333,
           "ranks": {
             "cooc": 2
           }
         },
         {
-          "term": "high-performance",
-          "fused": 0.846154,
+          "term": "automatic",
+          "fused": 0.85119,
           "ranks": {
-            "cooc": 3
+            "cooc": 4
           }
         },
         {
-          "term": "automatic",
-          "fused": 0.825,
+          "term": "pipeline",
+          "fused": 0.759524,
           "ranks": {
             "cooc": 5
           }
         },
         {
-          "term": "pipeline",
-          "fused": 0.766827,
+          "term": "questions",
+          "fused": 0.698413,
           "ranks": {
-            "cooc": 6
+            "cooc": 8
           }
         }
       ]
@@ -9833,7 +9812,7 @@
       "aliases": [],
       "df": 3,
       "tag": false,
-      "cluster": 30,
+      "cluster": 56,
       "block": 1,
       "neighbors": [
         {
@@ -9851,17 +9830,17 @@
           }
         },
         {
+          "term": "screening process of SRs",
+          "fused": 0.923077,
+          "ranks": {
+            "cooc": 3
+          }
+        },
+        {
           "term": "screening",
           "fused": 0.892857,
           "ranks": {
             "cooc": 4
-          }
-        },
-        {
-          "term": "screening process of SRs",
-          "fused": 0.88141,
-          "ranks": {
-            "cooc": 3
           }
         },
         {
@@ -9882,21 +9861,28 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 30,
+      "cluster": 56,
       "block": 1,
       "neighbors": [
         {
-          "term": "abstract screening",
-          "fused": 0.958333,
+          "term": "screening process",
+          "fused": 0.923077,
           "ranks": {
             "cooc": 1
           }
         },
         {
-          "term": "screening process",
-          "fused": 0.88141,
+          "term": "abstract screening",
+          "fused": 0.916667,
           "ranks": {
             "cooc": 2
+          }
+        },
+        {
+          "term": "screening",
+          "fused": 0.88141,
+          "ranks": {
+            "cooc": 3
           }
         },
         {
@@ -9907,17 +9893,10 @@
           }
         },
         {
-          "term": "screening",
-          "fused": 0.85119,
+          "term": "screening process of systematic",
+          "fused": 0.815934,
           "ranks": {
             "cooc": 4
-          }
-        },
-        {
-          "term": "screening process of systematic",
-          "fused": 0.846154,
-          "ranks": {
-            "cooc": 3
           }
         }
       ]
@@ -9931,7 +9910,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 30,
+      "cluster": 56,
       "block": 1,
       "neighbors": [
         {
@@ -9949,10 +9928,10 @@
           }
         },
         {
-          "term": "screening process of SRs",
-          "fused": 0.846154,
+          "term": "conducting",
+          "fused": 0.866667,
           "ranks": {
-            "cooc": 3
+            "cooc": 5
           }
         },
         {
@@ -9981,7 +9960,7 @@
       "aliases": [],
       "df": 4,
       "tag": false,
-      "cluster": 14,
+      "cluster": 13,
       "block": null,
       "neighbors": [
         {
@@ -10030,7 +10009,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 56,
+      "cluster": 66,
       "block": null,
       "neighbors": [
         {
@@ -10049,7 +10028,7 @@
         },
         {
           "term": "reviewers",
-          "fused": 0.88141,
+          "fused": 0.846154,
           "ranks": {
             "cooc": 3
           }
@@ -10079,7 +10058,7 @@
       "aliases": [],
       "df": 7,
       "tag": false,
-      "cluster": 33,
+      "cluster": 35,
       "block": null,
       "neighbors": [
         {
@@ -10128,7 +10107,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 34,
+      "cluster": 36,
       "block": null,
       "neighbors": [
         {
@@ -10178,7 +10157,7 @@
       "aliases": [],
       "df": 4,
       "tag": false,
-      "cluster": 11,
+      "cluster": 12,
       "block": null,
       "neighbors": [
         {
@@ -10213,7 +10192,7 @@
           "term": "MCC",
           "fused": 0.710417,
           "ranks": {
-            "cooc": 6
+            "cooc": 5
           }
         }
       ]
@@ -10227,7 +10206,7 @@
       "aliases": [],
       "df": 4,
       "tag": false,
-      "cluster": 63,
+      "cluster": 64,
       "block": null,
       "neighbors": [
         {
@@ -10276,7 +10255,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 10,
+      "cluster": 11,
       "block": null,
       "neighbors": [
         {
@@ -10295,7 +10274,7 @@
         },
         {
           "term": "benchmark",
-          "fused": 0.802083,
+          "fused": 0.825,
           "ranks": {
             "cooc": 2
           }
@@ -10309,9 +10288,9 @@
         },
         {
           "term": "open-source",
-          "fused": 0.672222,
+          "fused": 0.65614,
           "ranks": {
-            "cooc": 8
+            "cooc": 9
           }
         }
       ]
@@ -10325,7 +10304,7 @@
       "aliases": [],
       "df": 5,
       "tag": false,
-      "cluster": 18,
+      "cluster": 19,
       "block": null,
       "neighbors": [
         {
@@ -10344,9 +10323,9 @@
         },
         {
           "term": "manual",
-          "fused": 0.716387,
+          "fused": 0.65614,
           "ranks": {
-            "cooc": 4
+            "cooc": 5
           }
         },
         {
@@ -10375,7 +10354,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 18,
+      "cluster": 19,
       "block": null,
       "neighbors": [
         {
@@ -10424,7 +10403,7 @@
       "aliases": [],
       "df": 3,
       "tag": false,
-      "cluster": 52,
+      "cluster": 33,
       "block": null,
       "neighbors": [
         {
@@ -10473,7 +10452,7 @@
       "aliases": [],
       "df": 3,
       "tag": false,
-      "cluster": 43,
+      "cluster": 45,
       "block": null,
       "neighbors": [
         {
@@ -10523,7 +10502,7 @@
       "aliases": [],
       "df": 5,
       "tag": false,
-      "cluster": 27,
+      "cluster": 32,
       "block": null,
       "neighbors": [
         {
@@ -10549,7 +10528,7 @@
         },
         {
           "term": "benchmark",
-          "fused": 0.789744,
+          "fused": 0.766827,
           "ranks": {
             "cooc": 3
           }
@@ -10572,7 +10551,7 @@
       "aliases": [],
       "df": 3,
       "tag": false,
-      "cluster": 22,
+      "cluster": 29,
       "block": null,
       "neighbors": [
         {
@@ -10590,24 +10569,24 @@
           }
         },
         {
-          "term": "full",
-          "fused": 0.712551,
+          "term": "principles",
+          "fused": 0.736607,
+          "ranks": {
+            "cooc": 4
+          }
+        },
+        {
+          "term": "screening decisions",
+          "fused": 0.698077,
           "ranks": {
             "cooc": 3
           }
         },
         {
-          "term": "principles",
-          "fused": 0.710417,
+          "term": "decisions",
+          "fused": 0.366667,
           "ranks": {
             "cooc": 5
-          }
-        },
-        {
-          "term": "screening decisions",
-          "fused": 0.682331,
-          "ranks": {
-            "cooc": 4
           }
         }
       ]
@@ -10627,7 +10606,7 @@
       "neighbors": [
         {
           "term": "title-abstract screening",
-          "fused": 0.84375,
+          "fused": 0.823529,
           "ranks": {
             "cooc": 1
           }
@@ -10672,7 +10651,7 @@
       "aliases": [],
       "df": 4,
       "tag": false,
-      "cluster": 34,
+      "cluster": 36,
       "block": null,
       "neighbors": [
         {
@@ -10721,42 +10700,42 @@
       "aliases": [],
       "df": 3,
       "tag": false,
-      "cluster": 72,
+      "cluster": 38,
       "block": null,
       "neighbors": [
         {
-          "term": "high-performance",
+          "term": "large language models",
           "fused": 0.958333,
           "ranks": {
             "cooc": 1
           }
         },
         {
-          "term": "large language models",
-          "fused": 0.916667,
+          "term": "title-abstract screening",
+          "fused": 0.825,
           "ranks": {
             "cooc": 2
           }
         },
         {
           "term": "replace humans",
-          "fused": 0.789744,
+          "fused": 0.815934,
           "ranks": {
-            "cooc": 5
+            "cooc": 4
           }
         },
         {
-          "term": "title-abstract screening",
-          "fused": 0.789744,
+          "term": "ensembles",
+          "fused": 0.766827,
           "ranks": {
             "cooc": 3
           }
         },
         {
-          "term": "ensembles",
-          "fused": 0.736607,
+          "term": "processing",
+          "fused": 0.716387,
           "ranks": {
-            "cooc": 4
+            "cooc": 7
           }
         }
       ]
@@ -10770,7 +10749,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": -1,
+      "cluster": 38,
       "block": null,
       "neighbors": [
         {
@@ -10812,7 +10791,7 @@
       "aliases": [],
       "df": 4,
       "tag": false,
-      "cluster": -1,
+      "cluster": 54,
       "block": null,
       "neighbors": [
         {
@@ -10914,7 +10893,7 @@
       ],
       "df": 30,
       "tag": false,
-      "cluster": 44,
+      "cluster": 51,
       "block": 0,
       "neighbors": [
         {
@@ -10963,7 +10942,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 26,
+      "cluster": 31,
       "block": null,
       "neighbors": [
         {
@@ -10988,17 +10967,17 @@
           }
         },
         {
+          "term": "fine-tuning",
+          "fused": 0.825,
+          "ranks": {
+            "cooc": 5
+          }
+        },
+        {
           "term": "systematic review screening",
           "fused": 0.815934,
           "ranks": {
             "cooc": 3
-          }
-        },
-        {
-          "term": "fine-tuning",
-          "fused": 0.802083,
-          "ranks": {
-            "cooc": 6
           }
         }
       ]
@@ -11013,18 +10992,11 @@
       "df": 2,
       "tag": false,
       "cluster": -1,
-      "block": null,
+      "block": 0,
       "neighbors": [
         {
-          "term": "evidence synthesis",
-          "fused": 0.641667,
-          "ranks": {
-            "cooc": 5
-          }
-        },
-        {
           "term": "systematic review screening",
-          "fused": 0.5,
+          "fused": 0.789474,
           "ranks": {
             "cooc": 1
           }
@@ -11048,6 +11020,13 @@
           "fused": 0.392857,
           "ranks": {
             "cooc": 4
+          }
+        },
+        {
+          "term": "evidence synthesis",
+          "fused": 0.366667,
+          "ranks": {
+            "cooc": 5
           }
         }
       ]
@@ -11089,7 +11068,7 @@
       "aliases": [],
       "df": 4,
       "tag": false,
-      "cluster": 44,
+      "cluster": 51,
       "block": 0,
       "neighbors": [
         {
@@ -11114,17 +11093,17 @@
           }
         },
         {
-          "term": "automated systematic review",
-          "fused": 0.823529,
-          "ranks": {
-            "cooc": 7
-          }
-        },
-        {
           "term": "systematic review automation",
           "fused": 0.815934,
           "ranks": {
             "cooc": 4
+          }
+        },
+        {
+          "term": "automated systematic review",
+          "fused": 0.802083,
+          "ranks": {
+            "cooc": 6
           }
         }
       ]
@@ -11138,7 +11117,7 @@
       "aliases": [],
       "df": 3,
       "tag": false,
-      "cluster": 22,
+      "cluster": 29,
       "block": null,
       "neighbors": [
         {
@@ -11170,10 +11149,10 @@
           }
         },
         {
-          "term": "benchmark",
-          "fused": 0.736607,
+          "term": "title-abstract screening",
+          "fused": 0.698413,
           "ranks": {
-            "cooc": 6
+            "cooc": 4
           }
         }
       ]
@@ -11188,12 +11167,12 @@
       "aliases": [],
       "df": 9,
       "tag": false,
-      "cluster": 73,
+      "cluster": 70,
       "block": null,
       "neighbors": [
         {
           "term": "screening phase",
-          "fused": 1.0,
+          "fused": 0.958333,
           "ranks": {
             "cooc": 1
           }
@@ -11207,7 +11186,7 @@
         },
         {
           "term": "full-text",
-          "fused": 0.88141,
+          "fused": 0.916667,
           "ranks": {
             "cooc": 2
           }
@@ -11220,10 +11199,10 @@
           }
         },
         {
-          "term": "feedback",
+          "term": "full-text screening",
           "fused": 0.61875,
           "ranks": {
-            "cooc": 10
+            "cooc": 6
           }
         }
       ]
@@ -11237,7 +11216,7 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 9,
+      "cluster": 4,
       "block": null,
       "neighbors": [
         {
@@ -11262,17 +11241,17 @@
           }
         },
         {
-          "term": "primary",
-          "fused": 0.641667,
-          "ranks": {
-            "cooc": 5
-          }
-        },
-        {
           "term": "efficacy",
           "fused": 0.595029,
           "ranks": {
             "cooc": 9
+          }
+        },
+        {
+          "term": "GPT-4o",
+          "fused": 0.580556,
+          "ranks": {
+            "cooc": 10
           }
         }
       ]
@@ -11287,11 +11266,11 @@
       "aliases": [],
       "df": 14,
       "tag": false,
-      "cluster": 72,
-      "block": 2,
+      "cluster": 70,
+      "block": null,
       "neighbors": [
         {
-          "term": "high-performance",
+          "term": "screening phase",
           "fused": 1.0,
           "ranks": {
             "cooc": 1
@@ -11299,28 +11278,28 @@
         },
         {
           "term": "classification",
-          "fused": 0.923077,
-          "ranks": {
-            "cooc": 3
-          }
-        },
-        {
-          "term": "screening phase",
-          "fused": 0.916667,
+          "fused": 0.958333,
           "ranks": {
             "cooc": 2
           }
         },
         {
           "term": "automating",
-          "fused": 0.85119,
+          "fused": 0.88141,
           "ranks": {
-            "cooc": 4
+            "cooc": 3
           }
         },
         {
           "term": "benchmark",
-          "fused": 0.667279,
+          "fused": 0.759524,
+          "ranks": {
+            "cooc": 5
+          }
+        },
+        {
+          "term": "title-abstract screening",
+          "fused": 0.61875,
           "ranks": {
             "cooc": 6
           }
@@ -11354,13 +11333,6 @@
           }
         },
         {
-          "term": "step",
-          "fused": 0.84375,
-          "ranks": {
-            "cooc": 6
-          }
-        },
-        {
           "term": "abstract screening",
           "fused": 0.825,
           "ranks": {
@@ -11369,9 +11341,16 @@
         },
         {
           "term": "streamline",
-          "fused": 0.789744,
+          "fused": 0.825,
           "ranks": {
             "cooc": 5
+          }
+        },
+        {
+          "term": "step",
+          "fused": 0.823529,
+          "ranks": {
+            "cooc": 7
           }
         }
       ]
@@ -11386,7 +11365,7 @@
       "aliases": [],
       "df": 4,
       "tag": false,
-      "cluster": 15,
+      "cluster": 53,
       "block": null,
       "neighbors": [
         {
@@ -11436,7 +11415,7 @@
       "aliases": [],
       "df": 6,
       "tag": false,
-      "cluster": 67,
+      "cluster": 26,
       "block": null,
       "neighbors": [
         {
@@ -11444,6 +11423,13 @@
           "fused": 1.0,
           "ranks": {
             "cooc": 1
+          }
+        },
+        {
+          "term": "agree",
+          "fused": 0.698077,
+          "ranks": {
+            "cooc": 3
           }
         },
         {
@@ -11458,13 +11444,6 @@
           "fused": 0.458333,
           "ranks": {
             "cooc": 2
-          }
-        },
-        {
-          "term": "agree",
-          "fused": 0.423077,
-          "ranks": {
-            "cooc": 3
           }
         },
         {
@@ -11485,7 +11464,7 @@
       "aliases": [],
       "df": 6,
       "tag": false,
-      "cluster": 40,
+      "cluster": 43,
       "block": null,
       "neighbors": [
         {
@@ -11511,7 +11490,7 @@
         },
         {
           "term": "assisting",
-          "fused": 0.710417,
+          "fused": 0.736607,
           "ranks": {
             "cooc": 6
           }
@@ -11534,39 +11513,39 @@
       "aliases": [],
       "df": 3,
       "tag": false,
-      "cluster": 64,
+      "cluster": 61,
       "block": null,
       "neighbors": [
         {
-          "term": "greater",
-          "fused": 1.0,
+          "term": "manual screening",
+          "fused": 0.958333,
           "ranks": {
             "cooc": 1
           }
         },
         {
-          "term": "manual screening",
-          "fused": 0.916667,
+          "term": "evidence synthesis",
+          "fused": 0.802083,
           "ranks": {
             "cooc": 2
           }
         },
         {
-          "term": "evidence synthesis",
-          "fused": 0.766827,
+          "term": "clinical",
+          "fused": 0.423077,
           "ranks": {
             "cooc": 3
           }
         },
         {
-          "term": "clinical",
+          "term": "text",
           "fused": 0.392857,
           "ranks": {
             "cooc": 4
           }
         },
         {
-          "term": "text",
+          "term": "screening",
           "fused": 0.366667,
           "ranks": {
             "cooc": 5
@@ -11584,12 +11563,12 @@
       "aliases": [],
       "df": 4,
       "tag": false,
-      "cluster": 38,
+      "cluster": 44,
       "block": null,
       "neighbors": [
         {
           "term": "automated systematic review",
-          "fused": 0.958333,
+          "fused": 1.0,
           "ranks": {
             "cooc": 1
           }
@@ -11633,7 +11612,7 @@
       "aliases": [],
       "df": 3,
       "tag": false,
-      "cluster": 6,
+      "cluster": 8,
       "block": null,
       "neighbors": [
         {
@@ -11652,7 +11631,7 @@
         },
         {
           "term": "manual screening",
-          "fused": 0.712551,
+          "fused": 0.698077,
           "ranks": {
             "cooc": 3
           }
@@ -11682,7 +11661,7 @@
       "aliases": [],
       "df": 5,
       "tag": false,
-      "cluster": 70,
+      "cluster": 22,
       "block": null,
       "neighbors": [
         {
@@ -11708,7 +11687,7 @@
         },
         {
           "term": "systematic review automation",
-          "fused": 0.747807,
+          "fused": 0.763889,
           "ranks": {
             "cooc": 2
           }
@@ -11737,6 +11716,16 @@
     {
       "id": 1,
       "terms": [
+        "extracting data",
+        "recover"
+      ],
+      "attached": [],
+      "coverage": 4,
+      "stability": 1996.314496
+    },
+    {
+      "id": 2,
+      "terms": [
         "academic",
         "reliability"
       ],
@@ -11745,7 +11734,7 @@
       "stability": 1993.565075
     },
     {
-      "id": 2,
+      "id": 3,
       "terms": [
         "gains",
         "quality"
@@ -11755,18 +11744,28 @@
       "stability": 1990.8733
     },
     {
-      "id": 3,
+      "id": 4,
+      "terms": [
+        "final",
+        "time savings"
+      ],
+      "attached": [],
+      "coverage": 29,
+      "stability": 16.211249
+    },
+    {
+      "id": 5,
       "terms": [
         "enabling",
         "large-scale",
         "scale"
       ],
       "attached": [],
-      "coverage": 21,
+      "coverage": 23,
       "stability": 1997.751476
     },
     {
-      "id": 4,
+      "id": 6,
       "terms": [
         "generalizability",
         "performance improvement"
@@ -11776,7 +11775,7 @@
       "stability": 1989.945538
     },
     {
-      "id": 5,
+      "id": 7,
       "terms": [
         "ChatGPT",
         "OpenAI"
@@ -11786,7 +11785,7 @@
       "stability": 1.646573
     },
     {
-      "id": 6,
+      "id": 8,
       "terms": [
         "human judgment",
         "screen",
@@ -11797,7 +11796,7 @@
       "stability": 2006.392045
     },
     {
-      "id": 7,
+      "id": 9,
       "terms": [
         "labels",
         "retrieval",
@@ -11805,10 +11804,10 @@
       ],
       "attached": [],
       "coverage": 10,
-      "stability": 1989.629688
+      "stability": 1991.316467
     },
     {
-      "id": 8,
+      "id": 10,
       "terms": [
         "differences",
         "MCC",
@@ -11819,17 +11818,7 @@
       "stability": 1998.351737
     },
     {
-      "id": 9,
-      "terms": [
-        "final",
-        "time savings"
-      ],
-      "attached": [],
-      "coverage": 29,
-      "stability": 14.302701
-    },
-    {
-      "id": 10,
+      "id": 11,
       "terms": [
         "imbalance",
         "prompts",
@@ -11841,7 +11830,7 @@
       "stability": 1988.839839
     },
     {
-      "id": 11,
+      "id": 12,
       "terms": [
         "containing",
         "secondary studies"
@@ -11851,7 +11840,17 @@
       "stability": 1976.284585
     },
     {
-      "id": 12,
+      "id": 13,
+      "terms": [
+        "scientific",
+        "screening tasks"
+      ],
+      "attached": [],
+      "coverage": 14,
+      "stability": 5.775455
+    },
+    {
+      "id": 14,
       "terms": [
         "labor",
         "labour",
@@ -11862,7 +11861,7 @@
       "stability": 1984.937994
     },
     {
-      "id": 13,
+      "id": 15,
       "terms": [
         "component",
         "elements"
@@ -11872,29 +11871,6 @@
       ],
       "coverage": 20,
       "stability": 21.208662
-    },
-    {
-      "id": 14,
-      "terms": [
-        "scientific",
-        "screening tasks"
-      ],
-      "attached": [],
-      "coverage": 14,
-      "stability": 5.775455
-    },
-    {
-      "id": 15,
-      "terms": [
-        "disagreement",
-        "evidence synthesis",
-        "trials"
-      ],
-      "attached": [
-        "systematic review creation"
-      ],
-      "coverage": 20,
-      "stability": 51.234599
     },
     {
       "id": 16,
@@ -11911,6 +11887,17 @@
     {
       "id": 17,
       "terms": [
+        "human reviewers",
+        "reducing",
+        "reviewers"
+      ],
+      "attached": [],
+      "coverage": 7,
+      "stability": 2004.063431
+    },
+    {
+      "id": 18,
+      "terms": [
         "fine-tuning",
         "natural language processing",
         "processing"
@@ -11920,7 +11907,7 @@
       "stability": 1998.351737
     },
     {
-      "id": 18,
+      "id": 19,
       "terms": [
         "software engineering",
         "software engineering systematic review"
@@ -11930,20 +11917,17 @@
       "stability": 1986.649714
     },
     {
-      "id": 19,
+      "id": 20,
       "terms": [
-        "guiding",
-        "inform",
-        "medicine"
+        "PRISMA",
+        "PRISMA guidelines"
       ],
-      "attached": [
-        "intervention"
-      ],
-      "coverage": 20,
-      "stability": 2003.412071
+      "attached": [],
+      "coverage": 4,
+      "stability": 1976.284585
     },
     {
-      "id": 20,
+      "id": 21,
       "terms": [
         "content",
         "practice"
@@ -11955,25 +11939,17 @@
       "stability": 1976.284585
     },
     {
-      "id": 21,
-      "terms": [
-        "PRISMA",
-        "PRISMA guidelines"
-      ],
-      "attached": [],
-      "coverage": 4,
-      "stability": 1976.284585
-    },
-    {
       "id": 22,
       "terms": [
-        "PICO",
-        "standard",
-        "systematic review tasks"
+        "mode",
+        "prompting",
+        "zero-shot"
       ],
-      "attached": [],
-      "coverage": 17,
-      "stability": 1988.336492
+      "attached": [
+        "relevance"
+      ],
+      "coverage": 20,
+      "stability": 1987.747406
     },
     {
       "id": 23,
@@ -12003,16 +11979,76 @@
     {
       "id": 25,
       "terms": [
+        "guiding",
+        "inform",
+        "medicine"
+      ],
+      "attached": [
+        "intervention"
+      ],
+      "coverage": 20,
+      "stability": 2003.412071
+    },
+    {
+      "id": 26,
+      "terms": [
+        "experts",
+        "user"
+      ],
+      "attached": [
+        "agree"
+      ],
+      "coverage": 30,
+      "stability": 1983.276158
+    },
+    {
+      "id": 27,
+      "terms": [
+        "instruction",
+        "promise"
+      ],
+      "attached": [],
+      "coverage": 13,
+      "stability": 0.0
+    },
+    {
+      "id": 28,
+      "terms": [
+        "claude",
+        "GPT-4o"
+      ],
+      "attached": [
+        "LLaMA"
+      ],
+      "coverage": 16,
+      "stability": 1953.125
+    },
+    {
+      "id": 29,
+      "terms": [
+        "PICO",
+        "standard",
+        "systematic review tasks"
+      ],
+      "attached": [],
+      "coverage": 11,
+      "stability": 1988.336492
+    },
+    {
+      "id": 30,
+      "terms": [
         "LLM screening",
         "LLM screening performance",
         "screening performance"
       ],
-      "attached": [],
+      "attached": [
+        "refinement"
+      ],
       "coverage": 18,
       "stability": 1998.351737
     },
     {
-      "id": 26,
+      "id": 31,
       "terms": [
         "automation",
         "combining",
@@ -12028,75 +12064,38 @@
       "stability": 2018.78367
     },
     {
-      "id": 27,
+      "id": 32,
       "terms": [
         "exclusion criteria",
         "stages"
       ],
       "attached": [],
-      "coverage": 13,
-      "stability": 1976.284585
-    },
-    {
-      "id": 28,
-      "terms": [
-        "instruction",
-        "promise"
-      ],
-      "attached": [],
-      "coverage": 13,
-      "stability": 0.0
-    },
-    {
-      "id": 29,
-      "terms": [
-        "claude",
-        "GPT-4o"
-      ],
-      "attached": [
-        "LLaMA"
-      ],
-      "coverage": 20,
-      "stability": 1953.125
-    },
-    {
-      "id": 30,
-      "terms": [
-        "abstract screening",
-        "screening",
-        "screening process",
-        "screening process of SRs",
-        "screening process of systematic"
-      ],
-      "attached": [],
-      "coverage": 30,
-      "stability": 2018.901184
-    },
-    {
-      "id": 31,
-      "terms": [
-        "metrics",
-        "primary",
-        "primary studies"
-      ],
-      "attached": [
-        "baseline"
-      ],
-      "coverage": 19,
-      "stability": 1977.260046
-    },
-    {
-      "id": 32,
-      "terms": [
-        "calibration",
-        "error"
-      ],
-      "attached": [],
-      "coverage": 7,
+      "coverage": 10,
       "stability": 1976.284585
     },
     {
       "id": 33,
+      "terms": [
+        "empirical",
+        "qualitative",
+        "speed"
+      ],
+      "attached": [],
+      "coverage": 18,
+      "stability": 1987.864377
+    },
+    {
+      "id": 34,
+      "terms": [
+        "clinical",
+        "foundation"
+      ],
+      "attached": [],
+      "coverage": 18,
+      "stability": 1976.284585
+    },
+    {
+      "id": 35,
       "terms": [
         "literature search",
         "search"
@@ -12106,7 +12105,7 @@
       "stability": 1976.284585
     },
     {
-      "id": 34,
+      "id": 36,
       "terms": [
         "generate",
         "query",
@@ -12118,50 +12117,60 @@
       "stability": 1988.839839
     },
     {
-      "id": 35,
-      "terms": [
-        "explicit inclusion",
-        "inclusion"
-      ],
-      "attached": [],
-      "coverage": 18,
-      "stability": 1983.276158
-    },
-    {
-      "id": 36,
-      "terms": [
-        "despite",
-        "maintaining"
-      ],
-      "attached": [],
-      "coverage": 10,
-      "stability": 1986.649714
-    },
-    {
       "id": 37,
       "terms": [
-        "creating",
-        "human oversight",
-        "large volumes"
+        "effectiveness",
+        "positive"
       ],
-      "attached": [
-        "synthesizing"
-      ],
-      "coverage": 18,
-      "stability": 1995.696417
+      "attached": [],
+      "coverage": 14,
+      "stability": 0.0
     },
     {
       "id": 38,
       "terms": [
-        "automated systematic review",
-        "workflows"
+        "ensembles",
+        "false negative",
+        "large language models",
+        "negative",
+        "negative rate",
+        "streamline",
+        "study screening"
       ],
-      "attached": [],
-      "coverage": 20,
-      "stability": 30.151158
+      "attached": [
+        "inference",
+        "opportunities",
+        "ready",
+        "replace humans"
+      ],
+      "coverage": 29,
+      "stability": 2027.355318
     },
     {
       "id": 39,
+      "terms": [
+        "metrics",
+        "primary",
+        "primary studies"
+      ],
+      "attached": [
+        "baseline"
+      ],
+      "coverage": 15,
+      "stability": 1977.260046
+    },
+    {
+      "id": 40,
+      "terms": [
+        "calibration",
+        "error"
+      ],
+      "attached": [],
+      "coverage": 7,
+      "stability": 1976.284585
+    },
+    {
+      "id": 41,
       "terms": [
         "computational",
         "cost",
@@ -12173,7 +12182,19 @@
       "stability": 1999.44417
     },
     {
-      "id": 40,
+      "id": 42,
+      "terms": [
+        "BERT",
+        "embedding",
+        "neural",
+        "ranking"
+      ],
+      "attached": [],
+      "coverage": 10,
+      "stability": 1988.839839
+    },
+    {
+      "id": 43,
       "terms": [
         "community",
         "researchers",
@@ -12184,29 +12205,17 @@
       "stability": 1992.80774
     },
     {
-      "id": 41,
+      "id": 44,
       "terms": [
-        "excel",
-        "generative artificial intelligence"
+        "automated systematic review",
+        "workflows"
       ],
       "attached": [],
-      "coverage": 29,
-      "stability": 31.986663
+      "coverage": 30,
+      "stability": 1983.276158
     },
     {
-      "id": 42,
-      "terms": [
-        "BERT",
-        "embedding",
-        "neural",
-        "ranking"
-      ],
-      "attached": [],
-      "coverage": 9,
-      "stability": 1977.260046
-    },
-    {
-      "id": 43,
+      "id": 45,
       "terms": [
         "benchmark",
         "benchmark dataset",
@@ -12217,46 +12226,32 @@
       "stability": 2003.412071
     },
     {
-      "id": 44,
-      "terms": [
-        "systematic reviews",
-        "systematic review screening"
-      ],
-      "attached": [
-        "agree",
-        "systematic literature reviews",
-        "systematic review process"
-      ],
-      "coverage": 30,
-      "stability": 1974.333662
-    },
-    {
-      "id": 45,
-      "terms": [
-        "build",
-        "create"
-      ],
-      "attached": [],
-      "coverage": 19,
-      "stability": 21.208662
-    },
-    {
       "id": 46,
       "terms": [
-        "combinations",
-        "GPT-4",
-        "GPT-4's",
-        "input",
-        "literature screening"
+        "costly",
+        "fine-tuned"
       ],
-      "attached": [
-        "hour"
-      ],
-      "coverage": 21,
-      "stability": 1989.8153
+      "attached": [],
+      "coverage": 12,
+      "stability": 0.0
     },
     {
       "id": 47,
+      "terms": [
+        "decisions",
+        "decision-making",
+        "screening decisions"
+      ],
+      "attached": [
+        "dynamic",
+        "gap",
+        "health"
+      ],
+      "coverage": 14,
+      "stability": 1984.937994
+    },
+    {
+      "id": 48,
       "terms": [
         "mean",
         "precision",
@@ -12269,80 +12264,136 @@
       "stability": 1977.260046
     },
     {
-      "id": 48,
-      "terms": [
-        "costly",
-        "fine-tuned"
-      ],
-      "attached": [],
-      "coverage": 12,
-      "stability": 0.0
-    },
-    {
       "id": 49,
       "terms": [
-        "decisions",
-        "decision-making",
-        "screening decisions"
+        "combinations",
+        "GPT-4",
+        "GPT-4's",
+        "input",
+        "literature screening"
       ],
       "attached": [
-        "dynamic",
-        "gap",
-        "health"
+        "assisting",
+        "hour"
       ],
-      "coverage": 16,
-      "stability": 1984.937994
+      "coverage": 21,
+      "stability": 1989.8153
     },
     {
       "id": 50,
       "terms": [
-        "architecture",
-        "automating",
-        "capabilities",
-        "efficacy",
-        "outputs"
+        "agreement",
+        "deployment"
       ],
       "attached": [],
-      "coverage": 23,
-      "stability": 2012.141981
+      "coverage": 13,
+      "stability": 1986.649714
     },
     {
       "id": 51,
       "terms": [
-        "human reviewers",
-        "reviewers"
+        "systematic reviews",
+        "systematic review screening"
       ],
-      "attached": [],
-      "coverage": 7,
-      "stability": 1983.276158
+      "attached": [
+        "systematic literature reviews",
+        "systematic review creation",
+        "systematic review process"
+      ],
+      "coverage": 30,
+      "stability": 1974.333662
     },
     {
       "id": 52,
       "terms": [
-        "empirical",
-        "qualitative",
-        "speed"
+        "build",
+        "create"
       ],
-      "attached": [
-        "effectiveness"
-      ],
-      "coverage": 11,
-      "stability": 1987.864377
+      "attached": [],
+      "coverage": 19,
+      "stability": 21.208662
     },
     {
       "id": 53,
       "terms": [
-        "clinical",
-        "foundation"
+        "disagreement",
+        "evidence synthesis",
+        "trials"
       ],
-      "attached": [
-        "biomedical"
-      ],
-      "coverage": 22,
-      "stability": 1976.284585
+      "attached": [],
+      "coverage": 17,
+      "stability": 47.979994
     },
     {
       "id": 54,
+      "terms": [
+        "creating",
+        "human oversight",
+        "large volumes",
+        "synthesizing"
+      ],
+      "attached": [
+        "answer"
+      ],
+      "coverage": 18,
+      "stability": 1998.351737
+    },
+    {
+      "id": 55,
+      "terms": [
+        "explicit inclusion",
+        "inclusion"
+      ],
+      "attached": [],
+      "coverage": 18,
+      "stability": 1983.276158
+    },
+    {
+      "id": 56,
+      "terms": [
+        "abstract screening",
+        "screening",
+        "screening process",
+        "screening process of SRs",
+        "screening process of systematic"
+      ],
+      "attached": [],
+      "coverage": 30,
+      "stability": 2008.296853
+    },
+    {
+      "id": 57,
+      "terms": [
+        "lack",
+        "rapid development"
+      ],
+      "attached": [],
+      "coverage": 10,
+      "stability": 1983.276158
+    },
+    {
+      "id": 58,
+      "terms": [
+        "criteria",
+        "feedback",
+        "reasoning"
+      ],
+      "attached": [],
+      "coverage": 20,
+      "stability": 1998.351737
+    },
+    {
+      "id": 59,
+      "terms": [
+        "excel",
+        "generative artificial intelligence"
+      ],
+      "attached": [],
+      "coverage": 19,
+      "stability": 30.151158
+    },
+    {
+      "id": 60,
       "terms": [
         "interface",
         "open-source"
@@ -12352,98 +12403,47 @@
       "stability": 1983.276158
     },
     {
-      "id": 55,
-      "terms": [
-        "lack",
-        "rapid development"
-      ],
-      "attached": [],
-      "coverage": 14,
-      "stability": 1983.276158
-    },
-    {
-      "id": 56,
-      "terms": [
-        "burden",
-        "low cost",
-        "screening time"
-      ],
-      "attached": [
-        "data extraction",
-        "extracting data",
-        "human experts"
-      ],
-      "coverage": 27,
-      "stability": 1984.937994
-    },
-    {
-      "id": 57,
-      "terms": [
-        "efforts",
-        "published systematic review"
-      ],
-      "attached": [
-        "risks"
-      ],
-      "coverage": 16,
-      "stability": 21.208662
-    },
-    {
-      "id": 58,
-      "terms": [
-        "agreement",
-        "deployment"
-      ],
-      "attached": [],
-      "coverage": 13,
-      "stability": 1983.276158
-    },
-    {
-      "id": 59,
-      "terms": [
-        "excludes",
-        "high recall"
-      ],
-      "attached": [],
-      "coverage": 22,
-      "stability": 1976.284585
-    },
-    {
-      "id": 60,
-      "terms": [
-        "boundary",
-        "recommendations"
-      ],
-      "attached": [],
-      "coverage": 10,
-      "stability": 1976.284585
-    },
-    {
       "id": 61,
       "terms": [
-        "medical",
-        "medical systematic reviews"
+        "iterative",
+        "manual",
+        "manual screening",
+        "web"
       ],
-      "attached": [],
-      "coverage": 25,
-      "stability": 0.0
+      "attached": [
+        "discussion",
+        "reporting"
+      ],
+      "coverage": 20,
+      "stability": 1999.44417
     },
     {
       "id": 62,
       "terms": [
-        "conducting",
-        "conducting systematic reviews"
+        "automatic",
+        "rapid"
       ],
       "attached": [
-        "cochrane",
-        "publications",
-        "questions"
+        "agents"
       ],
-      "coverage": 30,
-      "stability": 1953.125
+      "coverage": 19,
+      "stability": 1976.284585
     },
     {
       "id": 63,
+      "terms": [
+        "architecture",
+        "automating",
+        "capabilities",
+        "efficacy",
+        "outputs"
+      ],
+      "attached": [],
+      "coverage": 23,
+      "stability": 2003.708091
+    },
+    {
+      "id": 64,
       "terms": [
         "high sensitivity",
         "LLM-human",
@@ -12456,94 +12456,7 @@
       "stability": 2017.898563
     },
     {
-      "id": 64,
-      "terms": [
-        "greater",
-        "web"
-      ],
-      "attached": [],
-      "coverage": 14,
-      "stability": 1976.284585
-    },
-    {
       "id": 65,
-      "terms": [
-        "iterative",
-        "manual",
-        "manual screening"
-      ],
-      "attached": [
-        "discussion",
-        "reporting"
-      ],
-      "coverage": 23,
-      "stability": 1987.864377
-    },
-    {
-      "id": 66,
-      "terms": [
-        "automatic",
-        "rapid"
-      ],
-      "attached": [
-        "agents"
-      ],
-      "coverage": 19,
-      "stability": 1976.284585
-    },
-    {
-      "id": 67,
-      "terms": [
-        "experts",
-        "user"
-      ],
-      "attached": [
-        "study screening"
-      ],
-      "coverage": 11,
-      "stability": 1983.276158
-    },
-    {
-      "id": 68,
-      "terms": [
-        "feedback",
-        "full",
-        "full-text",
-        "full-text screening"
-      ],
-      "attached": [
-        "assisting",
-        "package"
-      ],
-      "coverage": 23,
-      "stability": 1988.839839
-    },
-    {
-      "id": 69,
-      "terms": [
-        "criteria",
-        "reasoning"
-      ],
-      "attached": [],
-      "coverage": 13,
-      "stability": 1976.284585
-    },
-    {
-      "id": 70,
-      "terms": [
-        "mode",
-        "prompting",
-        "zero-shot"
-      ],
-      "attached": [
-        "answer",
-        "relevance"
-      ],
-      "coverage": 20,
-      "stability": 1987.747406
-    },
-    {
-      "id": 71,
       "terms": [
         "efficiency",
         "nature"
@@ -12553,29 +12466,67 @@
       "stability": 28.380945
     },
     {
-      "id": 72,
+      "id": 66,
+      "terms": [
+        "burden",
+        "low cost",
+        "screening time"
+      ],
+      "attached": [
+        "data extraction",
+        "human experts"
+      ],
+      "coverage": 28,
+      "stability": 1984.937994
+    },
+    {
+      "id": 67,
+      "terms": [
+        "efforts",
+        "published systematic review"
+      ],
+      "attached": [
+        "risks"
+      ],
+      "coverage": 16,
+      "stability": 21.208662
+    },
+    {
+      "id": 68,
+      "terms": [
+        "despite",
+        "maintaining"
+      ],
+      "attached": [],
+      "coverage": 10,
+      "stability": 1983.276158
+    },
+    {
+      "id": 69,
+      "terms": [
+        "full-text",
+        "full-text screening"
+      ],
+      "attached": [
+        "package"
+      ],
+      "coverage": 13,
+      "stability": 1976.284585
+    },
+    {
+      "id": 70,
       "terms": [
         "classification",
-        "high-performance",
-        "streamline",
+        "screening phase",
+        "text",
         "title"
       ],
       "attached": [],
-      "coverage": 28,
-      "stability": 1988.839839
+      "coverage": 25,
+      "stability": 1995.542325
     },
     {
-      "id": 73,
-      "terms": [
-        "screening phase",
-        "text"
-      ],
-      "attached": [],
-      "coverage": 16,
-      "stability": 1974.333662
-    },
-    {
-      "id": 74,
+      "id": 71,
       "terms": [
         "code",
         "pipeline"
@@ -12585,38 +12536,56 @@
       "stability": 21.208662
     },
     {
-      "id": 75,
+      "id": 72,
       "terms": [
-        "ensembles",
-        "large language models"
+        "excludes",
+        "high recall"
       ],
-      "attached": [
-        "inference",
-        "opportunities",
-        "ready",
-        "replace humans"
-      ],
-      "coverage": 29,
-      "stability": 0.0
+      "attached": [],
+      "coverage": 19,
+      "stability": 1976.284585
     },
     {
-      "id": 76,
+      "id": 73,
       "terms": [
-        "negative",
-        "negative rate"
+        "boundary",
+        "recommendations"
+      ],
+      "attached": [],
+      "coverage": 10,
+      "stability": 1976.284585
+    },
+    {
+      "id": 74,
+      "terms": [
+        "conducting",
+        "medical",
+        "medical systematic reviews"
       ],
       "attached": [
-        "false negative",
-        "positive"
+        "biomedical",
+        "cochrane"
       ],
-      "coverage": 14,
-      "stability": 1953.125
+      "coverage": 25,
+      "stability": 31.812994
+    },
+    {
+      "id": 75,
+      "terms": [
+        "conducting systematic reviews",
+        "questions"
+      ],
+      "attached": [
+        "publications"
+      ],
+      "coverage": 21,
+      "stability": 21.208662
     }
   ],
   "blocks": [
     {
       "id": 0,
-      "cluster": 44,
+      "cluster": 51,
       "label": "systematic reviews",
       "terms": [
         "systematic reviews",
@@ -12648,6 +12617,12 @@
           "provenance": "attached",
           "df": 2,
           "evidence": null
+        },
+        {
+          "term": "systematic review creation",
+          "provenance": "attached",
+          "df": 2,
+          "evidence": null
         }
       ],
       "pruned": [
@@ -12658,6 +12633,10 @@
         {
           "term": "systematic review screening",
           "subsumed_by": "systematic review"
+        },
+        {
+          "term": "systematic review creation",
+          "subsumed_by": "systematic review"
         }
       ],
       "coverage": 30,
@@ -12665,7 +12644,7 @@
     },
     {
       "id": 1,
-      "cluster": 30,
+      "cluster": 56,
       "label": "screening",
       "terms": [
         "screening",
@@ -12736,17 +12715,15 @@
     },
     {
       "id": 2,
-      "cluster": 72,
-      "label": "title",
+      "cluster": 18,
+      "label": "processing",
       "terms": [
         "LLMs",
         "LLM",
         "large language models",
         "large language model",
-        "title",
-        "titles",
-        "classification",
-        "high-performance"
+        "processing",
+        "fine-tuned"
       ],
       "nodes": [
         {
@@ -12756,57 +12733,67 @@
           "evidence": null
         },
         {
-          "term": "title",
-          "provenance": "cluster",
-          "df": 14,
-          "evidence": null
-        },
-        {
-          "term": "classification",
+          "term": "processing",
           "provenance": "cluster",
           "df": 3,
           "evidence": null
         },
         {
-          "term": "high-performance",
+          "term": "fine-tuned",
+          "provenance": "repair",
+          "df": 2,
+          "evidence": null
+        },
+        {
+          "term": "natural language processing",
           "provenance": "cluster",
           "df": 2,
           "evidence": null
         }
       ],
-      "pruned": [],
+      "pruned": [
+        {
+          "term": "natural language processing",
+          "subsumed_by": "processing"
+        }
+      ],
       "coverage": 28,
       "suggestions": [
         {
+          "term": "screening decisions",
+          "recovers": 1,
+          "fused": 0.923077
+        },
+        {
+          "term": "feedback",
+          "recovers": 1,
+          "fused": 0.825
+        },
+        {
           "term": "agree",
           "recovers": 1,
-          "fused": 0.667857
+          "fused": 0.682331
+        },
+        {
+          "term": "search",
+          "recovers": 1,
+          "fused": 0.649306
         },
         {
           "term": "median",
           "recovers": 1,
           "fused": 0.423077
-        },
-        {
-          "term": "full",
-          "recovers": 1,
-          "fused": 0.275
-        },
-        {
-          "term": "retrieval",
-          "recovers": 1,
-          "fused": 0.275
         }
       ]
     }
   ],
   "query": {
-    "generic": "(\"systematic reviews\" OR \"systematic review\" OR SRs OR \"systematic literature reviews\") AND (screening OR relevance) AND (LLMs OR LLM OR \"large language models\" OR \"large language model\" OR title OR titles OR classification OR \"high-performance\")",
-    "pubmed": "(\"systematic reviews\"[tiab] OR \"systematic review\"[tiab] OR SRs[tiab] OR \"systematic literature reviews\"[tiab]) AND (screening[tiab] OR relevance[tiab]) AND (LLMs[tiab] OR LLM[tiab] OR \"large language models\"[tiab] OR \"large language model\"[tiab] OR title[tiab] OR titles[tiab] OR classification[tiab] OR \"high-performance\"[tiab])",
-    "scopus": "TITLE-ABS-KEY(\"systematic reviews\" OR \"systematic review\" OR SRs OR \"systematic literature reviews\") AND TITLE-ABS-KEY(screening OR relevance) AND TITLE-ABS-KEY(LLMs OR LLM OR \"large language models\" OR \"large language model\" OR title OR titles OR classification OR \"high-performance\")",
-    "wos": "TS=(\"systematic reviews\" OR \"systematic review\" OR SRs OR \"systematic literature reviews\") AND TS=(screening OR relevance) AND TS=(LLMs OR LLM OR \"large language models\" OR \"large language model\" OR title OR titles OR classification OR \"high-performance\")"
+    "generic": "(\"systematic reviews\" OR \"systematic review\" OR SRs OR \"systematic literature reviews\") AND (screening OR relevance) AND (LLMs OR LLM OR \"large language models\" OR \"large language model\" OR processing OR \"fine-tuned\")",
+    "pubmed": "(\"systematic reviews\"[tiab] OR \"systematic review\"[tiab] OR SRs[tiab] OR \"systematic literature reviews\"[tiab]) AND (screening[tiab] OR relevance[tiab]) AND (LLMs[tiab] OR LLM[tiab] OR \"large language models\"[tiab] OR \"large language model\"[tiab] OR processing[tiab] OR \"fine-tuned\"[tiab])",
+    "scopus": "TITLE-ABS-KEY(\"systematic reviews\" OR \"systematic review\" OR SRs OR \"systematic literature reviews\") AND TITLE-ABS-KEY(screening OR relevance) AND TITLE-ABS-KEY(LLMs OR LLM OR \"large language models\" OR \"large language model\" OR processing OR \"fine-tuned\")",
+    "wos": "TS=(\"systematic reviews\" OR \"systematic review\" OR SRs OR \"systematic literature reviews\") AND TS=(screening OR relevance) AND TS=(LLMs OR LLM OR \"large language models\" OR \"large language model\" OR processing OR \"fine-tuned\")"
   },
-  "query_sha256": "caa74bfc5977a1022c4e752a63a6366886eb77ba2745bd425345dd285108374c",
+  "query_sha256": "364ba17e412d6cc2457f040cfc7367fb9d585ea1c135873c2deffe916e74965e",
   "verification": {
     "total": 30,
     "matched": 28,
@@ -13145,7 +13132,7 @@
       {
         "key": "wang2022neural",
         "title": "Neural Rankers for Effective Screening Prioritisation in Medical Systematic Review Literature Search",
-        "matched": false,
+        "matched": true,
         "blocks": [
           {
             "block": 0,
@@ -13159,8 +13146,8 @@
           },
           {
             "block": 2,
-            "term": null,
-            "field": null
+            "term": "fine-tuned",
+            "field": "abstract"
           }
         ]
       },
@@ -13255,7 +13242,7 @@
       {
         "key": "agarwal2026carf",
         "title": "CARF: Context-Aware Reasoning Supervision for Scientific Evidence Screening",
-        "matched": true,
+        "matched": false,
         "blocks": [
           {
             "block": 0,
@@ -13269,8 +13256,8 @@
           },
           {
             "block": 2,
-            "term": "title",
-            "field": "abstract"
+            "term": null,
+            "field": null
           }
         ]
       },
@@ -13479,19 +13466,20 @@
       {
         "tag": "systematic reviews",
         "block": 0,
-        "cluster": 44,
+        "cluster": 51,
         "terms": [
           "systematic reviews",
           "systematic review process",
           "systematic review screening",
-          "systematic literature reviews"
+          "systematic literature reviews",
+          "systematic review creation"
         ],
         "documents": 30
       },
       {
         "tag": "screening",
         "block": 1,
-        "cluster": 30,
+        "cluster": 56,
         "terms": [
           "screening",
           "abstract screening",
@@ -13503,14 +13491,14 @@
         "documents": 30
       },
       {
-        "tag": "title",
+        "tag": "processing",
         "block": 2,
-        "cluster": 72,
+        "cluster": 18,
         "terms": [
           "large language models",
-          "title",
-          "classification",
-          "high-performance"
+          "processing",
+          "fine-tuned",
+          "natural language processing"
         ],
         "documents": 28
       }
@@ -13532,7 +13520,7 @@
             "field": "title"
           },
           {
-            "tag": "title",
+            "tag": "processing",
             "term": "LLMs",
             "field": "abstract"
           }
@@ -13554,7 +13542,7 @@
             "field": "abstract"
           },
           {
-            "tag": "title",
+            "tag": "processing",
             "term": "LLMs",
             "field": "abstract"
           }
@@ -13576,7 +13564,7 @@
             "field": "title"
           },
           {
-            "tag": "title",
+            "tag": "processing",
             "term": "LLMs",
             "field": "abstract"
           }
@@ -13598,7 +13586,7 @@
             "field": "title"
           },
           {
-            "tag": "title",
+            "tag": "processing",
             "term": "LLMs",
             "field": "title"
           }
@@ -13620,7 +13608,7 @@
             "field": "abstract"
           },
           {
-            "tag": "title",
+            "tag": "processing",
             "term": "LLMs",
             "field": "title"
           }
@@ -13642,7 +13630,7 @@
             "field": "title"
           },
           {
-            "tag": "title",
+            "tag": "processing",
             "term": "LLMs",
             "field": "title"
           }
@@ -13664,7 +13652,7 @@
             "field": "title"
           },
           {
-            "tag": "title",
+            "tag": "processing",
             "term": "LLMs",
             "field": "abstract"
           }
@@ -13686,7 +13674,7 @@
             "field": "abstract"
           },
           {
-            "tag": "title",
+            "tag": "processing",
             "term": "LLMs",
             "field": "abstract"
           }
@@ -13708,7 +13696,7 @@
             "field": "title"
           },
           {
-            "tag": "title",
+            "tag": "processing",
             "term": "LLMs",
             "field": "title"
           }
@@ -13730,7 +13718,7 @@
             "field": "abstract"
           },
           {
-            "tag": "title",
+            "tag": "processing",
             "term": "LLMs",
             "field": "abstract"
           }
@@ -13752,7 +13740,7 @@
             "field": "title"
           },
           {
-            "tag": "title",
+            "tag": "processing",
             "term": "LLMs",
             "field": "abstract"
           }
@@ -13774,7 +13762,7 @@
             "field": "title"
           },
           {
-            "tag": "title",
+            "tag": "processing",
             "term": "LLMs",
             "field": "abstract"
           }
@@ -13796,7 +13784,7 @@
             "field": "abstract"
           },
           {
-            "tag": "title",
+            "tag": "processing",
             "term": "LLMs",
             "field": "abstract"
           }
@@ -13818,7 +13806,7 @@
             "field": "title"
           },
           {
-            "tag": "title",
+            "tag": "processing",
             "term": "LLMs",
             "field": "abstract"
           }
@@ -13840,7 +13828,7 @@
             "field": "abstract"
           },
           {
-            "tag": "title",
+            "tag": "processing",
             "term": "LLM",
             "field": "abstract"
           }
@@ -13860,6 +13848,11 @@
             "tag": "screening",
             "term": "screening",
             "field": "title"
+          },
+          {
+            "tag": "processing",
+            "term": "fine-tuned",
+            "field": "abstract"
           }
         ]
       },
@@ -13879,7 +13872,7 @@
             "field": "title"
           },
           {
-            "tag": "title",
+            "tag": "processing",
             "term": "LLMs",
             "field": "abstract"
           }
@@ -13901,7 +13894,7 @@
             "field": "abstract"
           },
           {
-            "tag": "title",
+            "tag": "processing",
             "term": "LLMs",
             "field": "abstract"
           }
@@ -13923,7 +13916,7 @@
             "field": "abstract"
           },
           {
-            "tag": "title",
+            "tag": "processing",
             "term": "LLMs",
             "field": "abstract"
           }
@@ -13945,7 +13938,7 @@
             "field": "title"
           },
           {
-            "tag": "title",
+            "tag": "processing",
             "term": "LLMs",
             "field": "title"
           }
@@ -13965,11 +13958,6 @@
             "tag": "screening",
             "term": "screening",
             "field": "title"
-          },
-          {
-            "tag": "title",
-            "term": "title",
-            "field": "abstract"
           }
         ]
       },
@@ -13989,7 +13977,7 @@
             "field": "title"
           },
           {
-            "tag": "title",
+            "tag": "processing",
             "term": "LLMs",
             "field": "abstract"
           }
@@ -14011,7 +13999,7 @@
             "field": "abstract"
           },
           {
-            "tag": "title",
+            "tag": "processing",
             "term": "LLMs",
             "field": "abstract"
           }
@@ -14033,7 +14021,7 @@
             "field": "abstract"
           },
           {
-            "tag": "title",
+            "tag": "processing",
             "term": "LLMs",
             "field": "abstract"
           }
@@ -14055,7 +14043,7 @@
             "field": "title"
           },
           {
-            "tag": "title",
+            "tag": "processing",
             "term": "LLMs",
             "field": "abstract"
           }
@@ -14094,7 +14082,7 @@
             "field": "title"
           },
           {
-            "tag": "title",
+            "tag": "processing",
             "term": "LLMs",
             "field": "abstract"
           }
@@ -14116,7 +14104,7 @@
             "field": "abstract"
           },
           {
-            "tag": "title",
+            "tag": "processing",
             "term": "LLMs",
             "field": "abstract"
           }
@@ -14138,7 +14126,7 @@
             "field": "abstract"
           },
           {
-            "tag": "title",
+            "tag": "processing",
             "term": "LLMs",
             "field": "abstract"
           }
@@ -14160,7 +14148,7 @@
             "field": "abstract"
           },
           {
-            "tag": "title",
+            "tag": "processing",
             "term": "LLMs",
             "field": "abstract"
           }

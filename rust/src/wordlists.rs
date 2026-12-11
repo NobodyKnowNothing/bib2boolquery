@@ -79,25 +79,30 @@ pub static COMPOUND_SUFFIXES: [&str; 24] = [
 ];
 
 /// Generic nouns of scientific writing.
-pub static GENERIC: [&str; 176] = [
+pub static GENERIC: [&str; 221] = [
     "accuracy", "adult", "advantage", "advantages", "aged", "aim", "al", "analyses", "analysis", "animal",
     "animals", "application", "applications", "approach", "approaches", "area", "areas", "article", "articles", "aspect",
-    "aspects", "background", "benefit", "benefits", "case", "cases", "challenge", "challenges", "change", "changes",
-    "characteristic", "characteristics", "comparison", "comparisons", "conclusion", "conclusions", "condition", "conditions", "context", "contexts",
-    "data", "dataset", "datasets", "decrease", "decreases", "design", "development", "effect", "effects", "et",
-    "evaluation", "evaluations", "evidence", "experiment", "experimental", "experiments", "factor", "factors", "feature", "features",
-    "female", "field", "fields", "finding", "findings", "first", "form", "forms", "framework", "frameworks",
-    "group", "groups", "human", "humans", "impact", "impacts", "importance", "increase", "increases", "information",
-    "insight", "insights", "issue", "issues", "kind", "kinds", "knowledge", "level", "levels", "limitation",
-    "limitations", "literature", "male", "measure", "measurement", "measurements", "measures", "method", "methodologies", "methodology",
-    "methods", "middle", "model", "modeling", "modelling", "models", "need", "needs", "number", "numbers",
-    "objective", "objectives", "order", "outcome", "outcomes", "paper", "papers", "parameter", "parameters", "part",
-    "parts", "performance", "potential", "problem", "problems", "process", "processes", "properties", "property", "purpose",
-    "purposes", "rate", "rates", "research", "result", "results", "review", "reviews", "role", "roles",
-    "sample", "samples", "second", "set", "sets", "studies", "study", "system", "systems", "task",
-    "tasks", "technique", "techniques", "term", "terms", "test", "testing", "tests", "third", "time",
-    "times", "tool", "tools", "type", "types", "understanding", "usage", "use", "value", "values",
-    "variable", "variables", "way", "ways", "work", "works",
+    "aspects", "background", "bad", "benefit", "benefits", "broader", "broadest", "case", "cases", "challenge",
+    "challenges", "change", "changes", "characteristic", "characteristics", "clear", "comparison", "comparisons", "conclusion", "conclusions",
+    "condition", "conditions", "context", "contexts", "data", "dataset", "datasets", "decrease", "decreases", "design",
+    "development", "direct", "early", "effect", "effects", "et", "evaluation", "evaluations", "evidence", "experiment",
+    "experimental", "experiments", "extremely", "factor", "factors", "feature", "features", "female", "field", "fields",
+    "finding", "findings", "first", "form", "forms", "framework", "frameworks", "full", "greater", "greatest",
+    "group", "groups", "high", "human", "humans", "impact", "impacts", "importance", "increase", "increases",
+    "information", "insight", "insights", "issue", "issues", "kind", "kinds", "knowledge", "large", "last",
+    "late", "left", "level", "levels", "limitation", "limitations", "literature", "long", "longer", "longest",
+    "low", "male", "measure", "measurement", "measurements", "measures", "method", "methodologies", "methodology", "methods",
+    "middle", "model", "modeling", "modelling", "models", "need", "needs", "number", "numbers", "objective",
+    "objectives", "old", "order", "outcome", "outcomes", "paper", "papers", "parameter", "parameters", "part",
+    "parts", "past", "pasts", "performance", "poor", "poorer", "poorest", "potential", "problem", "problems",
+    "process", "processes", "properties", "property", "purpose", "purposes", "rate", "rates", "real", "research",
+    "result", "results", "review", "reviews", "rich", "richer", "richest", "right", "role", "roles",
+    "sample", "samples", "second", "set", "sets", "short", "shorter", "shortest", "small", "stronger",
+    "strongest", "studies", "study", "system", "systems", "task", "tasks", "technique", "techniques", "term",
+    "terms", "test", "testing", "tests", "third", "time", "times", "tool", "tools", "true",
+    "type", "types", "understanding", "usage", "use", "value", "values", "variable", "variables", "way",
+    "ways", "weak", "weaker", "weakest", "wider", "widest", "work", "works", "worse", "worst",
+    "young",
 ];
 
 pub static ADVERB_SUFFIXES: [&str; 11] = ["ally", "ively", "ently", "antly", "ously", "edly", "ingly", "fully", "ately", "ctly", "rly"];
