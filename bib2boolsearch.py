@@ -233,6 +233,10 @@ advantages limitation limitations order terms term part parts form forms kind ki
 samples measure measures measurement measurements condition conditions property properties
 characteristic characteristics feature features parameter parameters variable variables
 humans human animals animal male female adult aged middle
+high low large small greater greatest stronger strongest wider widest broader broadest
+longer longest shorter shortest poor poorer poorest rich richer richest worse worst bad
+weak weaker weakest extremely right left full real true clear direct early late last past
+pasts old young long short
 """.split())
 
 ADVERB_SUFFIXES = ("ally", "ively", "ently", "antly", "ously", "edly", "ingly", "fully", "ately",
@@ -1628,6 +1632,54 @@ def _is_rare_word(word, models):
     return False
 
 
+def _word_rank(word, models):
+    """Frequency-rank proxy of a word in the loaded models' general-English
+    vocabularies (lower WordPiece ID = more common; absent from base_vocab -> 30000)."""
+    if not models:
+        return 30000
+    best = 30000
+    for m in models:
+        base_the = m.vocab.get("the", 0)
+        i = m.vocab.get(m.normalize(word))
+        if i is not None and i < m.base_vocab:
+            r = i - base_the if i > base_the else 0
+            if r < best:
+                best = r
+    return best
+
+
+def _word_prev(word, models):
+    return 200.0 / float(_word_rank(word, models) + 200)
+
+
+def _term_prev(norms, display, models):
+    """Estimated corpus prevalence proxy for a term (lower = more specific)."""
+    if len(norms) == 1:
+        if sum(1 for ch in display if is_upper_char(ch)) >= 2:
+            return 200.0 / 30200.0
+        return _word_prev(norms[0], models)
+    ws = [t for t in norms if t not in STOPWORDS]
+    if not ws:
+        ws = list(norms)
+    ps = sorted(_word_prev(w, models) for w in ws)
+    p = ps[0]
+    for pj in ps[1:]:
+        p = p * (0.25 * math.sqrt(pj))
+    return p
+
+
+def _log2_approx(x):
+    """Deterministic, transcendental-free base-2 logarithm for x >= 1.0."""
+    if x <= 1.0:
+        return 0.0
+    q = int(math.floor(x * 1024.0))
+    if q < 1:
+        q = 1
+    e = q.bit_length() - 1
+    pow2 = 1 << e
+    return float(e - 10) + float(q - pow2) / float(pow2)
+
+
 def _free_hits(keys, node_hits):
     """Per node: (#free title/abstract hits, #title/abstract hits, docs with a free hit or tag).
 
@@ -2043,38 +2095,51 @@ def run_pipeline(inputs, models, params=None):
     link_docs = {}
     for x, y, d in hyponyms:
         link_docs.setdefault((x, y), []).append(d)
-    hypo_add = [dict() for _ in range(ncl)]  # cluster -> {node: (hypernym, hyponym, doc)}
-    for (x, y) in sorted(link_docs):
-        ds = sorted(set(link_docs[(x, y)]))
-        if len(ds) < min_df:
-            continue
-        cx = group_of[x]
-        if cx < 0:
-            continue
-        cy = group_of[y]
-        if cy == cx:
-            continue
-        for t in (gated[cy] if cy >= 0 else [y]):
-            if t not in hypo_add[cx] and group_of[t] != cx:
-                hypo_add[cx][t] = (x, y, ds[0])
-    base_nodes = [sorted(set(gated[c]) | set(hypo_add[c])) for c in range(ncl)]
 
-    # seed-repair expansion of every candidate block: while some seed is not
-    # matched by the block, add the term (occurring in an unmatched seed) that is
-    # a strong fused neighbour (>= repair_threshold) of one of the block's gated
-    # core members (no chaining through added or hyponym terms) and recovers the
-    # most seeds.  A plain common word must be a strong neighbour of the anchor
-    # itself.  Blocks are then compared on what they can cover.
-    def expand(c):
-        node_list = base_nodes[c]
-        a = anchors[c]
-        inb = set(node_list)
-        covered = set()
+    def collect_hypos(hyper_set, own_c, own_gated):
+        out = {}
+        own_set = set(own_gated)
+        for (x, y) in sorted(link_docs):
+            ds = sorted(set(link_docs[(x, y)]))
+            if len(ds) < min_df or x not in hyper_set:
+                continue
+            cy = group_of[y]
+            if cy == own_c:
+                continue
+            for t in (gated[cy] if cy >= 0 else [y]):
+                if t not in out and t not in own_set and group_of[t] != own_c:
+                    out[t] = (x, y, ds[0])
+        return out
+
+    node_p = [_term_prev(vlists[i][0][0], displays[i], models) for i in range(n)]
+    node_norms = [[v[0] for v in vlists[i]] for i in range(n)]
+
+    def minimal_terms(node_list):
+        vs = sorted({v[0] for i in node_list for v in vlists[i]})
+        return [x for x in vs if not any(_contains_seq(x, y) for y in vs)]
+
+    def block_prev(node_list):
+        min_vs = minimal_terms(node_list)
+        norm_disp = {}
         for i in node_list:
+            for nm, dp, _ in vlists[i]:
+                if nm not in norm_disp:
+                    norm_disp[nm] = dp
+        s = fsum([_term_prev(nm, norm_disp[nm], models) for nm in min_vs])
+        return 1.0 if s > 1.0 else s
+
+    # seed-repair expansion of a candidate block, guarding against plain common
+    # words diluting a specific core or subsuming a longer base phrase
+    def expand_block(base_nl, a_c, gated_c):
+        inb = set(base_nl)
+        covered = set()
+        for i in base_nl:
             covered.update(node_docs[i])
+        base_norms = [v[0] for i in base_nl for v in vlists[i]]
+        base_p = block_prev(base_nl)
         maxf = [0.0] * n
         for t in range(n):
-            for i in gated[c]:
+            for i in gated_c:
                 if F[t][i] > maxf[t]:
                     maxf[t] = F[t][i]
         added = []
@@ -2083,7 +2148,12 @@ def run_pipeline(inputs, models, params=None):
             for t in range(n):
                 if t in inb or maxf[t] < P["repair_threshold"]:
                     continue
-                if not specific[t] and F[t][a] < P["repair_threshold"]:
+                if not specific[t] and F[t][a_c] < P["repair_threshold"]:
+                    continue
+                if (not specific[t]) or F[t][a_c] == 0.0:
+                    if any(_contains_seq(bn, tn) for bn in base_norms for tn in node_norms[t]):
+                        continue
+                if not specific[t] and node_p[t] > max(0.03, 1.5 * base_p):
                     continue
                 gain = 0
                 for d_ in node_docs[t]:
@@ -2101,13 +2171,6 @@ def run_pipeline(inputs, models, params=None):
             covered.update(node_docs[best])
         return sorted(inb), added
 
-    cand_nodes = []
-    repaired = []
-    for c in range(ncl):
-        nodes_c, added_c = expand(c)
-        cand_nodes.append(nodes_c)
-        repaired.append(set(added_c))
-
     def cover(node_list):
         s = set()
         for i in node_list:
@@ -2120,9 +2183,69 @@ def run_pipeline(inputs, models, params=None):
             s.update(free_docs[i])
         return s
 
-    cov = [cover(m) for m in cand_nodes]
-    cov_free = [cover_free(m) for m in cand_nodes]
-    base_free = [cover_free(m) for m in base_nodes]
+    def doc_mask(doc_set):
+        m = 0
+        for d_ in doc_set:
+            m |= 1 << d_
+        return m
+
+    full_cov = []
+    cands = []
+    for c in range(ncl):
+        hypo_full = collect_hypos(set(gated[c]), c, gated[c])
+        base_full = sorted(set(gated[c]) | set(hypo_full))
+        nodes_full, added_full = expand_block(base_full, anchors[c], gated[c])
+        cov_full = cover(nodes_full)
+        full_cov.append(cov_full)
+        min_full = minimal_terms(nodes_full)
+        if N > 0 and len(cov_full) / N >= P["min_block_coverage"]:
+            cf_full = cover_free(nodes_full)
+            cands.append({
+                "parent": c,
+                "nodes": nodes_full,
+                "node_set": frozenset(nodes_full),
+                "repaired": set(added_full),
+                "hypo_add": hypo_full,
+                "gated": gated[c],
+                "cov": cov_full,
+                "cov_free": cf_full,
+                "cov_mask": doc_mask(cov_full),
+                "free_mask": doc_mask(cf_full),
+                "min_terms": min_full,
+                "prev": block_prev(nodes_full),
+            })
+
+        # if the cluster mixes very common single words with narrower terms, also
+        # evaluate a specific sub-block without the broad single words
+        broad = {
+            i for i in gated[c]
+            if not specific[i] and len(vlists[i][0][0]) == 1 and node_p[i] > 0.05
+        }
+        narrow = [i for i in gated[c] if i not in broad]
+        if broad and narrow:
+            a_sub = sorted(narrow, key=lambda i: (-len(free_docs[i]), -df[i], i))[0]
+            gated_sub = [i for i in narrow if i == a_sub or F[i][a_sub] >= P["anchor_threshold"]]
+            hypo_sub = collect_hypos(set(gated_sub), c, gated[c])
+            base_sub = sorted(set(gated_sub) | set(hypo_sub))
+            nodes_sub, added_sub = expand_block(base_sub, a_sub, gated_sub)
+            cov_sub = cover(nodes_sub)
+            min_sub = minimal_terms(nodes_sub)
+            if N > 0 and len(cov_sub) / N >= P["min_block_coverage"] and min_sub != min_full:
+                cf_sub = cover_free(nodes_sub)
+                cands.append({
+                    "parent": c,
+                    "nodes": nodes_sub,
+                    "node_set": frozenset(nodes_sub),
+                    "repaired": set(added_sub),
+                    "hypo_add": hypo_sub,
+                    "gated": gated_sub,
+                    "cov": cov_sub,
+                    "cov_free": cf_sub,
+                    "cov_mask": doc_mask(cov_sub),
+                    "free_mask": doc_mask(cf_sub),
+                    "min_terms": min_sub,
+                    "prev": block_prev(nodes_sub),
+                })
 
     def centroid(model_idx, node_list):
         acc = np.zeros(vectors[model_idx].shape[1], dtype=np.int64)
@@ -2140,76 +2263,130 @@ def run_pipeline(inputs, models, params=None):
             s += float(int(cents[a][mi] @ cents[b][mi])) / QSCALE2
         return s / len(models)
 
-    def minimal_terms(node_list):
-        vs = sorted({v[0] for i in node_list for v in vlists[i]})
-        return [x for x in vs if not any(_contains_seq(x, y) for y in vs)]
-
-    minimal = [minimal_terms(cand_nodes[c]) for c in range(ncl)]
-
-    def lexically_nested(a, b):
+    def lexically_nested_cands(ca, cb):
         """True if a minimal term of one block contains one of the other (not orthogonal)."""
-        va = minimal[a]
-        vb = minimal[b]
-        for x in va:
-            for y in vb:
+        for x in ca["min_terms"]:
+            for y in cb["min_terms"]:
                 if x == y or _contains_seq(x, y) or _contains_seq(y, x):
                     return True
         return False
 
     # ---- 6. block selection -------------------------------------------------
-    # greedy: each block must match >= min_block_coverage of the seeds, be
-    # orthogonal (disjoint, not lexically nested, centroid cosine <=
-    # max_block_similarity) to the blocks already chosen, and keep the AND of
-    # blocks above target_recall.  Ranking uses *free* coverage (a paper only
-    # counts if a term occurs on its own, not merely inside a longer, more
-    # specific candidate such as "neural networks" inside "physics-informed neural
-    # networks"), of the block's core plus of its repair-expanded form.
+    # Two-tier combinatorial selection over orthogonal blocks (up to max_blocks):
+    # - Tier 1: combinations meeting target_recall with specificity >= 4.0 bits,
+    #   preferring high free coverage and specificity.
+    # - Tier 2 (heterogeneous fallback): balances recall^2 * spec / (spec + 8)
+    #   above min_joint_recall, with a 1-block fallback at min_block_coverage.
     all_docs = set(range(N))
     selected = []
-    current = set(all_docs)
-    current_free = set(all_docs)
-    while len(selected) < P["max_blocks"] and N > 0:
-        best = None
-        best_key = None
-        for c in range(ncl):
-            if c in selected:
-                continue
-            if len(cov[c]) / N < P["min_block_coverage"]:
-                continue
-            clash = False
-            for s2 in selected:
-                if set(cand_nodes[c]) & set(cand_nodes[s2]) or cluster_sim(c, s2) > P["max_block_similarity"] \
-                        or lexically_nested(c, s2):
-                    clash = True
-                    break
-            if clash:
-                continue
-            joint = current & cov[c]
-            if selected and len(joint) / N < P["target_recall"]:
-                continue
-            key = (len(current_free & cov_free[c]) + len(current_free & base_free[c]), len(cov_free[c]),
-                   len(cov[c]), len(core_members[c]), -c)
-            if best_key is None or key > best_key:
-                best, best_key = c, key
-        if best is None:
-            break
-        selected.append(best)
-        current &= cov[best]
-        current_free &= cov_free[best]
+    if N > 0 and cands:
+        tr = P["target_recall"]
+        mbc = P["min_block_coverage"]
+        min_joint_recall = min(tr, max(mbc, 0.6 * tr))
+
+        def t2_score(cc, prod_p):
+            r_cov = cc / float(N)
+            sp = _log2_approx(1.0 / (prod_p if prod_p > 1e-12 else 1e-12))
+            return (r_cov * r_cov) * (sp / (sp + 8.0))
+
+        single_t2 = []
+        for idx, cd in enumerate(cands):
+            sc = t2_score(len(cd["cov"]), cd["prev"])
+            single_t2.append((sc, len(cd["cov_free"]), -idx, idx))
+        single_t2.sort(reverse=True)
+        top_sc = [idx for _, _, _, idx in single_t2[:30]]
+        by_free = sorted(range(len(cands)),
+                         key=lambda i: (-len(cands[i]["cov_free"]), -len(cands[i]["cov"]), i))[:15]
+        by_cov = sorted(range(len(cands)),
+                        key=lambda i: (-len(cands[i]["cov"]), -len(cands[i]["cov_free"]), i))[:15]
+        pool_ids = sorted(set(top_sc) | set(by_free) | set(by_cov))
+        pool = [cands[i] for i in pool_ids]
+        m = len(pool)
+
+        compat = [[False] * m for _ in range(m)]
+        for i in range(m):
+            ci = pool[i]
+            for j in range(i + 1, m):
+                cj = pool[j]
+                if ci["parent"] == cj["parent"]:
+                    continue
+                if ci["node_set"] & cj["node_set"]:
+                    continue
+                if cluster_sim(ci["parent"], cj["parent"]) > P["max_block_similarity"]:
+                    continue
+                if not lexically_nested_cands(ci, cj):
+                    compat[i][j] = True
+                    compat[j][i] = True
+
+        single_map = [t2_score(len(pool[i]["cov"]), pool[i]["prev"]) for i in range(m)]
+
+        best_t1 = None
+        best_t1_key = None
+        best_t2 = None
+        best_t2_key = None
+        best_fb = None
+        best_fb_key = None
+
+        def consider(idxs, cc, fc, pp):
+            nonlocal best_t1, best_t1_key, best_t2, best_t2_key, best_fb, best_fb_key
+            r_cov = cc / float(N)
+            r_free = fc / float(N)
+            sp = _log2_approx(1.0 / (pp if pp > 1e-12 else 1e-12))
+            tie = tuple(-x for x in idxs)
+            if r_cov >= tr and sp >= 4.0:
+                k1 = ((0.5 + 0.5 * r_free) * sp, -pp, cc) + tie
+                if best_t1_key is None or k1 > best_t1_key:
+                    best_t1_key, best_t1 = k1, idxs
+            sc2 = t2_score(cc, pp)
+            k2 = (sc2, -pp, cc) + tie
+            if r_cov >= min_joint_recall:
+                if best_t2_key is None or k2 > best_t2_key:
+                    best_t2_key, best_t2 = k2, idxs
+            if len(idxs) == 1:
+                if best_fb_key is None or k2 > best_fb_key:
+                    best_fb_key, best_fb = k2, idxs
+
+        max_b = P["max_blocks"]
+
+        def search(start_idx, chosen_idxs, cm, fm, pp):
+            for idx in range(start_idx, m):
+                if any(not compat[prev][idx] for prev in chosen_idxs):
+                    continue
+                cd = pool[idx]
+                cm_new = cd["cov_mask"] if not chosen_idxs else (cm & cd["cov_mask"])
+                cc_new = cm_new.bit_count()
+                r_new = cc_new / float(N)
+                if chosen_idxs and r_new < min_joint_recall and r_new < tr:
+                    continue
+                fm_new = cd["free_mask"] if not chosen_idxs else (fm & cd["free_mask"])
+                fc_new = fm_new.bit_count()
+                pp_new = cd["prev"] if not chosen_idxs else (pp * cd["prev"])
+                next_idxs = chosen_idxs + (idx,)
+                consider(next_idxs, cc_new, fc_new, pp_new)
+                if len(next_idxs) < max_b and (r_new >= min_joint_recall or r_new >= tr):
+                    search(idx + 1, next_idxs, cm_new, fm_new, pp_new)
+
+        search(0, (), 0, 0, 1.0)
+        chosen_pool = best_t1 if best_t1 is not None else (best_t2 if best_t2 is not None else best_fb)
+        if chosen_pool is not None:
+            ordered = sorted(chosen_pool, key=lambda idx: (-len(pool[idx]["cov_free"]), -single_map[idx], idx))
+            selected = [pool_ids[idx] for idx in ordered]
 
     in_block = {}
     block_nodes = []
     provenance = {}
     hypo_evidence = {}
-    for b, c in enumerate(selected):
-        block_nodes.append(list(cand_nodes[c]))
-        for i in cand_nodes[c]:
+    for b, ci in enumerate(selected):
+        cd = cands[ci]
+        c = cd["parent"]
+        block_nodes.append(list(cd["nodes"]))
+        for i in cd["nodes"]:
             in_block[i] = b
-            if i in repaired[c]:
+            if i in cd["repaired"]:
                 provenance[i] = "repair"
-            elif i in hypo_add[c] and labels[i] != c and attached.get(i) != c:
+            elif i in cd["hypo_add"] and labels[i] != c and attached.get(i) != c:
                 provenance[i] = "hyponym"
-                x, y, d = hypo_add[c][i]
+                x, y, d = cd["hypo_add"][i]
                 hypo_evidence[i] = {"hypernym": displays[x], "hyponym": displays[y], "key": docs[d].key}
             else:
                 provenance[i] = "attached" if i in attached else "cluster"
@@ -2243,7 +2420,7 @@ def run_pipeline(inputs, models, params=None):
             else:
                 pruned.append({"term": disp, "subsumed_by": sub})
         block_terms.append(kept)
-        c = selected[b]
+        c = cands[selected[b]]["parent"]
         # suggestions for unmatched seeds: unused candidates occurring in them,
         # ranked by seeds recovered, then fused similarity to the block
         missing = all_docs - block_cover(b)
@@ -2307,20 +2484,31 @@ def run_pipeline(inputs, models, params=None):
 
     concepts = []
     concept_of_cluster = {}
-    order_clusters = list(selected) + [c for c in range(ncl) if c not in selected]
+    sel_by_cluster = {cands[ci]["parent"]: b for b, ci in enumerate(selected)}
+    sel_clusters = [cands[ci]["parent"] for ci in selected]
+    order_clusters = sel_clusters + [c for c in range(ncl) if c not in sel_by_cluster]
     for c in order_clusters:
-        group = core_members[c]
-        if c not in selected and (len(cov[c]) < min_df or not any(nodes[i].is_tag for i in group)):
-            continue  # other clusters only when grounded in an author keyword
+        b = sel_by_cluster.get(c)
+        if b is not None:
+            sel_node_set = set(block_nodes[b])
+            group = [i for i in core_members[c] if i in sel_node_set]
+            if not group:
+                group = cands[selected[b]]["gated"]
+            if not group:
+                group = core_members[c]
+        else:
+            group = core_members[c]
+            if len(full_cov[c]) < min_df or not any(nodes[i].is_tag for i in group):
+                continue  # other clusters only when grounded in an author keyword
         canon = sorted(group, key=lambda i: (-int(nodes[i].is_tag), -df[i], -centrality(i, group),
                                              displays[i], i))[0]
-        b = selected.index(c) if c in selected else None
         tnodes = block_nodes[b] if b is not None else members[c]
         concept_of_cluster[c] = len(concepts)
         concepts.append({"tag": P["tag_prefix"] + displays[canon], "block": b, "cluster": c,
                          "terms": [displays[i] for i in sorted(tnodes, key=lambda i: (-df[i], displays[i], i))],
                          "nodes": sorted(tnodes)})
-    for b, c in enumerate(selected):
+    for b, ci in enumerate(selected):
+        c = cands[ci]["parent"]
         blocks_out[b]["label"] = concepts[concept_of_cluster[c]]["tag"][len(P["tag_prefix"]):]
     assignments = []
     for d in docs:
@@ -2373,7 +2561,7 @@ def run_pipeline(inputs, models, params=None):
             "id": c,
             "terms": [displays[i] for i in core_members[c]],
             "attached": [displays[i] for i in members[c] if i in attached],
-            "coverage": len(cov[c]),
+            "coverage": len(full_cov[c]),
             "stability": r6(cinfo[c]["stability"]),
         })
     model_out = [{"name": m.name, "repo": m.spec.get("repo", ""), "revision": m.spec.get("revision", ""),
