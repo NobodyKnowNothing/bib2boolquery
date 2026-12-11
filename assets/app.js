@@ -5,7 +5,7 @@ const MODEL_INFO = {
   science: { title: "Scientific", desc: "potion-science-8M – distilled on arXiv + PubMed text" },
   biomed: { title: "Biomedical", desc: "pubmedbert-base-embeddings-8M – PubMedBERT distilled" },
   general: { title: "General-purpose", desc: "potion-base-8M – general English" },
-  scholar: { title: "All fields", desc: "scholar – trained for bib2boolsearch on 195k OpenAlex abstracts from every field: sciences, medicine, social sciences, humanities, law, complex systems" },
+  scholar: { title: "All fields", desc: "trained for bib2boolsearch on 195k OpenAlex abstracts from every field: sciences, medicine, social sciences, humanities, law, complex systems" },
 };
 
 const PARAM_HELP = {
@@ -234,7 +234,7 @@ function renderModels() {
           h("div", { class: "title" }, info.title, " ", h("span", { class: "muted small" }, `(${m.name})`)),
           h("div", { class: "desc" }, info.desc),
           h("div", { class: "desc" }, m.path
-            ? h("a", { href: `https://github.com/${m.repo}/tree/main/${m.path}`, target: "_blank", rel: "noopener" }, `${m.repo}/${m.path}`)
+            ? h("a", { href: `https://github.com/${m.repo}/tree/main/${m.path}`, target: "_blank", rel: "noopener" }, m.path)
             : h("a", { href: `https://huggingface.co/${m.repo}/tree/${m.revision}`, target: "_blank", rel: "noopener" }, `${m.repo}@${m.revision.slice(0, 7)}`), ` · ${m.license}`),
           h("div", { class: "state" }, h("span", { class: cls }, label))));
     })

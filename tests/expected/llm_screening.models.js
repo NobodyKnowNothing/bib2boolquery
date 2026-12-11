@@ -1,5 +1,5 @@
 // bib2boolsearch 1.0.0 - canonical tags for your seed papers.
-// Query fingerprint (SHA-256 of the generic query): c94e46c6433e405a8f9979033f315b0730b3971d45642580705d05f85c91baa2
+// Query fingerprint (SHA-256 of the generic query): d47974142a6932b7cfb697694ab2467fcee18e18ef20d6b702aadc10cf7a8ce1
 // Zotero 7: Tools > Developer > Run JavaScript, tick 'Run as async function', paste, Run.
 // Items are matched by DOI, then by exact title, in your personal library.
 const ASSIGNMENTS = [

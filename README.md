@@ -16,8 +16,8 @@ implementations, on any machine. The test suite checks this.
 
 ```
 $ python bib2boolsearch.py examples/llm_screening.bib -o report.json
-("systematic reviews" OR "systematic review" OR SRs OR "systematic literature reviews") AND (LLMs OR LLM OR "large language models" OR "large language model" OR LLaMA) AND (screening)
-# seed recall 26/30  blocks=3  candidates=250  sha256=c94e46c6433e405a
+("systematic reviews" OR "systematic review" OR SRs OR "systematic literature reviews") AND (LLMs OR LLM OR "large language models" OR "large language model") AND (screening)
+# seed recall 26/30  blocks=3  candidates=250  sha256=d47974142a6932b7
 ```
 
 ## Contents
@@ -339,7 +339,9 @@ abstract, i.e. how much you would have to screen.
 
 | models | seeds matched | held-out papers matched | held-out papers found in OpenAlex | median OpenAlex hits | queries with one block |
 |---|---|---|---|---|---|
-| `science`, `biomed`, `general` | 0.75 | 0.66 | 0.67 | 5.3 M | 23/24 |
+| `science`, `biomed`, `general` (previous default) | 0.75 | 0.66 | 0.67 | 5.3 M | 23/24 |
+| `science`, `general`, `scholar` (default) | 0.77 | 0.66 | 0.67 | 5.6 M | 21/24 |
+| all four | 0.76 | 0.64 | 0.65 | 5.9 M | 23/24 |
 | `scholar` | 0.73 | 0.64 | 0.65 | 6.9 M | 23/24 |
 | `scholar`, `target_recall=0.6` | 0.69 | 0.59 | 0.59 | 4.7 M | 18/24 |
 | `science`, `biomed`, `general`, `target_recall=0.6` | 0.69 | 0.57 | 0.58 | 2.3 M | 14/24 |
@@ -348,12 +350,25 @@ abstract, i.e. how much you would have to screen.
 The embedding models clearly help: without them the queries find far fewer
 held-out papers. Between models, the differences are within the noise of 24
 topics. Better synonyms do show up in individual blocks: for the minimum-wage
-review `scholar` builds `("minimum wage" OR "minimum wages" OR NMW) AND
-(inequality OR distribution OR …)` (6,375 hits) where the other models give
-`(wage OR wages OR NMW) AND (employment OR workers OR …)` (148,339 hits). For
-resilience indicators it builds `(transitions OR transition OR "regime shifts"
-OR "regime shift" OR slowing)` instead of `(ecosystems OR ecosystem OR
-ecological OR …)`. What limits these queries is block selection, not
+review the default models build `("minimum wage" OR "minimum wages" OR NMW OR
+"low-wage") AND (employment OR workers OR …)`, which finds 48% of the held-out
+papers in 20,949 hits; the previous default gave `(wage OR wages OR NMW) AND
+(employment OR workers OR …)` with 11% in 148,339 hits. For resilience
+indicators the blocks become `(transitions OR transition OR "regime shifts"
+OR "regime shift" OR …)` instead of `(ecosystems OR ecosystem OR ecological
+OR …)`.
+
+**Default models.** `science`, `general` and `scholar` are the default. On
+its own, `scholar` has the best synonyms. In the pipeline, however, each model
+is one signal next to the co-occurrence signal, and with a single model the
+co-occurrence signal carries half the weight in the rank fusion. It then lets
+common words into the blocks: `(… OR GNN OR architecture OR module …)` for the
+GNN example, `(dynamics OR computational OR …)` instead of `(flow OR "fluid
+dynamics" OR …)` for the PINN example. Three models keep the blocks tight,
+find the same share of held-out papers as the previous default, and have
+better synonyms (0.588 vs 0.556 MRR). `biomed` scores lowest on every synonym
+set, biomedicine included, and is no longer a default. Pass `--models` (or tick
+the models on the website) to choose others. What limits these queries is block selection, not
 the embeddings. A review's reference list is heterogeneous, so the blocks that
 keep 80% of the seeds (`target_recall`) are often single broad words, such as
 `(legal OR ILK)` for the legal-consciousness review or `(rights OR right)` for
@@ -364,14 +379,14 @@ and check them against the seeds again.
 ## Examples
 
 These are the seed sets in [`examples/`](examples/) (arXiv metadata, CC0), run
-with all three models:
+with the default models (`science`, `general`, `scholar`):
 
 | seeds | query | seeds matched |
 |---|---|---|
-| LLMs for review screening (30) | `("systematic reviews" OR "systematic review" OR SRs OR "systematic literature reviews") AND (LLMs OR LLM OR "large language models" OR "large language model" OR LLaMA) AND (screening)` | 26/30 |
-| Microplastics (30) | `(microplastics OR microplastic) AND (water OR waters OR "marine environment" OR "marine environments" OR aquatic OR seawater OR underwater OR lakes)` | 26/30 |
+| LLMs for review screening (30) | `("systematic reviews" OR "systematic review" OR SRs OR "systematic literature reviews") AND (LLMs OR LLM OR "large language models" OR "large language model") AND (screening)` | 26/30 |
+| Microplastics (30) | `(microplastics OR microplastic) AND (water OR waters OR ocean OR oceans OR "marine environment" OR "marine environments" OR aquatic OR lakes)` | 26/30 |
 | Physics-informed NNs (30) | `("neural networks" OR "neural network" OR PINNs OR PINN OR "physics-informed learning") AND ("navier-stokes" OR NSE) AND (flow OR flows OR "fluid dynamics" OR "fluid dynamic" OR "velocity field")` | 26/30 |
-| GNNs for molecules (200) | `("graph neural networks" OR GNNs OR "graph neural network" OR GNN) AND (molecules OR molecule OR "molecular property prediction" OR MPP OR … OR "molecular design")` | 175/200 |
+| GNNs for molecules (200) | `("graph neural networks" OR GNNs OR "graph neural network" OR GNN) AND (molecules OR molecule OR "molecular property prediction" OR MPP OR … OR "molecular graph" OR … OR "molecular design")` | 179/200 |
 
 Without models (`--models none`), co-occurrence alone lets generic words into
 the blocks. For the microplastics seeds it gives

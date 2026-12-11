@@ -161,7 +161,7 @@ pub static MODEL_REGISTRY: [ModelSpec; 4] = [
 ];
 
 /// Models used when none are named (the website preselects the same set).
-pub static DEFAULT_MODELS: [&str; 3] = ["science", "biomed", "general"];
+pub static DEFAULT_MODELS: [&str; 3] = ["science", "general", "scholar"];
 
 pub fn find_spec(name: &str) -> Option<&'static ModelSpec> {
     MODEL_REGISTRY.iter().find(|m| m.name == name)

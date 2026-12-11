@@ -112,8 +112,9 @@ MODEL_REGISTRY = [
     },
 ]
 MODEL_FILES = ["tokenizer.json", "model.safetensors"]
-# used when --models is not given (the website preselects the same set)
-DEFAULT_MODELS = ["science", "biomed", "general"]
+# used when --models is not given (the website preselects the same set); see the
+# README's "Embedding models" for the benchmarks behind this choice
+DEFAULT_MODELS = ["science", "general", "scholar"]
 
 DEFAULT_PARAMS = {
     "min_df": 2,                 # min seed papers a phrase must occur in (tags exempt)

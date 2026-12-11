@@ -18,20 +18,20 @@
       "vocab": 29528
     },
     {
-      "name": "biomed",
-      "repo": "NeuML/pubmedbert-base-embeddings-8M",
-      "revision": "b6a0de4964b05d69fea61532cd6ae1241a3ee9fd",
-      "role": "biomedical",
-      "dim": 256,
-      "vocab": 30522
-    },
-    {
       "name": "general",
       "repo": "minishlab/potion-base-8M",
       "revision": "bf8b056651a2c21b8d2565580b8569da283cab23",
       "role": "general",
       "dim": 256,
       "vocab": 29528
+    },
+    {
+      "name": "scholar",
+      "repo": "NobodyKnowNothing/bib2boolsearch",
+      "revision": "scholar-1",
+      "role": "all fields",
+      "dim": 256,
+      "vocab": 80443
     }
   ],
   "params": {
@@ -79,12 +79,12 @@
       "gate": 0.069528
     },
     {
-      "name": "biomed",
-      "gate": 0.102819
-    },
-    {
       "name": "general",
       "gate": 0.049921
+    },
+    {
+      "name": "scholar",
+      "gate": 0.050923
     },
     {
       "name": "cooc",
@@ -115,8 +115,8 @@
           "fused": 0.739583,
           "ranks": {
             "science": 1,
-            "biomed": 1,
             "general": 1,
+            "scholar": 1,
             "cooc": null
           }
         },
@@ -125,8 +125,8 @@
           "fused": 0.25,
           "ranks": {
             "science": null,
-            "biomed": null,
             "general": null,
+            "scholar": null,
             "cooc": 1
           }
         },
@@ -135,8 +135,8 @@
           "fused": 0.239583,
           "ranks": {
             "science": null,
-            "biomed": null,
             "general": null,
+            "scholar": null,
             "cooc": 2
           }
         }
@@ -160,18 +160,18 @@
           "fused": 0.989583,
           "ranks": {
             "science": 1,
-            "biomed": 1,
             "general": 1,
+            "scholar": 1,
             "cooc": 1
           }
         },
         {
           "term": "systematic reviews",
-          "fused": 0.459936,
+          "fused": 0.689103,
           "ranks": {
             "science": 2,
-            "biomed": null,
             "general": null,
+            "scholar": 2,
             "cooc": 3
           }
         },
@@ -180,8 +180,8 @@
           "fused": 0.229167,
           "ranks": {
             "science": null,
-            "biomed": null,
             "general": null,
+            "scholar": null,
             "cooc": 2
           }
         }
@@ -204,8 +204,8 @@
           "fused": 0.989583,
           "ranks": {
             "science": 1,
-            "biomed": 1,
             "general": 1,
+            "scholar": 1,
             "cooc": 2
           }
         },
@@ -214,8 +214,8 @@
           "fused": 0.96875,
           "ranks": {
             "science": 2,
-            "biomed": 2,
             "general": 2,
+            "scholar": 2,
             "cooc": 1
           }
         }
@@ -238,8 +238,8 @@
           "fused": 0.75,
           "ranks": {
             "science": 1,
-            "biomed": 1,
             "general": 1,
+            "scholar": 1,
             "cooc": null
           }
         }
@@ -262,8 +262,8 @@
           "fused": 0.739583,
           "ranks": {
             "science": 1,
-            "biomed": 1,
             "general": 2,
+            "scholar": 1,
             "cooc": null
           }
         },
@@ -272,8 +272,8 @@
           "fused": 0.729167,
           "ranks": {
             "science": 2,
-            "biomed": 2,
             "general": 1,
+            "scholar": 2,
             "cooc": null
           }
         }
@@ -296,8 +296,8 @@
           "fused": 0.96875,
           "ranks": {
             "science": 1,
-            "biomed": 1,
             "general": 1,
+            "scholar": 1,
             "cooc": 1
           }
         },
@@ -306,8 +306,8 @@
           "fused": 0.229167,
           "ranks": {
             "science": null,
-            "biomed": null,
             "general": null,
+            "scholar": null,
             "cooc": 2
           }
         }
@@ -327,11 +327,11 @@
       "neighbors": [
         {
           "term": "technology assisted review",
-          "fused": 0.5,
+          "fused": 0.25,
           "ranks": {
             "science": null,
-            "biomed": 1,
             "general": 1,
+            "scholar": null,
             "cooc": null
           }
         },
@@ -340,8 +340,8 @@
           "fused": 0.239583,
           "ranks": {
             "science": null,
-            "biomed": null,
             "general": null,
+            "scholar": null,
             "cooc": 1
           }
         }
@@ -364,18 +364,18 @@
           "fused": 0.729167,
           "ranks": {
             "science": 1,
-            "biomed": 1,
             "general": 1,
+            "scholar": 1,
             "cooc": null
           }
         },
         {
           "term": "citation",
-          "fused": 0.459936,
+          "fused": 0.689103,
           "ranks": {
             "science": 2,
-            "biomed": null,
             "general": null,
+            "scholar": 2,
             "cooc": 1
           }
         }
@@ -398,11 +398,11 @@
       "neighbors": [
         {
           "term": "stopping rules",
-          "fused": 0.5,
+          "fused": 0.25,
           "ranks": {
             "science": null,
-            "biomed": 1,
             "general": 1,
+            "scholar": null,
             "cooc": null
           }
         }
@@ -425,8 +425,8 @@
           "fused": 0.75,
           "ranks": {
             "science": 1,
-            "biomed": 1,
             "general": 1,
+            "scholar": 1,
             "cooc": null
           }
         },
@@ -435,8 +435,8 @@
           "fused": 0.25,
           "ranks": {
             "science": null,
-            "biomed": null,
             "general": null,
+            "scholar": null,
             "cooc": 1
           }
         }
@@ -452,7 +452,7 @@
       ],
       "attached": [],
       "coverage": 2,
-      "stability": 1.365333
+      "stability": 0.036433
     },
     {
       "id": 1,
@@ -473,7 +473,7 @@
       ],
       "attached": [],
       "coverage": 4,
-      "stability": 5.784717
+      "stability": 1.7108
     },
     {
       "id": 3,
@@ -484,7 +484,7 @@
       ],
       "attached": [],
       "coverage": 4,
-      "stability": 200.645604
+      "stability": 196.571687
     }
   ],
   "blocks": [

@@ -152,7 +152,8 @@ details.card > summary h2, #step-params summary h2 { margin: 0; }
 }
 .model input { margin-top: 4px; }
 .model .title { font-weight: 600; }
-.model .desc { font-size: .84rem; color: var(--muted); }
+.model > div { min-width: 0; }
+.model .desc { font-size: .84rem; color: var(--muted); overflow-wrap: anywhere; }
 .model .state { font-size: .8rem; margin-top: 2px; }
 .local { margin-top: 12px; }
 .local .lm { display: grid; grid-template-columns: 110px 1fr 1fr; gap: 8px; align-items: center; margin: 6px 0; font-size: .86rem; }
