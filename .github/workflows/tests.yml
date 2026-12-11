@@ -1,0 +1,30 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Python dependencies
+        run: pip install numpy scikit-learn
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Cache embedding models
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/bib2boolsearch
+          key: models-${{ hashFiles('bib2boolsearch.py') }}
+          restore-keys: models-
+      - name: Download pinned models (SHA-256 checked)
+        run: python bib2boolsearch.py examples/llm_screening.bib > /dev/null
+      - name: Rust tests
+        run: cargo test --release
+        working-directory: rust
+      - name: Python unit + Python/Rust parity tests
+        run: python -m unittest discover -s tests -v
