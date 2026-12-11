@@ -16,8 +16,8 @@ implementations, on any machine. The test suite checks this.
 
 ```
 $ python bib2boolsearch.py examples/llm_screening.bib -o report.json
-("systematic reviews" OR "systematic review" OR SRs OR "systematic literature reviews") AND (LLMs OR LLM OR "large language models" OR "large language model") AND (screening)
-# seed recall 26/30  blocks=3  candidates=250  sha256=d47974142a6932b7
+("systematic reviews" OR "systematic review" OR SRs) AND (LLMs OR LLM OR "large language models" OR "large language model") AND (screening)
+# seed recall 26/30  blocks=3  candidates=250  sha256=b00e2318a835c39d
 ```
 
 ## Contents
@@ -145,16 +145,25 @@ seed, and every decision is recorded in the report.
    Members that are not close to the cluster's anchor term (`anchor_threshold`)
    are dropped, which stops single-linkage chaining.
 
-6. **Orthogonal blocks.** Blocks are chosen greedily. Each block must match at
-   least `min_block_coverage` of the seeds by itself and must be orthogonal to
-   the blocks already chosen: no shared terms, no term nested in another
-   block's term, centroid cosine ≤ `max_block_similarity`. The AND of all
-   blocks must keep at least `target_recall` of the seeds. Blocks are ranked by
-   the seeds they match through terms that occur on their own, not only inside
-   a longer phrase.
+6. **Orthogonal blocks.** Each block must match at least
+   `min_block_coverage` of the seeds by itself, and blocks in a combination must
+   be orthogonal: no shared terms, no term nested in another block's term,
+   centroid cosine ≤ `max_block_similarity`. General-English prevalence of
+   single words is estimated deterministically from the loaded models'
+   `base_vocab` rank (`0` without models, with stopword-like
+   adjectives/adverbs/comparatives marked generic), giving each block a
+   specificity score. Combinations of 1..`max_blocks` orthogonal blocks are
+   searched with a two-tier objective: among combinations whose AND keeps at
+   least `target_recall` of the seeds and clears a minimum specificity floor,
+   pick the highest free-term-weighted specificity; otherwise maximize
+   specificity-saturated squared recall over a relaxed coverage floor (or fall
+   back to the best single block at `min_block_coverage`).
+   - **Specific sub-blocks** are formed from narrower core subsets when broad
+     single words would dilute specificity.
    - Hyponyms attested in the seeds join their hypernym's block.
-   - **Seed repair** adds the strong neighbours of a block's core
-     (`repair_threshold`) that recover seeds the block missed. A plain common
+   - **Seed repair** adds strong neighbours of a block's core
+     (`repair_threshold`) that recover seeds the block missed, skipping generic
+     or high-prevalence terms and terms with no net recall gain; a plain common
      word must also be close to the block's anchor term.
    - Phrases already covered by a shorter phrase of the same block are pruned.
 
@@ -339,42 +348,37 @@ abstract, i.e. how much you would have to screen.
 
 | models | seeds matched | held-out papers matched | held-out papers found in OpenAlex | median OpenAlex hits | queries with one block |
 |---|---|---|---|---|---|
-| `science`, `biomed`, `general` (previous default) | 0.75 | 0.66 | 0.67 | 5.3 M | 23/24 |
-| `science`, `general`, `scholar` (default) | 0.77 | 0.66 | 0.67 | 5.6 M | 21/24 |
-| all four | 0.76 | 0.64 | 0.65 | 5.9 M | 23/24 |
-| `scholar` | 0.73 | 0.64 | 0.65 | 6.9 M | 23/24 |
-| `scholar`, `target_recall=0.6` | 0.69 | 0.59 | 0.59 | 4.7 M | 18/24 |
-| `science`, `biomed`, `general`, `target_recall=0.6` | 0.69 | 0.57 | 0.58 | 2.3 M | 14/24 |
-| none, `target_recall=0.6` | 0.70 | 0.47 | 0.51 | 1.4 M | 0/24 |
+| `science`, `general`, `scholar` (default) | 0.71 | 0.61 | 0.62 | 782 k | 19/24 |
+| `science`, `general`, `scholar` (before specificity selection) | 0.77 | 0.66 | 0.67 | 5.6 M | 21/24 |
+| `science`, `biomed`, `general` | 0.70 | 0.62 | 0.63 | 946 k | 22/24 |
+| `science`, `biomed`, `general` (before specificity selection) | 0.75 | 0.66 | 0.67 | 5.3 M | 23/24 |
+| `scholar` | 0.70 | 0.60 | 0.62 | 2.3 M | 23/24 |
+| `scholar` (before specificity selection) | 0.73 | 0.64 | 0.65 | 6.9 M | 23/24 |
 
-The embedding models clearly help: without them the queries find far fewer
-held-out papers. Between models, the differences are within the noise of 24
-topics. Better synonyms do show up in individual blocks: for the minimum-wage
-review the default models build `("minimum wage" OR "minimum wages" OR NMW OR
-"low-wage") AND (employment OR workers OR …)`, which finds 48% of the held-out
-papers in 20,949 hits; the previous default gave `(wage OR wages OR NMW) AND
-(employment OR workers OR …)` with 11% in 148,339 hits. For resilience
-indicators the blocks become `(transitions OR transition OR "regime shifts"
-OR "regime shift" OR …)` instead of `(ecosystems OR ecosystem OR ecological
-OR …)`.
+Prior baseline runs (not re-measured after specificity block selection):
+all four models (`0.65` OpenAlex held-out recall, `5.9 M` median hits),
+`scholar` with `target_recall=0.6` (`0.59`, `4.7 M`, `18/24` one-block),
+`science`, `biomed`, `general` with `target_recall=0.6` (`0.58`, `2.3 M`, `14/24` one-block),
+and `none` with `target_recall=0.6` (`0.51`, `1.4 M`, `0/24` one-block).
+
+Penalising high-frequency general-English words and searching orthogonal
+block combinations cuts median OpenAlex hits roughly sevenfold for the default
+models (`5.6 M` to `782 k`) while keeping `0.62` OpenAlex held-out recall. For
+example, under the default models:
+- **Mindsets** moves from `(high OR greater OR large OR stronger OR extremely OR "school performance")` (`44.6 M` hits, `0.35` held-out recall) to `(malleable OR incremental OR malleability)` (`725 k` hits, `0.43` held-out recall).
+- **Minimum wage and inequality** builds `("minimum wage" OR "minimum wages") AND (inequality OR "wage distribution" OR "wage distributions" OR disparities)` (`3,032` hits at `0.44` held-out recall vs `20,949` hits previously).
+- **Systems thinking in public health** narrows from `27.9 M` hits (`0.64` recall) to `294 k` hits (`("systems thinking" OR "complex systems" OR "complex system" OR "system dynamics" OR "systems science" OR "approach builds")`, `0.61` recall).
 
 **Default models.** `science`, `general` and `scholar` are the default. On
-its own, `scholar` has the best synonyms. In the pipeline, however, each model
-is one signal next to the co-occurrence signal, and with a single model the
-co-occurrence signal carries half the weight in the rank fusion. It then lets
-common words into the blocks: `(… OR GNN OR architecture OR module …)` for the
-GNN example, `(dynamics OR computational OR …)` instead of `(flow OR "fluid
-dynamics" OR …)` for the PINN example. Three models keep the blocks tight,
-find the same share of held-out papers as the previous default, and have
-better synonyms (0.588 vs 0.556 MRR). `biomed` scores lowest on every synonym
-set, biomedicine included, and is no longer a default. Pass `--models` (or tick
-the models on the website) to choose others. What limits these queries is block selection, not
-the embeddings. A review's reference list is heterogeneous, so the blocks that
-keep 80% of the seeds (`target_recall`) are often single broad words, such as
-`(legal OR ILK)` for the legal-consciousness review or `(rights OR right)` for
-the history of human rights. Such queries match millions of works. For
-seed sets like these, lower `target_recall`, or edit the blocks in the website
-and check them against the seeds again.
+its own, `scholar` has strong synonyms, but with a single model the
+co-occurrence signal carries half the weight in rank fusion and lets more
+common words into the blocks (`2.3 M` median hits vs `782 k` for the three-model
+default). Using all three keeps the blocks tighter and delivers better synonyms
+(`0.588` vs `0.556` MRR against the previous `science`, `biomed`, `general`
+default; `biomed` scored lowest across synonym sets). Pass `--models` (or tick
+the models on the website) to choose others. For very heterogeneous reference
+lists where you want still tighter queries, lower `target_recall`, or edit the
+blocks in the website and check them against the seeds again.
 
 ## Examples
 
@@ -383,14 +387,14 @@ with the default models (`science`, `general`, `scholar`):
 
 | seeds | query | seeds matched |
 |---|---|---|
-| LLMs for review screening (30) | `("systematic reviews" OR "systematic review" OR SRs OR "systematic literature reviews") AND (LLMs OR LLM OR "large language models" OR "large language model") AND (screening)` | 26/30 |
-| Microplastics (30) | `(microplastics OR microplastic) AND (water OR waters OR ocean OR oceans OR "marine environment" OR "marine environments" OR aquatic OR lakes)` | 26/30 |
-| Physics-informed NNs (30) | `("neural networks" OR "neural network" OR PINNs OR PINN OR "physics-informed learning") AND ("navier-stokes" OR NSE) AND (flow OR flows OR "fluid dynamics" OR "fluid dynamic" OR "velocity field")` | 26/30 |
+| LLMs for review screening (30) | `("systematic reviews" OR "systematic review" OR SRs) AND (LLMs OR LLM OR "large language models" OR "large language model") AND (screening)` | 26/30 |
+| Microplastics (30) | `(microplastics OR microplastic) AND (water OR waters OR "marine environment" OR "marine environments" OR aquatic OR seawater OR lakes)` | 25/30 |
+| Physics-informed NNs (30) | `("neural networks" OR "neural network" OR PINNs OR PINN OR "physics-informed learning") AND ("navier-stokes" OR NSE) AND (dynamics OR dynamic OR CFD OR "complex fluid flow" OR "complex fluid flows" OR "dynamical systems" OR "dynamical system" OR "fluid mechanics")` | 24/30 |
 | GNNs for molecules (200) | `("graph neural networks" OR GNNs OR "graph neural network" OR GNN) AND (molecules OR molecule OR "molecular property prediction" OR MPP OR … OR "molecular graph" OR … OR "molecular design")` | 179/200 |
 
 Without models (`--models none`), co-occurrence alone lets generic words into
 the blocks. For the microplastics seeds it gives
-`(microplastics OR microplastic OR coastal) AND (water OR … OR removal OR continue …) AND (environmental OR high OR training …)`.
+`(microplastics OR microplastic OR … OR coastal) AND (water OR waters OR technology OR technologies OR micro OR optical OR "object detection" OR numerical)`.
 Adding the embedding ensemble is what keeps the blocks on topic. The website
 and the report list the unmatched seeds and the terms that would recover them,
 so you can decide whether to add them.
@@ -409,10 +413,11 @@ so you can decide whether to add them.
   controlled vocabulary (MeSH) are not generated. Add them by hand where your
   database supports them.
 - Seed sets that span many topics, such as the reference list of a broad
-  review, often yield a single block of common words (`(rights OR right)`),
-  because the blocks must keep `target_recall` of the seeds. Check the number of
-  hits in your database, and lower `target_recall` or edit the blocks if it is
-  too large (see the search benchmark under [Embedding models](#embedding-models)).
+  review, can still yield a single broad block (`(legal OR "court system" OR ILK)`),
+  because combinations must keep `target_recall` of the seeds unless another
+  orthogonal block stays within budget. Check the number of hits in your
+  database, and lower `target_recall` or edit the blocks if it is too large
+  (see the search benchmark under [Embedding models](#embedding-models)).
 - The tool is built for English-language titles and abstracts.
 
 ## Development
