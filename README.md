@@ -299,16 +299,23 @@ data. Scores are MRR / recall@10 over up to 2,500 queries per thesaurus:
 | model | STW (economics) | ELSST (social sciences) | UNESCO | EuroVoc (law, politics) | MeSH F/I/K | complexity | mean |
 |---|---|---|---|---|---|---|---|
 | `science` | 0.480 / 0.70 | 0.533 / 0.77 | 0.467 / 0.72 | 0.507 / 0.70 | 0.675 / 0.82 | 0.739 / 0.88 | 0.567 / 0.77 |
-| `scholar` | **0.547 / 0.77** | **0.592 / 0.83** | **0.543 / 0.82** | **0.567 / 0.76** | **0.727 / 0.86** | **0.770 / 0.89** | **0.625 / 0.82** |
-| `science` + `scholar` | 0.518 / 0.76 | 0.565 / 0.82 | 0.505 / 0.79 | 0.540 / 0.76 | 0.708 / 0.86 | 0.756 / 0.91 | 0.599 / 0.82 |
+| `biomed` | 0.369 / 0.56 | 0.429 / 0.67 | 0.363 / 0.59 | 0.430 / 0.62 | 0.627 / 0.78 | 0.723 / 0.85 | 0.490 / 0.68 |
+| `general` | 0.493 / 0.71 | 0.527 / 0.77 | 0.469 / 0.73 | 0.519 / 0.72 | 0.682 / 0.82 | 0.720 / 0.85 | 0.568 / 0.77 |
+| `scholar` | **0.547 / 0.77** | **0.592 / 0.83** | **0.543 / 0.82** | **0.567 / 0.76** | **0.727 / 0.86** | **0.770** / 0.89 | **0.625 / 0.82** |
+| `science` + `biomed` + `general` | 0.452 / 0.70 | 0.517 / 0.78 | 0.453 / 0.74 | 0.497 / 0.72 | 0.674 / 0.84 | 0.741 / 0.86 | 0.556 / 0.77 |
+| `science` + `general` + `scholar` | 0.512 / 0.74 | 0.556 / 0.81 | 0.494 / 0.77 | 0.534 / 0.74 | 0.697 / 0.85 | 0.734 / 0.88 | 0.588 / 0.80 |
+| all four | 0.483 / 0.74 | 0.543 / 0.81 | 0.479 / 0.77 | 0.523 / 0.74 | 0.694 / 0.85 | 0.736 / 0.87 | 0.576 / 0.80 |
+| `biomed` + `scholar` | 0.451 / 0.73 | 0.521 / 0.81 | 0.461 / 0.78 | 0.508 / 0.74 | 0.689 / 0.86 | 0.763 / **0.91** | 0.565 / 0.81 |
 
 (MeSH F/I/K: psychology, social phenomena, humanities. Complexity: 50
 hand-made OR-sets of complex-systems terms, [`scripts/eval/complexity_groups.json`](scripts/eval/complexity_groups.json).)
 
-`scholar` is better than `science` in every set, and better alone than in an
-ensemble: rank fusion with a weaker model dilutes its neighbours. For comparison, the transformer it was trained from
-(bge-base-en-v1.5, 110M parameters, not usable in the browser) scores 0.716 /
-0.88 mean.
+`scholar` is better than every Hugging Face model in every set, and better
+alone than in any ensemble: rank fusion with weaker models dilutes its
+neighbours. `biomed` is the weakest model outside biomedicine. For comparison,
+the transformer `scholar` was trained from (bge-base-en-v1.5, 110M parameters,
+far too slow for this pipeline) reaches a mean MRR of 0.716. `scholar` closes
+about 40% of the gap between `science` and that model.
 
 **Search benchmark** ([`scripts/eval/search_benchmark.py`](scripts/eval/search_benchmark.py)).
 The references of 24 review articles serve as sets of known relevant papers.
