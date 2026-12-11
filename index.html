@@ -1,12 +1,152 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>bib2boolsearch</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bib2boolsearch – seed papers to a verifiable Boolean search query</title>
+<meta name="description" content="Deterministic pipeline that turns a BibTeX/BibLaTeX file of known seed papers into a reproducible, verifiable Boolean search query and canonical Zotero tags. Runs locally in your browser (Rust/WebAssembly).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232456a6'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' font-weight='700' fill='white' text-anchor='middle'%3E(∧)%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script type="module" src="assets/app.js"></script>
 </head>
 <body>
-  <h1>bib2boolsearch</h1>
-  <p>Coming soon.</p>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <h1>bib2boolsearch</h1>
+      <span class="ver" id="version"></span>
+    </div>
+    <p class="lede">Turn the seed papers you already know (BibTeX / BibLaTeX) into a reproducible
+      <code>(A OR B) AND (C OR D)</code> search string, checked against every seed, plus canonical Zotero tags.
+      Everything runs locally in your browser; your files never leave your computer.</p>
+    <nav class="links">
+      <a href="https://github.com/nobodyknownothing/bib2boolsearch">Source &amp; Python CLI</a>
+      <a href="https://github.com/nobodyknownothing/bib2boolsearch#how-it-works">How it works</a>
+      <a href="https://github.com/nobodyknownothing/bib2boolsearch#reproducibility">Reproducibility</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <noscript><p class="banner warn">This tool needs JavaScript and WebAssembly.</p></noscript>
+  <p id="boot" class="banner">Loading the WebAssembly engine…</p>
+
+  <section class="card" id="step-input" aria-labelledby="h-input">
+    <h2 id="h-input"><span class="num">1</span>Seed papers</h2>
+    <div id="drop" class="drop" tabindex="0" role="button" aria-describedby="drop-hint">
+      <strong>Drop .bib files here</strong> or <span class="linkish">choose files</span>
+      <input id="file-input" type="file" multiple accept=".bib,.bibtex,.biblatex,.txt,text/plain" hidden>
+      <div id="drop-hint" class="muted small">BibTeX or BibLaTeX with titles and, ideally, abstracts and keywords. Several files are merged; duplicates (same DOI or title) are removed.</div>
+    </div>
+    <details class="paste">
+      <summary>…or paste BibTeX</summary>
+      <textarea id="paste" rows="7" spellcheck="false" placeholder="@article{key, title = {…}, abstract = {…}, keywords = {…}}"></textarea>
+      <button type="button" id="add-paste" class="btn">Add pasted text</button>
+    </details>
+    <div class="examples">
+      <span class="muted">Try an example:</span>
+      <button type="button" class="btn small" data-example="llm_screening">LLMs for review screening · 30</button>
+      <button type="button" class="btn small" data-example="microplastics">Microplastics in water · 30</button>
+      <button type="button" class="btn small" data-example="pinn_fluids">Physics-informed NNs for fluids · 30</button>
+      <button type="button" class="btn small" data-example="gnn_molecules">GNNs for molecules · 200</button>
+    </div>
+    <ul id="files" class="files" aria-live="polite"></ul>
+  </section>
+
+  <section class="card" id="step-models" aria-labelledby="h-models">
+    <h2 id="h-models"><span class="num">2</span>Embedding models</h2>
+    <p class="muted">An ensemble of static (Model2Vec) embedding models, pinned to exact revisions and verified by SHA-256.
+      Each is downloaded once from Hugging Face (about 30 MB) and cached in this browser. Untick all to use co-occurrence only.</p>
+    <div id="models" class="models"></div>
+    <details class="local">
+      <summary>Use local model files instead of downloading</summary>
+      <p class="muted small">Pick <code>tokenizer.json</code> and <code>model.safetensors</code> of the pinned revision; they are checked against the same SHA-256 values.</p>
+      <div id="local-models"></div>
+    </details>
+  </section>
+
+  <section class="card" id="step-params" aria-labelledby="h-params">
+    <details>
+      <summary><h2 id="h-params"><span class="num">3</span>Parameters <span class="muted small">(optional)</span></h2></summary>
+      <p class="muted small">The defaults work for most seed sets. Every value is recorded in the report, so the same inputs, models and parameters always give the same query.</p>
+      <form id="params" class="params" onsubmit="return false"></form>
+      <button type="button" id="reset-params" class="btn small">Reset to defaults</button>
+    </details>
+  </section>
+
+  <div class="actions">
+    <button type="button" id="run" class="btn primary" disabled>Build query</button>
+    <div id="progress" class="progress" hidden><div class="bar"><span></span></div><span class="label"></span></div>
+    <span id="status" class="status" role="status" aria-live="polite"></span>
+  </div>
+
+  <section id="results" hidden aria-label="Results">
+    <div class="summary" id="summary"></div>
+
+    <section class="card" aria-labelledby="h-query">
+      <div class="card-head">
+        <h2 id="h-query">Search query</h2>
+        <div class="tabs" role="tablist" id="dialects"></div>
+      </div>
+      <pre id="query" class="query" tabindex="0"></pre>
+      <div class="row">
+        <button type="button" id="copy" class="btn">Copy</button>
+        <button type="button" id="reset-edits" class="btn" hidden>Undo my edits</button>
+        <span id="edited" class="pill warn" hidden>edited by hand – re-verified below</span>
+        <span class="muted small grow" id="fingerprint"></span>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-blocks">
+      <h2 id="h-blocks" class="section-title">Concept blocks <span class="muted small">(OR within a block, AND between blocks)</span></h2>
+      <div class="legend small">
+        <span class="chip prov-cluster">cluster</span> synonym cluster (HDBSCAN)
+        <span class="chip prov-attached">attached</span> strong neighbour of the cluster
+        <span class="chip prov-hyponym">hyponym</span> “X such as Y” in ≥2 seeds
+        <span class="chip prov-repair">repair</span> recovers seeds the block missed
+        <span class="muted">· click × to drop a term, + to add a suggestion; the query is re-verified</span>
+      </div>
+      <div id="blocks" class="blocks"></div>
+    </section>
+
+    <section class="card" aria-labelledby="h-verify">
+      <div class="card-head">
+        <h2 id="h-verify">Verification against the seeds</h2>
+        <label class="small"><input type="checkbox" id="only-missed"> only unmatched</label>
+      </div>
+      <div class="table-wrap"><table id="verify" class="table"></table></div>
+    </section>
+
+    <section class="card" aria-labelledby="h-tags">
+      <div class="card-head"><h2 id="h-tags">Canonical Zotero tags</h2></div>
+      <p class="muted small">One tag per concept (the blocks and other well-supported clusters), assigned only where a term of the concept occurs in the paper.</p>
+      <div class="table-wrap"><table id="tags" class="table"></table></div>
+      <div class="row downloads">
+        <button type="button" class="btn" id="dl-report">Report (.json)</button>
+        <button type="button" class="btn" id="dl-bib">Seeds with tags (.bib)</button>
+        <button type="button" class="btn" id="dl-zotero">Zotero script (.js)</button>
+      </div>
+      <p class="muted small">Zotero 7: <em>Tools → Developer → Run JavaScript</em>, tick <em>Run as async function</em>, paste the script and run it. Items are matched by DOI, then title.</p>
+    </section>
+
+    <details class="card" id="cands-card">
+      <summary><h2>All candidate terms and their fused neighbours</h2></summary>
+      <div class="table-wrap"><table id="cands" class="table"></table></div>
+    </details>
+
+    <details class="card">
+      <summary><h2>Reproduce this result</h2></summary>
+      <div id="repro"></div>
+    </details>
+
+    <div id="warnings"></div>
+  </section>
+</main>
+
+<footer class="wrap foot muted small">
+  <a href="https://github.com/nobodyknownothing/bib2boolsearch">bib2boolsearch on GitHub</a>.
+  Models: potion-science-8M and potion-base-8M (MinishLab, MIT), pubmedbert-base-embeddings-8M (NeuML, Apache-2.0),
+  fetched from huggingface.co only when selected. Your seed files are never uploaded.
+</footer>
 </body>
 </html>

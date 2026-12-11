@@ -1,1 +1,5 @@
 .claude/
+__pycache__/
+*.pyc
+rust/target/
+node_modules/

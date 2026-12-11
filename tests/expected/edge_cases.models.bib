@@ -1,0 +1,58 @@
+% Hand-written fixture exercising BibTeX/BibLaTeX edge cases.
+@string{jcs = "Journal of Computational Screening"}
+@comment{ This entry is ignored: @article{nope, title={Nope}} }
+@preamble{ "\newcommand{\noop}[1]{}" }
+
+@article{muller2021deep,
+  author   = {M{\"u}ller, J{\"o}rg and Sj{\"o}gren, Ann},
+  title    = {{Deep Learning} for Automated Citation Screening in Systematic Reviews},
+  journal  = jcs,
+  year     = 2021,
+  doi      = {https://doi.org/10.1000/xyz.2021.001},
+  keywords = {machine learning; citation screening, systematic reviews},
+  abstract = {Systematic reviews require screening thousands of citations. We train a
+              deep learning classifier (convolutional neural network) for citation
+              screening and reduce the workload of systematic reviews by 60\%.}
+}
+
+@inproceedings{garcia2022active,
+  author    = {Garc\'{\i}a, Mar\'ia},
+  title     = "Active Learning to Prioritise Citation Screening",
+  booktitle = {Proc.\ of the Conference on {IR}},
+  year      = {2022},
+  keywords  = {active learning, Citation Screening, technology assisted review, systematic reviews},
+  abstract  = {Technology assisted review (TAR) uses active learning to rank
+               citations. Active learning reduces the screening workload for systematic
+               reviews and rapid reviews.}
+}
+
+@online{chen2023llm,
+  author   = {Chen, Li},
+  title    = {Large Language Models as Zero-Shot Citation Screeners},
+  date     = {2023-05-01},
+  keywords = {large language models, zero-shot, systematic reviews, citation screening},
+  abstract = {Large language models (LLMs) such as GPT-4 screen citations for systematic
+              reviews without training data. LLMs reduce the screening workload.},
+}
+
+@article(okafor2024tar,
+  author = {Okafor, N.},
+  title = {Stopping Rules for Technology Assisted Review},
+  year = {2024},
+  keywords = {technology assisted review, stopping rules, systematic reviews, citation screening},
+  abstract = {Technology assisted review (TAR) needs stopping rules. We compare stopping
+              rules for active learning in citation screening of systematic reviews.}
+)
+
+@article{duplicate2021,
+  title = {Deep learning for automated citation screening in systematic reviews},
+  doi = {10.1000/XYZ.2021.001},
+  year = {2021},
+  keywords = {systematic reviews, citation screening}
+}
+
+@article{broken,
+  title = {Missing closing brace,
+  year = {2020}
+
+@misc{notitle, note = {no title or abstract}}

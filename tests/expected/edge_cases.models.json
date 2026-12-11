@@ -1,0 +1,748 @@
+{
+  "tool": "bib2boolsearch",
+  "version": "1.0.0",
+  "inputs": [
+    {
+      "name": "edge_cases.bib",
+      "sha256": "0d213f507f16d6c746660e326d20b64f395bfa6fe85de172a704f5872d3074fc",
+      "entries": 6
+    }
+  ],
+  "models": [
+    {
+      "name": "science",
+      "repo": "minishlab/potion-science-8M",
+      "revision": "b186d1c45c8205d552a00f7a0979896ca2dc9e87",
+      "role": "scientific",
+      "dim": 256,
+      "vocab": 29528
+    },
+    {
+      "name": "biomed",
+      "repo": "NeuML/pubmedbert-base-embeddings-8M",
+      "revision": "b6a0de4964b05d69fea61532cd6ae1241a3ee9fd",
+      "role": "biomedical",
+      "dim": 256,
+      "vocab": 30522
+    },
+    {
+      "name": "general",
+      "repo": "minishlab/potion-base-8M",
+      "revision": "bf8b056651a2c21b8d2565580b8569da283cab23",
+      "role": "general",
+      "dim": 256,
+      "vocab": 29528
+    }
+  ],
+  "params": {
+    "min_df": 2,
+    "max_ngram": 4,
+    "max_candidates": 250,
+    "fragment_ratio": 0.25,
+    "context_weight": 0.2,
+    "short_context_weight": 0.5,
+    "max_contexts": 20,
+    "cooc_window": 2,
+    "gate_quantile": 0.9,
+    "neighbors": 10,
+    "rrf_k": 10.0,
+    "min_cluster_size": 2,
+    "min_samples": 2,
+    "cluster_selection": "eom",
+    "anchor_threshold": 0.4,
+    "attach_threshold": 0.5,
+    "repair_threshold": 0.5,
+    "max_blocks": 3,
+    "min_block_coverage": 0.3,
+    "target_recall": 0.8,
+    "max_block_similarity": 0.6,
+    "tag_prefix": ""
+  },
+  "corpus": {
+    "documents": 4,
+    "with_abstract": 4,
+    "with_keywords": 4,
+    "skipped": [
+      "notitle"
+    ],
+    "duplicates": [
+      {
+        "key": "duplicate2021",
+        "duplicate_of": "muller2021deep"
+      }
+    ],
+    "effective_min_df": 2
+  },
+  "signals": [
+    {
+      "name": "science",
+      "gate": 0.069528
+    },
+    {
+      "name": "biomed",
+      "gate": 0.102819
+    },
+    {
+      "name": "general",
+      "gate": 0.049921
+    },
+    {
+      "name": "cooc",
+      "gate": 0.137876
+    }
+  ],
+  "acronyms": [
+    {
+      "short": "tar",
+      "long": "technology assisted review"
+    }
+  ],
+  "candidates": [
+    {
+      "id": 0,
+      "term": "active learning",
+      "variants": [
+        "active learning"
+      ],
+      "aliases": [],
+      "df": 2,
+      "tag": true,
+      "cluster": 2,
+      "block": null,
+      "neighbors": [
+        {
+          "term": "machine learning",
+          "fused": 0.739583,
+          "ranks": {
+            "science": 1,
+            "biomed": 1,
+            "general": 1,
+            "cooc": null
+          }
+        },
+        {
+          "term": "zero-shot",
+          "fused": 0.25,
+          "ranks": {
+            "science": null,
+            "biomed": null,
+            "general": null,
+            "cooc": 1
+          }
+        },
+        {
+          "term": "stopping rules",
+          "fused": 0.239583,
+          "ranks": {
+            "science": null,
+            "biomed": null,
+            "general": null,
+            "cooc": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "term": "citation",
+      "variants": [
+        "citation",
+        "citations"
+      ],
+      "aliases": [],
+      "df": 4,
+      "tag": false,
+      "cluster": 3,
+      "block": 1,
+      "neighbors": [
+        {
+          "term": "citation screening",
+          "fused": 0.989583,
+          "ranks": {
+            "science": 1,
+            "biomed": 1,
+            "general": 1,
+            "cooc": 1
+          }
+        },
+        {
+          "term": "systematic reviews",
+          "fused": 0.459936,
+          "ranks": {
+            "science": 2,
+            "biomed": null,
+            "general": null,
+            "cooc": 3
+          }
+        },
+        {
+          "term": "screening workload",
+          "fused": 0.229167,
+          "ranks": {
+            "science": null,
+            "biomed": null,
+            "general": null,
+            "cooc": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "term": "citation screening",
+      "variants": [
+        "citation screening"
+      ],
+      "aliases": [],
+      "df": 3,
+      "tag": true,
+      "cluster": 3,
+      "block": 1,
+      "neighbors": [
+        {
+          "term": "citation",
+          "fused": 0.989583,
+          "ranks": {
+            "science": 1,
+            "biomed": 1,
+            "general": 1,
+            "cooc": 2
+          }
+        },
+        {
+          "term": "screening workload",
+          "fused": 0.96875,
+          "ranks": {
+            "science": 2,
+            "biomed": 2,
+            "general": 2,
+            "cooc": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "term": "large language models",
+      "variants": [
+        "large language models"
+      ],
+      "aliases": [],
+      "df": 1,
+      "tag": true,
+      "cluster": 1,
+      "block": null,
+      "neighbors": [
+        {
+          "term": "zero-shot",
+          "fused": 0.75,
+          "ranks": {
+            "science": 1,
+            "biomed": 1,
+            "general": 1,
+            "cooc": null
+          }
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "term": "machine learning",
+      "variants": [
+        "machine learning"
+      ],
+      "aliases": [],
+      "df": 1,
+      "tag": true,
+      "cluster": 2,
+      "block": 0,
+      "neighbors": [
+        {
+          "term": "active learning",
+          "fused": 0.739583,
+          "ranks": {
+            "science": 1,
+            "biomed": 1,
+            "general": 2,
+            "cooc": null
+          }
+        },
+        {
+          "term": "systematic reviews",
+          "fused": 0.729167,
+          "ranks": {
+            "science": 2,
+            "biomed": 2,
+            "general": 1,
+            "cooc": null
+          }
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "term": "screening workload",
+      "variants": [
+        "screening workload"
+      ],
+      "aliases": [],
+      "df": 2,
+      "tag": false,
+      "cluster": 3,
+      "block": null,
+      "neighbors": [
+        {
+          "term": "citation screening",
+          "fused": 0.96875,
+          "ranks": {
+            "science": 1,
+            "biomed": 1,
+            "general": 1,
+            "cooc": 1
+          }
+        },
+        {
+          "term": "citation",
+          "fused": 0.229167,
+          "ranks": {
+            "science": null,
+            "biomed": null,
+            "general": null,
+            "cooc": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "term": "stopping rules",
+      "variants": [
+        "stopping rules"
+      ],
+      "aliases": [],
+      "df": 1,
+      "tag": true,
+      "cluster": 0,
+      "block": null,
+      "neighbors": [
+        {
+          "term": "technology assisted review",
+          "fused": 0.5,
+          "ranks": {
+            "science": null,
+            "biomed": 1,
+            "general": 1,
+            "cooc": null
+          }
+        },
+        {
+          "term": "active learning",
+          "fused": 0.239583,
+          "ranks": {
+            "science": null,
+            "biomed": null,
+            "general": null,
+            "cooc": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "term": "systematic reviews",
+      "variants": [
+        "systematic reviews"
+      ],
+      "aliases": [],
+      "df": 4,
+      "tag": true,
+      "cluster": 2,
+      "block": 0,
+      "neighbors": [
+        {
+          "term": "machine learning",
+          "fused": 0.729167,
+          "ranks": {
+            "science": 1,
+            "biomed": 1,
+            "general": 1,
+            "cooc": null
+          }
+        },
+        {
+          "term": "citation",
+          "fused": 0.459936,
+          "ranks": {
+            "science": 2,
+            "biomed": null,
+            "general": null,
+            "cooc": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "term": "technology assisted review",
+      "variants": [
+        "TAR",
+        "technology assisted review"
+      ],
+      "aliases": [
+        "TAR"
+      ],
+      "df": 2,
+      "tag": true,
+      "cluster": 0,
+      "block": null,
+      "neighbors": [
+        {
+          "term": "stopping rules",
+          "fused": 0.5,
+          "ranks": {
+            "science": null,
+            "biomed": 1,
+            "general": 1,
+            "cooc": null
+          }
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "term": "zero-shot",
+      "variants": [
+        "zero-shot"
+      ],
+      "aliases": [],
+      "df": 1,
+      "tag": true,
+      "cluster": 1,
+      "block": null,
+      "neighbors": [
+        {
+          "term": "large language models",
+          "fused": 0.75,
+          "ranks": {
+            "science": 1,
+            "biomed": 1,
+            "general": 1,
+            "cooc": null
+          }
+        },
+        {
+          "term": "active learning",
+          "fused": 0.25,
+          "ranks": {
+            "science": null,
+            "biomed": null,
+            "general": null,
+            "cooc": 1
+          }
+        }
+      ]
+    }
+  ],
+  "clusters": [
+    {
+      "id": 0,
+      "terms": [
+        "stopping rules",
+        "technology assisted review"
+      ],
+      "attached": [],
+      "coverage": 2,
+      "stability": 1.365333
+    },
+    {
+      "id": 1,
+      "terms": [
+        "large language models",
+        "zero-shot"
+      ],
+      "attached": [],
+      "coverage": 1,
+      "stability": 5.305012
+    },
+    {
+      "id": 2,
+      "terms": [
+        "active learning",
+        "machine learning",
+        "systematic reviews"
+      ],
+      "attached": [],
+      "coverage": 4,
+      "stability": 5.784717
+    },
+    {
+      "id": 3,
+      "terms": [
+        "citation",
+        "citation screening",
+        "screening workload"
+      ],
+      "attached": [],
+      "coverage": 4,
+      "stability": 200.645604
+    }
+  ],
+  "blocks": [
+    {
+      "id": 0,
+      "cluster": 2,
+      "label": "systematic reviews",
+      "terms": [
+        "systematic reviews",
+        "machine learning"
+      ],
+      "nodes": [
+        {
+          "term": "systematic reviews",
+          "provenance": "cluster",
+          "df": 4,
+          "evidence": null
+        },
+        {
+          "term": "machine learning",
+          "provenance": "cluster",
+          "df": 1,
+          "evidence": null
+        }
+      ],
+      "pruned": [],
+      "coverage": 4,
+      "suggestions": []
+    },
+    {
+      "id": 1,
+      "cluster": 3,
+      "label": "citation screening",
+      "terms": [
+        "citation",
+        "citations"
+      ],
+      "nodes": [
+        {
+          "term": "citation",
+          "provenance": "cluster",
+          "df": 4,
+          "evidence": null
+        },
+        {
+          "term": "citation screening",
+          "provenance": "cluster",
+          "df": 3,
+          "evidence": null
+        }
+      ],
+      "pruned": [
+        {
+          "term": "citation screening",
+          "subsumed_by": "citation"
+        }
+      ],
+      "coverage": 4,
+      "suggestions": []
+    }
+  ],
+  "query": {
+    "generic": "(\"systematic reviews\" OR \"machine learning\") AND (citation OR citations)",
+    "pubmed": "(\"systematic reviews\"[tiab] OR \"machine learning\"[tiab]) AND (citation[tiab] OR citations[tiab])",
+    "scopus": "TITLE-ABS-KEY(\"systematic reviews\" OR \"machine learning\") AND TITLE-ABS-KEY(citation OR citations)",
+    "wos": "TS=(\"systematic reviews\" OR \"machine learning\") AND TS=(citation OR citations)"
+  },
+  "query_sha256": "70a8b9db22396ad8898a24006437d8e2cb73a98e9077eb1df0bade90c5e0929e",
+  "verification": {
+    "total": 4,
+    "matched": 4,
+    "seed_recall": 1.0,
+    "documents": [
+      {
+        "key": "muller2021deep",
+        "title": "Deep Learning for Automated Citation Screening in Systematic Reviews",
+        "matched": true,
+        "blocks": [
+          {
+            "block": 0,
+            "term": "systematic reviews",
+            "field": "title"
+          },
+          {
+            "block": 1,
+            "term": "citation",
+            "field": "title"
+          }
+        ]
+      },
+      {
+        "key": "garcia2022active",
+        "title": "Active Learning to Prioritise Citation Screening",
+        "matched": true,
+        "blocks": [
+          {
+            "block": 0,
+            "term": "systematic reviews",
+            "field": "abstract"
+          },
+          {
+            "block": 1,
+            "term": "citation",
+            "field": "title"
+          }
+        ]
+      },
+      {
+        "key": "chen2023llm",
+        "title": "Large Language Models as Zero-Shot Citation Screeners",
+        "matched": true,
+        "blocks": [
+          {
+            "block": 0,
+            "term": "systematic reviews",
+            "field": "abstract"
+          },
+          {
+            "block": 1,
+            "term": "citation",
+            "field": "title"
+          }
+        ]
+      },
+      {
+        "key": "okafor2024tar",
+        "title": "Stopping Rules for Technology Assisted Review",
+        "matched": true,
+        "blocks": [
+          {
+            "block": 0,
+            "term": "systematic reviews",
+            "field": "abstract"
+          },
+          {
+            "block": 1,
+            "term": "citation",
+            "field": "abstract"
+          }
+        ]
+      }
+    ]
+  },
+  "zotero": {
+    "concepts": [
+      {
+        "tag": "systematic reviews",
+        "block": 0,
+        "cluster": 2,
+        "terms": [
+          "systematic reviews",
+          "machine learning"
+        ],
+        "documents": 4
+      },
+      {
+        "tag": "citation screening",
+        "block": 1,
+        "cluster": 3,
+        "terms": [
+          "citation",
+          "citation screening"
+        ],
+        "documents": 4
+      },
+      {
+        "tag": "technology assisted review",
+        "block": null,
+        "cluster": 0,
+        "terms": [
+          "technology assisted review",
+          "stopping rules"
+        ],
+        "documents": 2
+      }
+    ],
+    "assignments": [
+      {
+        "key": "muller2021deep",
+        "doi": "10.1000/xyz.2021.001",
+        "title": "Deep Learning for Automated Citation Screening in Systematic Reviews",
+        "tags": [
+          {
+            "tag": "systematic reviews",
+            "term": "systematic reviews",
+            "field": "title"
+          },
+          {
+            "tag": "citation screening",
+            "term": "citation",
+            "field": "title"
+          }
+        ]
+      },
+      {
+        "key": "garcia2022active",
+        "doi": "",
+        "title": "Active Learning to Prioritise Citation Screening",
+        "tags": [
+          {
+            "tag": "systematic reviews",
+            "term": "systematic reviews",
+            "field": "abstract"
+          },
+          {
+            "tag": "citation screening",
+            "term": "citation",
+            "field": "title"
+          },
+          {
+            "tag": "technology assisted review",
+            "term": "TAR",
+            "field": "abstract"
+          }
+        ]
+      },
+      {
+        "key": "chen2023llm",
+        "doi": "",
+        "title": "Large Language Models as Zero-Shot Citation Screeners",
+        "tags": [
+          {
+            "tag": "systematic reviews",
+            "term": "systematic reviews",
+            "field": "abstract"
+          },
+          {
+            "tag": "citation screening",
+            "term": "citation",
+            "field": "title"
+          }
+        ]
+      },
+      {
+        "key": "okafor2024tar",
+        "doi": "",
+        "title": "Stopping Rules for Technology Assisted Review",
+        "tags": [
+          {
+            "tag": "systematic reviews",
+            "term": "systematic reviews",
+            "field": "abstract"
+          },
+          {
+            "tag": "citation screening",
+            "term": "citation",
+            "field": "abstract"
+          },
+          {
+            "tag": "technology assisted review",
+            "term": "TAR",
+            "field": "abstract"
+          }
+        ]
+      }
+    ]
+  },
+  "warnings": [
+    "broken (offset 2190): unbalanced braces; entry skipped"
+  ]
+}

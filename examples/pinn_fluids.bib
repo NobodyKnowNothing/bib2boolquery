@@ -1,0 +1,300 @@
+@article{sedykh2023hybrid,
+  title = {Hybrid quantum physics-informed neural networks for simulating computational fluid dynamics in complex shapes},
+  author = {Alexandr Sedykh and Maninadh Podapaka and Asel Sagingalieva and Karan Pinto and Markus Pflitsch and Alexey Melnikov},
+  year = {2023},
+  eprint = {2304.11247v3},
+  archiveprefix = {arXiv},
+  primaryclass = {cs.LG},
+  abstract = {Finding the distribution of the velocities and pressures of a fluid by solving the Navier-Stokes equations is a principal task in the chemical, energy, and pharmaceutical industries, as well as in mechanical engineering and the design of pipeline systems. With existing solvers, such as OpenFOAM and Ansys, simulations of fluid dynamics in intricate geometries are computationally expensive and require re-simulation whenever the geometric parameters or the initial and boundary conditions are altered. Physics-informed neural networks are a promising tool for simulating fluid flows in complex geometries, as they can adapt to changes in the geometry and mesh definitions, allowing for generalization across fluid parameters and transfer learning across different shapes. We present a hybrid quantum physics-informed neural network that simulates laminar fluid flows in 3D Y-shaped mixers. Our approach combines the expressive power of a quantum model with the flexibility of a physics-informed neural network, resulting in a 21% higher accuracy compared to a purely classical neural network. Our findings highlight the potential of machine learning approaches, and in particular hybrid quantum physics-informed neural network, for complex shape optimization tasks in computational fluid dynamics. By improving the accuracy of fluid simulations in complex geometries, our research using hybrid quantum models contributes to the development of more efficient and reliable fluid dynamics solvers.}
+}
+
+@article{bai2021machine,
+  title = {Machine Learning for Vortex Induced Vibration in Turbulent Flow},
+  author = {Xiaodong Bai and Wei Zhang},
+  year = {2021},
+  eprint = {2103.05818v1},
+  archiveprefix = {arXiv},
+  primaryclass = {physics.flu-dyn},
+  abstract = {Vortex induced vibration (VIV) occurs when vortex shedding frequency falls close to the natural frequency of a structure. Investigation on VIV is of great value in disaster mitigation, energy extraction and other applications. Following recent development in machine learning on VIV in laminar flow, this study extends it to the turbulent region by employing the state-of-the-art parameterised Navier-Stokes equations based physics informed neural network (PNS-PINN). Turbulent flow with Reynolds number $Re$ = $10^4$, passing through a cylinder undergoing VIV motion, was considered as an example. Within the PNS-PINN, an artificial viscosity $ν_t$ is introduced in the Navier-Stokes equations and treated as a hidden output variable. A recently developed Navier-Stokes equations based PINN, termed NSFnets (Jin \textit\{et al.\}, J COMPUT PHYS 426: 109951, 2021), was also considered for comparison. Training datasets of scattered velocity and dye trace concentration snapshots, from computational fluid dynamics (CFD) simulations, were prepared for both the PNS-PINN and NSFnets. Results show that, compared with the NSFnets, the PNS-PINN is more effective in inferring and reconstructing turbulent flow under VIV circumstances. The PNS-PINN also shows the capability to deal with unsteady and multi-scale flows in VIV. Inspired by the Reynolds-Averaged Navier-Stokes (RANS) formulation, by implanting an additional artificial viscosity, the PNS-PINN is free of complex turbulence model closure, thus may be applied for more general and complex turbulent flows.}
+}
+
+@article{ghosh2023ranspinn,
+  title = {RANS-PINN based Simulation Surrogates for Predicting Turbulent Flows},
+  author = {Shinjan Ghosh and Amit Chakraborty and Georgia Olympia Brikis and Biswadip Dey},
+  year = {2023},
+  eprint = {2306.06034v3},
+  archiveprefix = {arXiv},
+  primaryclass = {cs.LG},
+  abstract = {Physics-informed neural networks (PINNs) provide a framework to build surrogate models for dynamical systems governed by differential equations. During the learning process, PINNs incorporate a physics-based regularization term within the loss function to enhance generalization performance. Since simulating dynamics controlled by partial differential equations (PDEs) can be computationally expensive, PINNs have gained popularity in learning parametric surrogates for fluid flow problems governed by Navier-Stokes equations. In this work, we introduce RANS-PINN, a modified PINN framework, to predict flow fields (i.e., velocity and pressure) in high Reynolds number turbulent flow regimes. To account for the additional complexity introduced by turbulence, RANS-PINN employs a 2-equation eddy viscosity model based on a Reynolds-averaged Navier-Stokes (RANS) formulation. Furthermore, we adopt a novel training approach that ensures effective initialization and balance among the various components of the loss function. The effectiveness of the RANS-PINN framework is then demonstrated using a parametric PINN.}
+}
+
+@article{hijazi2021podgalerkin,
+  title = {POD-Galerkin reduced order models and physics-informed neural networks for solving inverse problems for the Navier-Stokes equations},
+  author = {Saddam Hijazi and Melina Freitag and Niels Landwehr},
+  year = {2021},
+  eprint = {2112.11950v2},
+  archiveprefix = {arXiv},
+  primaryclass = {physics.flu-dyn},
+  abstract = {We present a Reduced Order Model (ROM) which exploits recent developments in Physics Informed Neural Networks (PINNs) for solving inverse problems for the Navier--Stokes equations (NSE). In the proposed approach, the presence of simulated data for the fluid dynamics fields is assumed. A POD-Galerkin ROM is then constructed by applying POD on the snapshots matrices of the fluid fields and performing a Galerkin projection of the NSE (or the modified equations in case of turbulence modeling) onto the POD reduced basis. A $\textit\{POD-Galerkin PINN ROM\}$ is then derived by introducing deep neural networks which approximate the reduced outputs with the input being time and/or parameters of the model. The neural networks incorporate the physical equations (the POD-Galerkin reduced equations) into their structure as part of the loss function. Using this approach, the reduced model is able to approximate unknown parameters such as physical constants or the boundary conditions. A demonstration of the applicability of the proposed ROM is illustrated by two cases which are the steady flow around a backward step and the unsteady turbulent flow around a surface mounted cubic obstacle.}
+}
+
+@article{li2025wan3dns,
+  title = {WAN3DNS: Weak Adversarial Networks for Solving 3D Incompressible Navier-Stokes Equations},
+  author = {Wenran Li and Xavier Cadet and Miloud Bessafi and Cédric Damour and Yu Li and Alain Miranville and Peter Chin and Rong Yang and Xinguang Yang and Frederic Cadet},
+  year = {2025},
+  eprint = {2509.26034v1},
+  archiveprefix = {arXiv},
+  primaryclass = {physics.flu-dyn},
+  abstract = {The 3D incompressible Navier-Stokes equations model essential fluid phenomena, including turbulence and aerodynamics, but are challenging to solve due to nonlinearity and limited solution regularity. Despite extensive research, the full mathematical understanding of the 3D incompressible Navier-Stokes equations continues to elude scientists, highlighting the depth and difficulty of the problem. Classical solvers are costly, and neural network-based methods typically assume strong solutions, limiting their use in underresolved regimes. We introduce WAN3DNS, a weak-form neural solver that recasts the equations as a minimax optimization problem, allowing learning directly from weak solutions. Using the weak formulation, WAN3DNS circumvents the stringent differentiability requirements of classical physics-informed neural networks (PINNs) and accommodates scenarios where weak solutions exist, but strong solutions may not. We evaluated WAN3DNS's accuracy and effectiveness in three benchmark cases: the 2D Kovasznay, 3D Beltrami, and 3D lid-driven cavity flows. Furthermore, using Galerkin's theory, we conduct a rigorous error analysis and show that the $L^\{2\}$ training error is controllably bounded by the architectural parameters of the network and the norm of residues. This implies that for neural networks with small loss, the corresponding $L^\{2\}$ error will also be small. This work bridges the gap between weak solution theory and deep learning, offering a robust alternative for complex fluid flow simulations with reduced regularity constraints. Code: https://github.com/Wenran-Li/WAN3DNS}
+}
+
+@article{xiang2021selfadaptive,
+  title = {Self-adaptive loss balanced Physics-informed neural networks for the incompressible Navier-Stokes equations},
+  author = {Zixue Xiang and Wei Peng and Xiaohu Zheng and Xiaoyu Zhao and Wen Yao},
+  year = {2021},
+  eprint = {2104.06217v1},
+  archiveprefix = {arXiv},
+  primaryclass = {physics.flu-dyn},
+  abstract = {There have been several efforts to Physics-informed neural networks (PINNs) in the solution of the incompressible Navier-Stokes fluid. The loss function in PINNs is a weighted sum of multiple terms, including the mismatch in the observed velocity and pressure data, the boundary and initial constraints, as well as the residuals of the Navier-Stokes equations. In this paper, we observe that the weighted combination of competitive multiple loss functions plays a significant role in training PINNs effectively. We establish Gaussian probabilistic models to define the loss terms, where the noise collection describes the weight parameter for each loss term. We propose a self-adaptive loss function method, which automatically assigns the weights of losses by updating the noise parameters in each epoch based on the maximum likelihood estimation. Subsequently, we employ the self-adaptive loss balanced Physics-informed neural networks (lbPINNs) to solve the incompressible Navier-Stokes equations,\hspace\{-1pt\} including\hspace\{-1pt\} two-dimensional\hspace\{-1pt\} steady Kovasznay flow, two-dimensional unsteady cylinder wake, and three-dimensional unsteady Beltrami flow. Our results suggest that the accuracy of PINNs for effectively simulating complex incompressible flows is improved by adaptively appropriate weights in the loss terms. The outstanding adaptability of lbPINNs is not irrelevant to the initialization choice of noise parameters, which illustrates the robustness. The proposed method can also be employed in other problems where PINNs apply besides fluid problems.}
+}
+
+@article{jia2022helicityconservative,
+  title = {Helicity-conservative Physics-informed Neural Network Model for Navier-Stokes Equations},
+  author = {Jiwei Jia and Young Ju Lee and Ziqian Li and Zheng Lu and Ran Zhang},
+  year = {2022},
+  eprint = {2204.07497v3},
+  archiveprefix = {arXiv},
+  primaryclass = {physics.comp-ph},
+  abstract = {We design the helicity-conservative physics-informed neural network model for the Navier-Stokes equation in the ideal case. The key is to provide an appropriate PDE model as loss function so that its neural network solutions produce helicity conservation. Physics-informed neural network model is based on the strong form of PDE. We compare the proposed Physics-informed neural network model and a relevant helicity-conservative finite element method. We arrive at the conclusion that the strong form PDE is better suited for conservation issues. We also present theoretical justifications for helicity conservation as well as supporting numerical calculations.}
+}
+
+@article{alhussein2024the,
+  title = {The Principle of Minimum Pressure Gradient: An Alternative Basis for Physics-Informed Learning of Incompressible Fluid Mechanics},
+  author = {Hussam Alhussein and Mohammed Daqaq},
+  year = {2024},
+  eprint = {2401.07489v1},
+  archiveprefix = {arXiv},
+  primaryclass = {physics.flu-dyn},
+  abstract = {Recent advances in the application of physics-informed learning into the field of fluid mechanics have been predominantly grounded in the Newtonian framework, primarly leveraging Navier-Stokes Equation or one of its various derivative to train a neural network. Here, we propose an alternative approach based on variational methods. The proposed approach uses the principle of minimum pressure gradient combined with the continuity constraint to train a neural network and predict the flow field in incompressible fluids. We describe the underlying principles of the proposed approach, then use a demonstrative example to illustrate its implementation and show that it reduces the computational time per training epoch when compared to the conventional approach.}
+}
+
+@article{wassing2023physicsinformed,
+  title = {Physics-Informed Neural Networks for Parametric Compressible Euler Equations},
+  author = {Simon Wassing and Stefan Langer and Philipp Bekemeyer},
+  year = {2023},
+  eprint = {2307.14045v2},
+  archiveprefix = {arXiv},
+  primaryclass = {physics.flu-dyn},
+  abstract = {The numerical approximation of solutions to the compressible Euler and Navier-Stokes equations is a crucial but challenging task with relevance in various fields of science and engineering. Recently, methods from deep learning have been successfully employed for solving partial differential equations by incorporating the equations into a loss function that is minimized during the training of a neural network. This approach yields a so-called physics-informed neural network. It is not based upon classical discretizations, such as finite-volume or finite-element schemes, and can even address parametric problems in a straightforward manner. This has raised the question, whether physics-informed neural networks may be a viable alternative to conventional methods for computational fluid dynamics. In this article we introduce an adaptive artificial viscosity reduction procedure for physics-informed neural networks enabling approximate parametric solutions for forward problems governed by the stationary two-dimensional Euler equations in sub- and supersonic conditions. To the best of our knowledge, this is the first time that the concept of artificial viscosity in physics-informed neural networks is successfully applied to a complex system of conservation laws in more than one dimension. Moreover, we highlight the unique ability of this method to solve forward problems in a continuous parameter space. The presented methodology takes the next step of bringing physics-informed neural networks closer towards realistic compressible flow applications.}
+}
+
+@article{menicali2023physicsinformed,
+  title = {Physics-Informed Priors with Application to Boundary Layer Velocity},
+  author = {Luca Menicali and David H. Richter and Stefano Castruccio},
+  year = {2023},
+  eprint = {2311.12978v3},
+  archiveprefix = {arXiv},
+  primaryclass = {physics.flu-dyn},
+  abstract = {One of the most popular recent areas of machine learning predicates the use of neural networks augmented by information about the underlying process in the form of Partial Differential Equations (PDEs). These physics-informed neural networks are obtained by penalizing the inference with a PDE, and have been cast as a minimization problem currently lacking a formal approach to quantify the uncertainty. In this work, we propose a novel model-based framework which regards the PDE as a prior information of a deep Bayesian neural network. The prior is calibrated without data to resemble the PDE solution in the prior mean, while our degree in confidence on the PDE with respect to the data is expressed in terms of the prior variance. The information embedded in the PDE is then propagated to the posterior yielding physics-informed forecasts with uncertainty quantification. We apply our approach to a simulated viscous fluid and to experimentally-obtained turbulent boundary layer velocity in a water tunnel using an appropriately simplified Navier-Stokes equation. Our approach requires very few observations to produce physically-consistent forecasts as opposed to non-physical forecasts stemming from non-informed priors, thereby allowing forecasting complex systems where some amount of data as well as some contextual knowledge is available.}
+}
+
+@article{kumar2026multiscale,
+  title = {Multiscale Physics-Informed Neural Network for Complex Fluid Flows with Long-Range Dependencies},
+  author = {Prashant Kumar and Rajesh Ranjan},
+  year = {2026},
+  eprint = {2604.05652v1},
+  archiveprefix = {arXiv},
+  primaryclass = {physics.flu-dyn},
+  abstract = {Fluid flows are governed by the nonlinear Navier-Stokes equations, which can manifest multiscale dynamics even from predictable initial conditions. Predicting such phenomena remains a formidable challenge in scientific machine learning, particularly regarding convergence speed, data requirements, and solution accuracy. In complex fluid flows, these challenges are exacerbated by long-range spatial dependencies arising from distant boundary conditions, which typically necessitate extensive supervision data to achieve acceptable results. We propose the Domain-Decomposed and Shifted Physics-Informed Neural Network (DDS-PINN), a framework designed to resolve such multiscale interactions with minimal supervision. By utilizing localized networks with a unified global loss, DDS-PINN captures global dependencies while maintaining local precision. The robustness of the approach is demonstrated across a suite of benchmarks, including a multiscale linear differential equation, the nonlinear Burgers' equation, and data-free Navier-Stokes simulations of flat-plate boundary layers. Finally, DDS-PINN is applied to the computationally challenging backward-facing step (BFS) problem; for laminar regimes (Re = 100), the model yields results comparable to computational fluid dynamics (CFD) without the need for any data, accurately predicting boundary layer thickness, separation, and reattachment lengths. For turbulent BFS flow at Re = 10,000, the framework achieves convergence to O(10^-4) using only 500 random supervision points (< 0.3 % of the total domain), outperforming established methods like Residual-based Attention-PINN in accuracy. This approach demonstrates strong potential for the super-resolution of complex turbulent flows from sparse experimental measurements.}
+}
+
+@article{kelshaw2022physicsinformed,
+  title = {Physics-Informed Convolutional Neural Networks for Corruption Removal on Dynamical Systems},
+  author = {Daniel Kelshaw and Luca Magri},
+  year = {2022},
+  eprint = {2210.16215v2},
+  archiveprefix = {arXiv},
+  primaryclass = {physics.flu-dyn},
+  abstract = {Measurements on dynamical systems, experimental or otherwise, are often subjected to inaccuracies capable of introducing corruption; removal of which is a problem of fundamental importance in the physical sciences. In this work we propose physics-informed convolutional neural networks for stationary corruption removal, providing the means to extract physical solutions from data, given access to partial ground-truth observations at collocation points. We showcase the methodology for 2D incompressible Navier-Stokes equations in the chaotic-turbulent flow regime, demonstrating robustness to modality and magnitude of corruption.}
+}
+
+@article{bhargava2024enhancing,
+  title = {Enhancing Arterial Blood Flow Simulations through Physics-Informed Neural Networks},
+  author = {Shivam Bhargava and Nagaiah Chamakuri},
+  year = {2024},
+  eprint = {2404.16347v2},
+  archiveprefix = {arXiv},
+  primaryclass = {math.NA},
+  abstract = {This study introduces a computational approach leveraging Physics-Informed Neural Networks (PINNs) for the efficient computation of arterial blood flows, particularly focusing on solving the incompressible Navier-Stokes equations by using the domain decomposition technique. Unlike conventional computational fluid dynamics methods, PINNs offer advantages by eliminating the need for discretized meshes and enabling the direct solution of partial differential equations (PDEs). In this paper, we propose the weighted Extended Physics-Informed Neural Networks (WXPINNs) and weighted Conservative Physics-Informed Neural Networks (WCPINNs), tailored for detailed hemodynamic simulations based on generalized space-time domain decomposition techniques. The inclusion of multiple neural networks enhances the representation capacity of the weighted PINN methods. Furthermore, the weighted PINNs can be efficiently trained in parallel computing frameworks by employing separate neural networks for each sub-domain. We show that PINNs simulation results circumvent backflow instabilities, underscoring a notable advantage of employing PINNs over traditional numerical methods to solve such complex blood flow models. They naturally address such challenges within their formulations. The presented numerical results demonstrate that the proposed weighted PINNs outperform traditional PINNs settings, where sub-PINNs are applied to each subdomain separately. This study contributes to the integration of deep learning methodologies with fluid mechanics, paving the way for accurate and efficient high-fidelity simulations in biomedical applications, particularly in modeling arterial blood flow.}
+}
+
+@article{dehaghani2026a,
+  title = {A QPINN Framework with Quantum Trainable Embeddings for the Lid-Driven Cavity Problem},
+  author = {Nahid Binandeh Dehaghani and Ban Q. Tran and Susan Mengel and Rafal Wisniewski and A. Pedro Aguiar},
+  year = {2026},
+  eprint = {2605.13892v1},
+  archiveprefix = {arXiv},
+  primaryclass = {quant-ph},
+  abstract = {The steady incompressible Navier--Stokes equations pose significant computational challenges due to their nonlinear convective terms and pressure--velocity coupling. Physics-informed neural networks (PINNs) provide a mesh-free framework for approximating such systems, but classical PINNs can experience optimization difficulties in nonlinear flow regimes. In this work, we propose a quantum physics-informed neural network (QPINN) framework with a quantum neural network (QNN)-based trainable embedding for the lid-driven cavity problem. The proposed approach uses a QNN to learn data-adaptive quantum feature maps that encode spatial coordinates before they are processed by a variational quantum circuit within a physics-informed loss formulation. Numerical experiments show that the proposed QNN-TE-QPINN exhibits stable training behavior and competitive solution accuracy compared with classical PINNs and hybrid quantum models using classical embeddings, while requiring significantly fewer trainable parameters. Rather than claiming computational speedup, these results highlight the potential of trainable quantum embeddings for parameter-efficient physics-informed learning. The findings suggest that embedding design plays an important role in quantum-assisted PDE solvers and support further investigation of QNN-based trainable embeddings for nonlinear fluid dynamics benchmarks.}
+}
+
+@article{mathias2022a,
+  title = {A Physics-Informed Neural Network to Model Port Channels},
+  author = {Marlon S. Mathias and Marcel R. de Barros and Jefferson F. Coelho and Lucas P. de Freitas and Felipe M. Moreno and Caio F. D. Netto and Fabio G. Cozman and Anna H. R. Costa and Eduardo A. Tannuri and Edson S. Gomi and Marcelo Dottori},
+  year = {2022},
+  eprint = {2212.10681v1},
+  archiveprefix = {arXiv},
+  primaryclass = {physics.flu-dyn},
+  abstract = {We describe a Physics-Informed Neural Network (PINN) that simulates the flow induced by the astronomical tide in a synthetic port channel, with dimensions based on the Santos - São Vicente - Bertioga Estuarine System. PINN models aim to combine the knowledge of physical systems and data-driven machine learning models. This is done by training a neural network to minimize the residuals of the governing equations in sample points. In this work, our flow is governed by the Navier-Stokes equations with some approximations. There are two main novelties in this paper. First, we design our model to assume that the flow is periodic in time, which is not feasible in conventional simulation methods. Second, we evaluate the benefit of resampling the function evaluation points during training, which has a near zero computational cost and has been verified to improve the final model, especially for small batch sizes. Finally, we discuss some limitations of the approximations used in the Navier-Stokes equations regarding the modeling of turbulence and how it interacts with PINNs.}
+}
+
+@article{raghu2024physics,
+  title = {Physics Informed Neural Networks for Free Shear Flows},
+  author = {Siddharth Raghu and Rajdip Nayek and Vamsi Chalamalla},
+  year = {2024},
+  eprint = {2404.03542v1},
+  archiveprefix = {arXiv},
+  primaryclass = {physics.flu-dyn},
+  abstract = {The transformative impact of machine learning, particularly Deep Learning (DL), on scientific and engineering domains is evident. In the context of computational fluid dynamics (CFD), Physics-Informed Neural Networks (PINNs) represent a significant innovation, enabling data-driven fluid simulations while incorporating physics-based laws described by partial differential equations (PDEs). While PINNs have demonstrated efficacy in various fluid flow scenarios, a noticeable gap exists in their application to simulate jet flows - an essential category in engineering. Jets, crucial for downburst outflow, ventilation, and heat transfer, lack comprehensive exploration through PINNs in existing literature. This study addresses this gap by focusing on the application of PINNs to simulate steady jet flows, specifically 2D planar turbulent jet flow scenarios. The novelty lies not only in adapting PINNs for simulating jet flows but also in overcoming challenges such as poor convergence during training, attributed to imbalances in loss terms. We propose a novel PINN architecture for Reynolds-Averaged Navier-Stokes (RANS) simulation of steady turbulent jet flows, without the need for turbulence models and simulation data. Additionally, an extended dynamic weighting strategy is introduced to enhance the balance of loss term contributions in the PINN, resulting in improved convergence and more accurate predictions.}
+}
+
+@article{parfenyev2024inferring,
+  title = {Inferring parameters and reconstruction of two-dimensional turbulent flows with physics-informed neural networks},
+  author = {Vladimir Parfenyev and Mark Blumenau and Ilia Nikitin},
+  year = {2024},
+  eprint = {2404.01193v3},
+  archiveprefix = {arXiv},
+  primaryclass = {physics.flu-dyn},
+  abstract = {Obtaining system parameters and reconstructing the full flow state from limited velocity observations using conventional fluid dynamics solvers can be prohibitively expensive. Here we employ machine learning algorithms to overcome the challenge. As an example, we consider a moderately turbulent fluid flow, excited by a stationary force and described by a two-dimensional Navier-Stokes equation with linear bottom friction. Using dense in time, spatially sparse and probably noisy velocity data, we reconstruct the spatially dense velocity field, infer the pressure and driving force up to a harmonic function and its gradient, respectively, and determine the unknown fluid viscosity and friction coefficient. Both the root-mean-square errors of the reconstructions and their energy spectra are addressed. We study the dependence of these metrics on the degree of sparsity and noise in the velocity measurements. Our approach involves training a physics-informed neural network by minimizing the loss function, which penalizes deviations from the provided data and violations of the governing equations. The suggested technique extracts additional information from velocity measurements, potentially enhancing the capabilities of particle image/tracking velocimetry.}
+}
+
+@article{farea2025multiobjective,
+  title = {Multi-Objective Loss Balancing in Physics-Informed Neural Networks for Fluid Flow Applications},
+  author = {Afrah Farea and Saiful Khan and Mustafa Serdar Celebi},
+  year = {2025},
+  eprint = {2509.14437v4},
+  archiveprefix = {arXiv},
+  primaryclass = {cs.CE},
+  abstract = {Physics-Informed Neural Networks (PINNs) have emerged as a promising machine learning approach for solving partial differential equations (PDEs). However, PINNs face significant challenges in balancing multi-objective losses, as multiple competing loss terms such as physics residuals, boundary conditions, and initial conditions must be appropriately weighted. While various loss balancing schemes have been proposed, they have been implemented within neural network architectures with fixed activation functions, and their effectiveness has been assessed using simpler PDEs. We hypothesize that the effectiveness of loss balancing schemes depends not only on the balancing strategy itself, but also on the loss function design and the neural network's inherent function approximation capabilities, which are influenced by the choice of activation function. In this paper, we extend existing solutions by incorporating trainable activation functions within the neural network architecture and evaluate the proposed approach on complex fluid flow applications modeled by the Navier-Stokes equations. Our evaluation across diverse Navier-Stokes problems demonstrates that this proposed solution achieves root mean square error (RMSE) improvements ranging from 7.4% to 95.2% across different scenarios. These findings highlight the importance of carefully designing the loss function and selecting activation functions for effective loss balancing.}
+}
+
+@article{barman2026a,
+  title = {A Simple but Efficient Transformer-Based Physics-Informed Neural Network for Incompressible Navier--Stokes Equations},
+  author = {Biswanath Barman and Debdeep Chatterjee and Rajendra K. Ray},
+  year = {2026},
+  eprint = {2601.03613v2},
+  archiveprefix = {arXiv},
+  primaryclass = {physics.flu-dyn},
+  abstract = {Traditional computational fluid dynamics and physics-informed neural networks (PINNs) often suffer from high computational cost, mesh sensitivity, and reduced accuracy for strongly nonlinear and time-dependent flows. To address these limitations, we propose \textit\{PhysicsFormer\}, a simple and efficient Transformer-based physics-informed neural network framework for complex fluid flow simulations. The proposed architecture employs encoder--decoder multi-head attention to capture long-range temporal dependencies and enhance spatio-temporal information propagation. Unlike conventional multilayer perceptron-based PINNs, \textit\{PhysicsFormer\} utilizes pseudo-sequential spatio-temporal representations together with a dynamics-weighted loss formulation to improve convergence, stability, and predictive accuracy. Owing to its lightweight architecture and parallel learning strategy, the proposed framework achieves faster training and lower computational cost than existing Transformer-based PINN models. The performance of the proposed framework is demonstrated on the convection equation, Burgers' equation, lid-driven cavity flow at $Re=100$, and inverse Navier--Stokes and flow reconstruction problems for flow past a circular cylinder at $Re=100$ and $Re=3900$. For the inverse Navier--Stokes problem at $Re=100$, the proposed framework simultaneously reconstructs the flow field and identifies governing equation parameters with nearly $0\%$ absolute error under both clean and noisy data conditions. Furthermore, for the high-Reynolds-number case at $Re=3900$, \textit\{PhysicsFormer\} accurately reconstructs the velocity and pressure fields using only $25$ spatial measurements per snapshot over $100$ temporal snapshots. The obtained results demonstrate that \textit\{PhysicsFormer\} provides an accurate, robust, and computationally efficient framework for complex time-dependent fluid flow problems.}
+}
+
+@article{meshram2026dropletlno,
+  title = {Droplet-LNO: Physics-Informed Laplace Neural Operators for Accurate Prediction of Droplet Spreading Dynamics on Complex Surfaces},
+  author = {Ganesh Sahadeo Meshram and Partha Pratim Chakrabarti and Suman Chakraborty},
+  year = {2026},
+  eprint = {2604.20993v1},
+  archiveprefix = {arXiv},
+  primaryclass = {cs.LG},
+  abstract = {Spreading of liquid droplets on solid substrates constitutes a classic multiphysics problem with widespread applications ranging from inkjet printing, spray cooling, to biomedical microfluidic systems. Yet, accurate computational fluid dynamic (CFD) simulations are prohibitively expensive, taking more than 18 to 24 hours for each transient computation. In this paper, Physics-Informed Laplace Operator Neural Network (PI-LNO) is introduced, representing a novel architecture where the Laplace integral transform function serves as a learned physics-informed functional basis. Extensive comparative benchmark studies were performed against five other state-of-the-art approaches: UNet, UNet with attention modules (UNet-AM), DeepONet, Physics-Informed UNet (PI-UNet), and Laplace Neural Operator (LNO). Through complex Laplace transforms, PI-LNO natively models the exponential transient dynamics of the spreading process. A TensorFlow-based PI-LNO is trained on multi-surface CFD data spanning contact angles $θ_s ε[20,160]$, employing a physics-regularized composite loss combining data fidelity (MSE, MAE, RMSE) with Navier-Stokes, Cahn-Hilliard, and causality constraints.}
+}
+
+@article{horne2026hard,
+  title = {Hard Constraint Projection in a Physics Informed Neural Network},
+  author = {Miranda J. S. Horne and Peter K. Jimack and Amirul Khan and He Wang},
+  year = {2026},
+  eprint = {2601.06244v1},
+  archiveprefix = {arXiv},
+  primaryclass = {physics.flu-dyn},
+  abstract = {In this work, we embed hard constraints in a physics informed neural network (PINN) which predicts solutions to the 2D incompressible Navier Stokes equations. We extend the hard constraint method introduced by Chen et al. (arXiv:2012.06148) from a linear PDE to a strongly non-linear PDE. The PINN is used to estimate the stream function and pressure of the fluid, and by differentiating the stream function we can recover an incompressible velocity field. An unlearnable hard constraint projection (HCP) layer projects the predicted velocity and pressure to a hyperplane that admits only exact solutions to a discretised form of the governing equations.}
+}
+
+@article{hillebrecht2022certified,
+  title = {Certified machine learning: Rigorous a posteriori error bounds for PDE defined PINNs},
+  author = {Birgit Hillebrecht and Benjamin Unger},
+  year = {2022},
+  eprint = {2210.03426v1},
+  archiveprefix = {arXiv},
+  primaryclass = {cs.LG},
+  abstract = {Prediction error quantification in machine learning has been left out of most methodological investigations of neural networks, for both purely data-driven and physics-informed approaches. Beyond statistical investigations and generic results on the approximation capabilities of neural networks, we present a rigorous upper bound on the prediction error of physics-informed neural networks. This bound can be calculated without the knowledge of the true solution and only with a priori available information about the characteristics of the underlying dynamical system governed by a partial differential equation. We apply this a posteriori error bound exemplarily to four problems: the transport equation, the heat equation, the Navier-Stokes equation and the Klein-Gordon equation.}
+}
+
+@article{miñoza2026spike,
+  title = {SPIKE: Sparse Koopman Regularization for Physics-Informed Neural Networks},
+  author = {Jose Marie Antonio Miñoza},
+  year = {2026},
+  eprint = {2601.10282v2},
+  archiveprefix = {arXiv},
+  primaryclass = {cs.LG},
+  abstract = {Physics-Informed Neural Networks (PINNs) provide a mesh-free approach for solving differential equations by embedding physical constraints into neural network training. However, PINNs tend to overfit within the training domain, leading to poor generalization when extrapolating beyond trained spatiotemporal regions. This work presents SPIKE (Sparse Physics-Informed Koopman-Enhanced), a framework that regularizes PINNs with continuous-time Koopman operators to learn parsimonious dynamics representations. By enforcing linear dynamics $dz/dt = Az$ in a learned observable space, both PIKE (without explicit sparsity) and SPIKE (with L1 regularization on $A$) learn sparse generator matrices, embodying the parsimony principle that complex dynamics admit low-dimensional structure. Experiments across parabolic, hyperbolic, dispersive, and stiff PDEs, including fluid dynamics (Navier-Stokes) and chaotic ODEs (Lorenz), demonstrate consistent improvements in temporal extrapolation, spatial generalization, and long-term prediction accuracy. The continuous-time formulation with matrix exponential integration provides unconditional stability for stiff systems while avoiding diagonal dominance issues inherent in discrete-time Koopman operators.}
+}
+
+@article{zhang2025lapon,
+  title = {LaPON: A Lagrange's-mean-value-theorem-inspired operator network for solving PDEs and its application on NSE},
+  author = {Siwen Zhang and Xizeng Zhao and Zhengzhi Deng and Zhaoyuan Huang and Gang Tao and Nuo Xu and Zhouteng Ye},
+  year = {2025},
+  eprint = {2505.12360v1},
+  archiveprefix = {arXiv},
+  primaryclass = {physics.comp-ph},
+  abstract = {Accelerating the solution of nonlinear partial differential equations (PDEs) while maintaining accuracy at coarse spatiotemporal resolution remains a key challenge in scientific computing. Physics-informed machine learning (ML) methods such as Physics-Informed Neural Networks (PINNs) introduce prior knowledge through loss functions to ensure physical consistency, but their "soft constraints" are usually not strictly satisfied. Here, we propose LaPON, an operator network inspired by the Lagrange's mean value theorem, which embeds prior knowledge directly into the neural network architecture instead of the loss function, making the neural network naturally satisfy the given constraints. This is a hybrid framework that combines neural operators with traditional numerical methods, where neural operators are used to compensate for the effect of discretization errors on the analytical scale in under-resolution simulations. As evaluated on turbulence problem modeled by the Navier-Stokes equations (NSE), the multiple time step extrapolation accuracy and stability of LaPON exceed the direct numerical simulation baseline at 8x coarser grids and 8x larger time steps, while achieving a vorticity correlation of more than 0.98 with the ground truth. It is worth noting that the model can be well generalized to unseen flow states, such as turbulence with different forcing, without retraining. In addition, with the same training data, LaPON's comprehensive metrics on the out-of-distribution test set are at least approximately twice as good as two popular ML baseline methods. By combining numerical computing with machine learning, LaPON provides a scalable and reliable solution for high-fidelity fluid dynamics simulation, showing the potential for wide application in fields such as weather forecasting and engineering design.}
+}
+
+@article{anandh2024an,
+  title = {An efficient hp-Variational PINNs framework for incompressible Navier-Stokes equations},
+  author = {Thivin Anandh and Divij Ghose and Ankit Tyagi and Abhineet Gupta and Suranjan Sarkar and Sashikumaar Ganesan},
+  year = {2024},
+  eprint = {2409.04143v1},
+  archiveprefix = {arXiv},
+  primaryclass = {physics.flu-dyn},
+  abstract = {Physics-informed neural networks (PINNs) are able to solve partial differential equations (PDEs) by incorporating the residuals of the PDEs into their loss functions. Variational Physics-Informed Neural Networks (VPINNs) and hp-VPINNs use the variational form of the PDE residuals in their loss function. Although hp-VPINNs have shown promise over traditional PINNs, they suffer from higher training times and lack a framework capable of handling complex geometries, which limits their application to more complex PDEs. As such, hp-VPINNs have not been applied in solving the Navier-Stokes equations, amongst other problems in CFD, thus far. FastVPINNs was introduced to address these challenges by incorporating tensor-based loss computations, significantly improving the training efficiency. Moreover, by using the bilinear transformation, the FastVPINNs framework was able to solve PDEs on complex geometries. In the present work, we extend the FastVPINNs framework to vector-valued problems, with a particular focus on solving the incompressible Navier-Stokes equations for two-dimensional forward and inverse problems, including problems such as the lid-driven cavity flow, the Kovasznay flow, and flow past a backward-facing step for Reynolds numbers up to 200. Our results demonstrate a 2x improvement in training time while maintaining the same order of accuracy compared to PINNs algorithms documented in the literature. We further showcase the framework's efficiency in solving inverse problems for the incompressible Navier-Stokes equations by accurately identifying the Reynolds number of the underlying flow. Additionally, the framework's ability to handle complex geometries highlights its potential for broader applications in computational fluid dynamics. This implementation opens new avenues for research on hp-VPINNs, potentially extending their applicability to more complex problems.}
+}
+
+@article{dutta2024aqpinns,
+  title = {AQ-PINNs: Attention-Enhanced Quantum Physics-Informed Neural Networks for Carbon-Efficient Climate Modeling},
+  author = {Siddhant Dutta and Nouhaila Innan and Sadok Ben Yahia and Muhammad Shafique},
+  year = {2024},
+  eprint = {2409.01626v1},
+  archiveprefix = {arXiv},
+  primaryclass = {quant-ph},
+  abstract = {The growing computational demands of artificial intelligence (AI) in addressing climate change raise significant concerns about inefficiencies and environmental impact, as highlighted by the Jevons paradox. We propose an attention-enhanced quantum physics-informed neural networks model (AQ-PINNs) to tackle these challenges. This approach integrates quantum computing techniques into physics-informed neural networks (PINNs) for climate modeling, aiming to enhance predictive accuracy in fluid dynamics governed by the Navier-Stokes equations while reducing the computational burden and carbon footprint. By harnessing variational quantum multi-head self-attention mechanisms, our AQ-PINNs achieve a 51.51% reduction in model parameters compared to classical multi-head self-attention methods while maintaining comparable convergence and loss. It also employs quantum tensor networks to enhance representational capacity, which can lead to more efficient gradient computations and reduced susceptibility to barren plateaus. Our AQ-PINNs represent a crucial step towards more sustainable and effective climate modeling solutions.}
+}
+
+@article{andresloan2026generalization,
+  title = {Generalization Bounds for Physics-Informed Neural Networks for the Incompressible Navier-Stokes Equations},
+  author = {Sebastien Andre-Sloan and Dibyakanti Kumar and Alejandro F Frangi and Anirbit Mukherjee},
+  year = {2026},
+  eprint = {2603.23072v1},
+  archiveprefix = {arXiv},
+  primaryclass = {cs.LG},
+  abstract = {This work establishes rigorous first-of-its-kind upper bounds on the generalization error for the method of approximating solutions to the (d+1)-dimensional incompressible Navier-Stokes equations by training depth-2 neural networks trained via the unsupervised Physics-Informed Neural Network (PINN) framework. This is achieved by bounding the Rademacher complexity of the PINN risk. For appropriately weight bounded net classes our derived generalization bounds do not explicitly depend on the network width and our framework characterizes the generalization gap in terms of the fluid's kinematic viscosity and loss regularization parameters. In particular, the resulting sample complexity bounds are dimension-independent. Our generalization bounds suggest using novel activation functions for solving fluid dynamics. We provide empirical validation of the suggested activation functions and the corresponding bounds on a PINN setup solving the Taylor-Green vortex benchmark.}
+}
+
+@article{ryck2022error,
+  title = {Error estimates for physics informed neural networks approximating the Navier-Stokes equations},
+  author = {Tim De Ryck and Ameya D. Jagtap and Siddhartha Mishra},
+  year = {2022},
+  eprint = {2203.09346v2},
+  archiveprefix = {arXiv},
+  primaryclass = {math.NA},
+  abstract = {We prove rigorous bounds on the errors resulting from the approximation of the incompressible Navier-Stokes equations with (extended) physics informed neural networks. We show that the underlying PDE residual can be made arbitrarily small for tanh neural networks with two hidden layers. Moreover, the total error can be estimated in terms of the training error, network size and number of quadrature points. The theory is illustrated with numerical experiments.}
+}
+
+@article{meshram2026amalgamation,
+  title = {Amalgamation of Physics-Informed Neural Network and LBM for the Prediction of Unsteady Fluid Flows in Fractal-Rough Microchannels},
+  author = {Ganesh Sahadeo Meshram and Partha Pratim Chakrabarti and Suman Chakraborty},
+  year = {2026},
+  eprint = {2604.03504v1},
+  archiveprefix = {arXiv},
+  primaryclass = {cs.CE},
+  abstract = {One of the biggest challenges in the optimization of micro-scale fluid transport phenomena is the prediction of unsteady fluid flow in the presence of rough channel walls. Even though the accuracy of available computational fluid dynamics (CFD) solvers such as the lattice Boltzmann method (LBM) is satisfactory, the computational cost of design exploration is very high due to the diverse range of geometries and flow regimes involved in microchannel flows. The present paper introduces a revolutionary concept of a ground-breaking physics-informed neural network (PINN) that utilizes sparse lattice Boltzmann data in combination with the Navier-Stokes equations for the prediction of unsteady fluid flow in fractal-rough microchannels. The roughness of the channel walls is represented by the Weierstrass-Mandelbrot function, considering the characteristics of the surface roughness in real-life problems. The constraints of the Navier-Stokes equations are incorporated in the loss function of the PINN concept for achieving accuracy at much lower computational costs of 150-200 times fewer data points. The validation of the accuracy of the reconstruction of the flow fields is carried out for different Reynolds numbers ranging from Re = 1 to 45 and different amplitude values of the rough channel walls ranging from 5 to 20 lattice units.}
+}
+
+@article{camlin2025temporal,
+  title = {Temporal Lifting as Latent-Space Regularization for Continuous-Time Flow Models in AI Systems},
+  author = {Jeffrey Camlin},
+  year = {2025},
+  eprint = {2510.09805v2},
+  archiveprefix = {arXiv},
+  primaryclass = {cs.LG},
+  abstract = {We present a latent-space formulation of adaptive temporal lifting for continuous-time dynamical systems. The method introduces a smooth monotone mapping $t \mapsto τ(t)$ that regularizes near-singular behavior of the underlying flow while preserving its conservation laws. In the lifted coordinate, trajectories such as those of the incompressible Navier-Stokes equations on the torus $\mathbb\{T\}^3$ become globally smooth. From the standpoint of machine-learning dynamics, temporal lifting acts as a continuous-time normalization operator that can stabilize physics-informed neural networks and other latent-flow architectures used in AI systems. The framework links analytic regularity theory with representation-learning methods for stiff or turbulent processes.}
+}
+
