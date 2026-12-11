@@ -1,0 +1,175 @@
+{
+  "mode": "split_test",
+  "sets": [
+    "STW (economics)",
+    "ELSST (social sciences)",
+    "UNESCO (culture, history, education, social and human sciences)",
+    "EuroVoc (law, politics, EU policy)",
+    "MeSH F/I/K (psychology, social phenomena, humanities)",
+    "Complexity science (hand-made OR-sets)",
+    "MeSH C (diseases)",
+    "MeSH E+G (techniques, processes)"
+  ],
+  "core_sets": [
+    "STW (economics)",
+    "ELSST (social sciences)",
+    "UNESCO (culture, history, education, social and human sciences)",
+    "EuroVoc (law, politics, EU policy)",
+    "MeSH F/I/K (psychology, social phenomena, humanities)",
+    "Complexity science (hand-made OR-sets)"
+  ],
+  "models": {
+    "BAAI/bge-small-en-v1.5": {
+      "per_set": {
+        "STW (economics)": {
+          "mrr": 0.625342,
+          "r10": 0.8016
+        },
+        "ELSST (social sciences)": {
+          "mrr": 0.687732,
+          "r10": 0.897148
+        },
+        "UNESCO (culture, history, education, social and human sciences)": {
+          "mrr": 0.602491,
+          "r10": 0.823575
+        },
+        "EuroVoc (law, politics, EU policy)": {
+          "mrr": 0.628971,
+          "r10": 0.7992
+        },
+        "MeSH F/I/K (psychology, social phenomena, humanities)": {
+          "mrr": 0.745864,
+          "r10": 0.881156
+        },
+        "Complexity science (hand-made OR-sets)": {
+          "mrr": 0.777824,
+          "r10": 0.888235
+        },
+        "MeSH C (diseases)": {
+          "mrr": 0.75876,
+          "r10": 0.8688
+        },
+        "MeSH E+G (techniques, processes)": {
+          "mrr": 0.784741,
+          "r10": 0.8984
+        }
+      },
+      "core_mean_mrr": 0.678037,
+      "core_mean_r10": 0.848486
+    },
+    "BAAI/bge-base-en-v1.5": {
+      "per_set": {
+        "STW (economics)": {
+          "mrr": 0.657925,
+          "r10": 0.8356
+        },
+        "ELSST (social sciences)": {
+          "mrr": 0.724742,
+          "r10": 0.920484
+        },
+        "UNESCO (culture, history, education, social and human sciences)": {
+          "mrr": 0.653914,
+          "r10": 0.860555
+        },
+        "EuroVoc (law, politics, EU policy)": {
+          "mrr": 0.666692,
+          "r10": 0.8324
+        },
+        "MeSH F/I/K (psychology, social phenomena, humanities)": {
+          "mrr": 0.780249,
+          "r10": 0.904793
+        },
+        "Complexity science (hand-made OR-sets)": {
+          "mrr": 0.80424,
+          "r10": 0.917647
+        },
+        "MeSH C (diseases)": {
+          "mrr": 0.786456,
+          "r10": 0.888
+        },
+        "MeSH E+G (techniques, processes)": {
+          "mrr": 0.811212,
+          "r10": 0.9204
+        }
+      },
+      "core_mean_mrr": 0.714627,
+      "core_mean_r10": 0.87858
+    },
+    "BAAI/bge-large-en-v1.5": {
+      "per_set": {
+        "STW (economics)": {
+          "mrr": 0.680732,
+          "r10": 0.8456
+        },
+        "ELSST (social sciences)": {
+          "mrr": 0.756251,
+          "r10": 0.929127
+        },
+        "UNESCO (culture, history, education, social and human sciences)": {
+          "mrr": 0.662809,
+          "r10": 0.859784
+        },
+        "EuroVoc (law, politics, EU policy)": {
+          "mrr": 0.674317,
+          "r10": 0.8416
+        },
+        "MeSH F/I/K (psychology, social phenomena, humanities)": {
+          "mrr": 0.780227,
+          "r10": 0.906763
+        },
+        "Complexity science (hand-made OR-sets)": {
+          "mrr": 0.803582,
+          "r10": 0.923529
+        },
+        "MeSH C (diseases)": {
+          "mrr": 0.790064,
+          "r10": 0.8876
+        },
+        "MeSH E+G (techniques, processes)": {
+          "mrr": 0.814186,
+          "r10": 0.9168
+        }
+      },
+      "core_mean_mrr": 0.72632,
+      "core_mean_r10": 0.884401
+    },
+    "mixedbread-ai/mxbai-embed-large-v1": {
+      "per_set": {
+        "STW (economics)": {
+          "mrr": 0.686987,
+          "r10": 0.8556
+        },
+        "ELSST (social sciences)": {
+          "mrr": 0.766549,
+          "r10": 0.942956
+        },
+        "UNESCO (culture, history, education, social and human sciences)": {
+          "mrr": 0.676403,
+          "r10": 0.874422
+        },
+        "EuroVoc (law, politics, EU policy)": {
+          "mrr": 0.690551,
+          "r10": 0.852
+        },
+        "MeSH F/I/K (psychology, social phenomena, humanities)": {
+          "mrr": 0.782942,
+          "r10": 0.915299
+        },
+        "Complexity science (hand-made OR-sets)": {
+          "mrr": 0.809597,
+          "r10": 0.923529
+        },
+        "MeSH C (diseases)": {
+          "mrr": 0.797141,
+          "r10": 0.8968
+        },
+        "MeSH E+G (techniques, processes)": {
+          "mrr": 0.820508,
+          "r10": 0.9212
+        }
+      },
+      "core_mean_mrr": 0.735505,
+      "core_mean_r10": 0.893968
+    }
+  }
+}
