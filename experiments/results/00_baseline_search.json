@@ -1,0 +1,584 @@
+{
+ "prev": {
+  "sociology: social capital and community resilience": {
+   "query": "(community OR communities OR collective)",
+   "n_seeds": 28,
+   "n_held": 30,
+   "blocks": 1,
+   "seed_recall": 0.821429,
+   "held_recall": 0.766667
+  },
+  "politics: affective polarization": {
+   "query": "(partisan OR partisans OR polarization OR partisanship OR nonpolitical)",
+   "n_seeds": 31,
+   "n_held": 35,
+   "blocks": 1,
+   "seed_recall": 0.677419,
+   "held_recall": 0.771429
+  },
+  "politics: causes of populism": {
+   "query": "(political OR politics OR \"party competition\" OR \"right parties\" OR \"right party\")",
+   "n_seeds": 36,
+   "n_held": 29,
+   "blocks": 1,
+   "seed_recall": 0.805556,
+   "held_recall": 0.655172
+  },
+  "economics: microfinance institutions": {
+   "query": "(microfinance OR MFIs OR MFI)",
+   "n_seeds": 61,
+   "n_held": 60,
+   "blocks": 1,
+   "seed_recall": 0.934426,
+   "held_recall": 0.866667
+  },
+  "economics: minimum wage and inequality": {
+   "query": "(wage OR wages OR NMW) AND (employment OR workers OR employees OR job OR jobs)",
+   "n_seeds": 16,
+   "n_held": 27,
+   "blocks": 2,
+   "seed_recall": 0.8125,
+   "held_recall": 0.481481
+  },
+  "law: legal consciousness": {
+   "query": "(legal OR ILK)",
+   "n_seeds": 76,
+   "n_held": 68,
+   "blocks": 1,
+   "seed_recall": 0.868421,
+   "held_recall": 0.75
+  },
+  "law: restorative justice": {
+   "query": "(restorative OR \"justice system\" OR \"justice systems\")",
+   "n_seeds": 24,
+   "n_held": 24,
+   "blocks": 1,
+   "seed_recall": 0.75,
+   "held_recall": 0.583333
+  },
+  "psychology: loneliness interventions": {
+   "query": "(loneliness OR lonely)",
+   "n_seeds": 53,
+   "n_held": 70,
+   "blocks": 1,
+   "seed_recall": 0.75,
+   "held_recall": 0.785714
+  },
+  "psychology: mindsets": {
+   "query": "(high OR greater OR large OR extremely OR \"school performance\")",
+   "n_seeds": 30,
+   "n_held": 37,
+   "blocks": 1,
+   "seed_recall": 0.666667,
+   "held_recall": 0.351351
+  },
+  "anthropology: digital ethnography": {
+   "query": "(technologies OR technology OR computer OR computers OR digital OR text OR technological OR technical OR \"instant messaging\")",
+   "n_seeds": 60,
+   "n_held": 54,
+   "blocks": 1,
+   "seed_recall": 0.683333,
+   "held_recall": 0.685185
+  },
+  "anthropology: indigenous knowledge and adaptation": {
+   "query": "(\"climate change\" OR \"climate risks\" OR \"local adaptation\")",
+   "n_seeds": 31,
+   "n_held": 33,
+   "blocks": 1,
+   "seed_recall": 0.645161,
+   "held_recall": 0.757576
+  },
+  "history: historiography of human rights": {
+   "query": "(rights OR right)",
+   "n_seeds": 20,
+   "n_held": 13,
+   "blocks": 1,
+   "seed_recall": 0.65,
+   "held_recall": 0.692308
+  },
+  "history: social memory studies": {
+   "query": "(history OR historical OR past OR pasts)",
+   "n_seeds": 22,
+   "n_held": 27,
+   "blocks": 1,
+   "seed_recall": 0.772727,
+   "held_recall": 0.814815
+  },
+  "urban studies: gentrification and inequality": {
+   "query": "(gentrification)",
+   "n_seeds": 58,
+   "n_held": 56,
+   "blocks": 1,
+   "seed_recall": 0.741379,
+   "held_recall": 0.589286
+  },
+  "urban studies: green gentrification": {
+   "query": "(gentrification OR greening OR gentrifying)",
+   "n_seeds": 53,
+   "n_held": 52,
+   "blocks": 1,
+   "seed_recall": 0.830189,
+   "held_recall": 0.596154
+  },
+  "gender studies: intersectionality": {
+   "query": "(intersectionality OR intersectional OR intersections OR intersection)",
+   "n_seeds": 19,
+   "n_held": 18,
+   "blocks": 1,
+   "seed_recall": 0.684211,
+   "held_recall": 0.944444
+  },
+  "education: flipped classroom": {
+   "query": "(effectiveness OR interventions OR intervention OR strategies OR strategy OR \"flipped classroom approach\" OR implementation OR implement OR program OR programs OR treatment OR treatments)",
+   "n_seeds": 20,
+   "n_held": 23,
+   "blocks": 1,
+   "seed_recall": 0.75,
+   "held_recall": 0.608696
+  },
+  "complexity: opinion dynamics": {
+   "query": "(market OR markets OR financial OR ising OR investor OR investors)",
+   "n_seeds": 44,
+   "n_held": 34,
+   "blocks": 1,
+   "seed_recall": 0.545455,
+   "held_recall": 0.382353
+  },
+  "complexity: critical transitions": {
+   "query": "(ecological OR biodiversity OR biological OR vegetation)",
+   "n_seeds": 18,
+   "n_held": 18,
+   "blocks": 1,
+   "seed_recall": 0.722222,
+   "held_recall": 0.277778
+  },
+  "complexity: resilience indicators": {
+   "query": "(ecosystems OR ecosystem OR ecological OR environmental OR \"climate models\" OR ecology)",
+   "n_seeds": 34,
+   "n_held": 46,
+   "blocks": 1,
+   "seed_recall": 0.794118,
+   "held_recall": 0.782609
+  },
+  "complexity: social-ecological systems": {
+   "query": "(social OR \"ecosystem services\" OR people OR society OR societies)",
+   "n_seeds": 54,
+   "n_held": 73,
+   "blocks": 1,
+   "seed_recall": 0.703704,
+   "held_recall": 0.739726
+  },
+  "complexity: cumulative cultural evolution": {
+   "query": "(cultural OR culture OR cultures)",
+   "n_seeds": 19,
+   "n_held": 30,
+   "blocks": 1,
+   "seed_recall": 0.789474,
+   "held_recall": 0.766667
+  },
+  "complexity: agent-based computational sociology": {
+   "query": "(simulation OR simulations OR computer OR computers OR dynamical)",
+   "n_seeds": 13,
+   "n_held": 18,
+   "blocks": 1,
+   "seed_recall": 0.846154,
+   "held_recall": 0.555556
+  },
+  "complexity: systems thinking in public health": {
+   "query": "(complex OR complexity OR systematic OR \"systems science\")",
+   "n_seeds": 31,
+   "n_held": 33,
+   "blocks": 1,
+   "seed_recall": 0.677419,
+   "held_recall": 0.545455
+  }
+ },
+ "default": {
+  "sociology: social capital and community resilience": {
+   "query": "(community OR communities OR collective)",
+   "n_seeds": 28,
+   "n_held": 30,
+   "blocks": 1,
+   "seed_recall": 0.821429,
+   "held_recall": 0.766667
+  },
+  "politics: affective polarization": {
+   "query": "(partisan OR partisans OR polarization OR partisanship)",
+   "n_seeds": 31,
+   "n_held": 35,
+   "blocks": 1,
+   "seed_recall": 0.677419,
+   "held_recall": 0.742857
+  },
+  "politics: causes of populism": {
+   "query": "(political OR politics OR \"party competition\" OR \"right parties\" OR \"right party\")",
+   "n_seeds": 36,
+   "n_held": 29,
+   "blocks": 1,
+   "seed_recall": 0.805556,
+   "held_recall": 0.655172
+  },
+  "economics: microfinance institutions": {
+   "query": "(microfinance OR MFIs OR MFI) AND (financial OR loan OR loans OR lending OR financing OR funding OR finance)",
+   "n_seeds": 61,
+   "n_held": 60,
+   "blocks": 2,
+   "seed_recall": 0.852459,
+   "held_recall": 0.7
+  },
+  "economics: minimum wage and inequality": {
+   "query": "(\"minimum wage\" OR \"minimum wages\" OR NMW OR \"low-wage\") AND (employment OR workers OR employees OR job OR jobs)",
+   "n_seeds": 16,
+   "n_held": 27,
+   "blocks": 2,
+   "seed_recall": 0.8125,
+   "held_recall": 0.481481
+  },
+  "law: legal consciousness": {
+   "query": "(legal OR law OR laws OR \"court system\" OR ILK)",
+   "n_seeds": 76,
+   "n_held": 68,
+   "blocks": 1,
+   "seed_recall": 0.894737,
+   "held_recall": 0.823529
+  },
+  "law: restorative justice": {
+   "query": "(restorative OR \"justice system\" OR \"justice systems\" OR restitution)",
+   "n_seeds": 24,
+   "n_held": 24,
+   "blocks": 1,
+   "seed_recall": 0.791667,
+   "held_recall": 0.666667
+  },
+  "psychology: loneliness interventions": {
+   "query": "(loneliness OR lonely)",
+   "n_seeds": 53,
+   "n_held": 70,
+   "blocks": 1,
+   "seed_recall": 0.75,
+   "held_recall": 0.785714
+  },
+  "psychology: mindsets": {
+   "query": "(high OR greater OR large OR stronger OR extremely OR \"school performance\")",
+   "n_seeds": 30,
+   "n_held": 37,
+   "blocks": 1,
+   "seed_recall": 0.733333,
+   "held_recall": 0.351351
+  },
+  "anthropology: digital ethnography": {
+   "query": "(social OR community OR communities OR public OR publics OR society OR societies OR facebook)",
+   "n_seeds": 60,
+   "n_held": 54,
+   "blocks": 1,
+   "seed_recall": 0.766667,
+   "held_recall": 0.666667
+  },
+  "anthropology: indigenous knowledge and adaptation": {
+   "query": "(\"climate change\" OR \"climate risks\" OR \"local adaptation\")",
+   "n_seeds": 31,
+   "n_held": 33,
+   "blocks": 1,
+   "seed_recall": 0.645161,
+   "held_recall": 0.757576
+  },
+  "history: historiography of human rights": {
+   "query": "(rights OR right OR freedom OR freedoms OR humanities OR humanity)",
+   "n_seeds": 20,
+   "n_held": 13,
+   "blocks": 1,
+   "seed_recall": 0.75,
+   "held_recall": 0.769231
+  },
+  "history: social memory studies": {
+   "query": "(memory OR memories OR history OR historical OR past OR pasts)",
+   "n_seeds": 22,
+   "n_held": 27,
+   "blocks": 1,
+   "seed_recall": 0.909091,
+   "held_recall": 0.925926
+  },
+  "urban studies: gentrification and inequality": {
+   "query": "(gentrification)",
+   "n_seeds": 58,
+   "n_held": 56,
+   "blocks": 1,
+   "seed_recall": 0.741379,
+   "held_recall": 0.589286
+  },
+  "urban studies: green gentrification": {
+   "query": "(gentrification OR gentrifying)",
+   "n_seeds": 53,
+   "n_held": 52,
+   "blocks": 1,
+   "seed_recall": 0.754717,
+   "held_recall": 0.519231
+  },
+  "gender studies: intersectionality": {
+   "query": "(intersectionality OR intersectional)",
+   "n_seeds": 19,
+   "n_held": 18,
+   "blocks": 1,
+   "seed_recall": 0.684211,
+   "held_recall": 0.944444
+  },
+  "education: flipped classroom": {
+   "query": "(difference OR differences OR standard OR standards OR mean OR means OR \"effect sizes\" OR \"effect size\" OR \"random-effects\" OR example OR examples)",
+   "n_seeds": 20,
+   "n_held": 23,
+   "blocks": 1,
+   "seed_recall": 0.7,
+   "held_recall": 0.391304
+  },
+  "complexity: opinion dynamics": {
+   "query": "(market OR markets OR financial OR ising OR investor OR investors)",
+   "n_seeds": 44,
+   "n_held": 34,
+   "blocks": 1,
+   "seed_recall": 0.545455,
+   "held_recall": 0.382353
+  },
+  "complexity: critical transitions": {
+   "query": "(empirical OR theory OR \"growth rate\" OR \"growth rates\" OR \"large-scale\" OR likelihood OR measuring OR statistical)",
+   "n_seeds": 18,
+   "n_held": 18,
+   "blocks": 1,
+   "seed_recall": 0.666667,
+   "held_recall": 0.388889
+  },
+  "complexity: resilience indicators": {
+   "query": "(transitions OR transition OR \"regime shifts\" OR \"regime shift\" OR abrupt OR changing)",
+   "n_seeds": 34,
+   "n_held": 46,
+   "blocks": 1,
+   "seed_recall": 0.764706,
+   "held_recall": 0.76087
+  },
+  "complexity: social-ecological systems": {
+   "query": "(social OR individual OR individuals OR \"ecosystem services\" OR people OR society OR societies OR community OR communities)",
+   "n_seeds": 54,
+   "n_held": 73,
+   "blocks": 1,
+   "seed_recall": 0.796296,
+   "held_recall": 0.780822
+  },
+  "complexity: cumulative cultural evolution": {
+   "query": "(evolution OR \"cumulative culture\" OR adaptation OR evolutionary OR \"cultural traits\" OR \"cultural variants\" OR darwin OR genetic)",
+   "n_seeds": 19,
+   "n_held": 30,
+   "blocks": 1,
+   "seed_recall": 0.947368,
+   "held_recall": 0.8
+  },
+  "complexity: agent-based computational sociology": {
+   "query": "(social OR individuals OR individual OR society OR societies OR sociological) AND (simulation OR simulations OR dynamic OR dynamics OR computational OR dynamical OR stable)",
+   "n_seeds": 13,
+   "n_held": 18,
+   "blocks": 2,
+   "seed_recall": 0.846154,
+   "held_recall": 0.611111
+  },
+  "complexity: systems thinking in public health": {
+   "query": "(intervention OR interventions OR \"public health\" OR efforts OR initiatives OR initiative OR treatment OR engage OR facilitating)",
+   "n_seeds": 31,
+   "n_held": 33,
+   "blocks": 1,
+   "seed_recall": 0.774194,
+   "held_recall": 0.636364
+  }
+ },
+ "scholar": {
+  "sociology: social capital and community resilience": {
+   "query": "(community OR communities OR \"social capital\" OR collective)",
+   "n_seeds": 28,
+   "n_held": 30,
+   "blocks": 1,
+   "seed_recall": 0.892857,
+   "held_recall": 0.8
+  },
+  "politics: affective polarization": {
+   "query": "(partisan OR partisans OR polarization OR partisanship)",
+   "n_seeds": 31,
+   "n_held": 35,
+   "blocks": 1,
+   "seed_recall": 0.677419,
+   "held_recall": 0.742857
+  },
+  "politics: causes of populism": {
+   "query": "(political OR politics OR \"party competition\")",
+   "n_seeds": 36,
+   "n_held": 29,
+   "blocks": 1,
+   "seed_recall": 0.777778,
+   "held_recall": 0.517241
+  },
+  "economics: microfinance institutions": {
+   "query": "(microfinance OR MFIs OR MFI OR india OR \"financial institutions\" OR \"financial institution\")",
+   "n_seeds": 61,
+   "n_held": 60,
+   "blocks": 1,
+   "seed_recall": 0.967213,
+   "held_recall": 0.883333
+  },
+  "economics: minimum wage and inequality": {
+   "query": "(\"minimum wage\" OR \"minimum wages\" OR NMW) AND (inequality OR distribution OR distributions OR \"hourly wages\" OR \"hourly wage\" OR statistics OR variation)",
+   "n_seeds": 16,
+   "n_held": 27,
+   "blocks": 2,
+   "seed_recall": 0.875,
+   "held_recall": 0.592593
+  },
+  "law: legal consciousness": {
+   "query": "(legal OR ILK)",
+   "n_seeds": 76,
+   "n_held": 68,
+   "blocks": 1,
+   "seed_recall": 0.868421,
+   "held_recall": 0.75
+  },
+  "law: restorative justice": {
+   "query": "(restorative OR restoration)",
+   "n_seeds": 24,
+   "n_held": 24,
+   "blocks": 1,
+   "seed_recall": 0.666667,
+   "held_recall": 0.583333
+  },
+  "psychology: loneliness interventions": {
+   "query": "(loneliness OR scale OR scales)",
+   "n_seeds": 53,
+   "n_held": 70,
+   "blocks": 1,
+   "seed_recall": 0.769231,
+   "held_recall": 0.742857
+  },
+  "psychology: mindsets": {
+   "query": "(high OR greater OR stronger OR extremely)",
+   "n_seeds": 30,
+   "n_held": 37,
+   "blocks": 1,
+   "seed_recall": 0.6,
+   "held_recall": 0.243243
+  },
+  "anthropology: digital ethnography": {
+   "query": "(technologies OR technology OR communication OR communications OR power OR \"social networking\" OR technological OR mobile OR \"instant messaging\")",
+   "n_seeds": 60,
+   "n_held": 54,
+   "blocks": 1,
+   "seed_recall": 0.7,
+   "held_recall": 0.685185
+  },
+  "anthropology: indigenous knowledge and adaptation": {
+   "query": "(\"climate change\" OR \"climate risks\" OR \"local adaptation\")",
+   "n_seeds": 31,
+   "n_held": 33,
+   "blocks": 1,
+   "seed_recall": 0.645161,
+   "held_recall": 0.757576
+  },
+  "history: historiography of human rights": {
+   "query": "(world OR countries OR global OR \"evolution of international human\")",
+   "n_seeds": 20,
+   "n_held": 13,
+   "blocks": 1,
+   "seed_recall": 0.65,
+   "held_recall": 0.384615
+  },
+  "history: social memory studies": {
+   "query": "(history OR historical OR past OR pasts)",
+   "n_seeds": 22,
+   "n_held": 27,
+   "blocks": 1,
+   "seed_recall": 0.772727,
+   "held_recall": 0.814815
+  },
+  "urban studies: gentrification and inequality": {
+   "query": "(gentrification)",
+   "n_seeds": 58,
+   "n_held": 56,
+   "blocks": 1,
+   "seed_recall": 0.741379,
+   "held_recall": 0.589286
+  },
+  "urban studies: green gentrification": {
+   "query": "(gentrification OR gentrifying)",
+   "n_seeds": 53,
+   "n_held": 52,
+   "blocks": 1,
+   "seed_recall": 0.754717,
+   "held_recall": 0.519231
+  },
+  "gender studies: intersectionality": {
+   "query": "(intersectionality OR intersectional OR theoretical OR feminism)",
+   "n_seeds": 19,
+   "n_held": 18,
+   "blocks": 1,
+   "seed_recall": 0.684211,
+   "held_recall": 0.944444
+  },
+  "education: flipped classroom": {
+   "query": "(difference OR differences OR standard OR standards OR \"effect sizes\" OR \"effect size\")",
+   "n_seeds": 20,
+   "n_held": 23,
+   "blocks": 1,
+   "seed_recall": 0.65,
+   "held_recall": 0.304348
+  },
+  "complexity: opinion dynamics": {
+   "query": "(opinion OR opinions OR dynamics OR DYNAMIC)",
+   "n_seeds": 44,
+   "n_held": 34,
+   "blocks": 1,
+   "seed_recall": 0.545455,
+   "held_recall": 0.735294
+  },
+  "complexity: critical transitions": {
+   "query": "(ecological OR biological OR trophic OR \"mutualistic networks\")",
+   "n_seeds": 18,
+   "n_held": 18,
+   "blocks": 1,
+   "seed_recall": 0.666667,
+   "held_recall": 0.333333
+  },
+  "complexity: resilience indicators": {
+   "query": "(transitions OR transition OR \"regime shifts\" OR \"regime shift\" OR slowing)",
+   "n_seeds": 34,
+   "n_held": 46,
+   "blocks": 1,
+   "seed_recall": 0.676471,
+   "held_recall": 0.717391
+  },
+  "complexity: social-ecological systems": {
+   "query": "(social OR \"complex adaptive\" OR relationship OR relationships)",
+   "n_seeds": 54,
+   "n_held": 73,
+   "blocks": 1,
+   "seed_recall": 0.611111,
+   "held_recall": 0.712329
+  },
+  "complexity: cumulative cultural evolution": {
+   "query": "(evolution OR \"cumulative culture\" OR adaptation OR evolutionary OR \"cultural traits\" OR genetic)",
+   "n_seeds": 19,
+   "n_held": 30,
+   "blocks": 1,
+   "seed_recall": 0.894737,
+   "held_recall": 0.8
+  },
+  "complexity: agent-based computational sociology": {
+   "query": "(simulation OR simulations OR computer OR computers OR dynamical)",
+   "n_seeds": 13,
+   "n_held": 18,
+   "blocks": 1,
+   "seed_recall": 0.846154,
+   "held_recall": 0.555556
+  },
+  "complexity: systems thinking in public health": {
+   "query": "(health OR healthcare)",
+   "n_seeds": 31,
+   "n_held": 33,
+   "blocks": 1,
+   "seed_recall": 0.645161,
+   "held_recall": 0.666667
+  }
+ }
+}

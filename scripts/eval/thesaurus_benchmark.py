@@ -1,18 +1,14 @@
 """Synonym-retrieval benchmark for the embedding models.
 
   python thesaurus_benchmark.py GROUPS.json MODEL [MODEL ...] [--fuse a+b+c ...]
+      [--split-test SPLIT.json] [--biomed BIOMED_GROUPS.json] [--json-out OUT.json]
 
 MODEL is a registry name (science, biomed, general, scholar) or NAME=DIR.  GROUPS.json comes
 from fetch_thesauri.py; complexity_groups.json (50 hand-made OR-sets of complex-systems terms)
 is added as a sixth set.
 
-For every label q of a concept with two or more labels, the other labels of that concept are
-the targets and all labels of the same thesaurus are the candidates (2,000-14,000 per
-thesaurus; at most 2,500 random queries per thesaurus).  Labels that are trivial variants of
-q (same set of S-stemmed words: plurals, hyphen vs. space) are masked, as the pipeline merges
-those anyway.  Similarity is the cosine of the pipeline's term embeddings (normalised sum of
-token vectors, no context).  Reported: MRR of the best-ranked target / recall@10.  --fuse
-ranks by reciprocal rank fusion (k = 10) of several models, like the pipeline's ensemble.
+With --split-test SPLIT.json, queries come strictly from the unseen 30% held-out test concepts
+in SPLIT.json while ranking against the FULL thesaurus candidate pool (2,000-14,000 labels).
 """
 import argparse
 import json
@@ -43,30 +39,54 @@ def embed(m, texts):
     return X / n
 
 
-def load_sets(path, max_queries=2500, seed=0):
-    G = json.load(open(path, encoding="utf-8"))
-    G["Complexity science (hand-made OR-sets)"] = json.load(open(os.path.join(HERE, "complexity_groups.json")))
+def build_set(groups, all_cands=None, max_queries=2500, seed=0):
+    labels, idx, members = [], {}, []
+    if all_cands:
+        for lab in all_cands:
+            k = B.lower_str(lab)
+            if k not in idx:
+                idx[k] = len(labels)
+                labels.append(lab)
+                members.append(set())
+    for g in groups:
+        ids = []
+        for lab in g:
+            k = B.lower_str(lab)
+            if k not in idx:
+                idx[k] = len(labels)
+                labels.append(lab)
+                members.append(set())
+            ids.append(idx[k])
+        for i in ids:
+            members[i].update(ids)
+    keys = [stem_key(lab) for lab in labels]
+    kid = {k: n for n, k in enumerate(sorted(set(keys)))}
+    kid = np.array([kid[k] for k in keys])
+    queries = [(i, [j for j in members[i] if j != i and keys[j] != keys[i]]) for i in range(len(labels))]
+    queries = [q for q in queries if q[1]]
+    random.Random(seed).shuffle(queries)
+    return labels, kid, queries[:max_queries]
+
+
+def load_sets(path, split_path=None, biomed_path=None, max_queries=2500, seed=0):
     sets = {}
-    for name, groups in G.items():
-        labels, idx, members = [], {}, []
-        for g in groups:
-            ids = []
-            for lab in g:
-                k = B.lower_str(lab)
-                if k not in idx:
-                    idx[k] = len(labels)
-                    labels.append(lab)
-                    members.append(set())
-                ids.append(idx[k])
-            for i in ids:
-                members[i].update(ids)
-        keys = [stem_key(lab) for lab in labels]
-        kid = {k: n for n, k in enumerate(sorted(set(keys)))}
-        kid = np.array([kid[k] for k in keys])
-        queries = [(i, [j for j in members[i] if j != i and keys[j] != keys[i]]) for i in range(len(labels))]
-        queries = [q for q in queries if q[1]]
-        random.Random(seed).shuffle(queries)
-        sets[name] = (labels, kid, queries[:max_queries])
+    if split_path:
+        with open(split_path, encoding="utf-8") as fh:
+            sp = json.load(fh)
+        for name, groups in sp["test_groups"].items():
+            sets[name] = build_set(groups, sp["all_candidates"][name], max_queries=max_queries, seed=seed)
+    else:
+        with open(path, encoding="utf-8") as fh:
+            G = json.load(fh)
+        for name, groups in G.items():
+            sets[name] = build_set(groups, None, max_queries=max_queries, seed=seed)
+    with open(os.path.join(HERE, "complexity_groups.json"), encoding="utf-8") as fh:
+        sets["Complexity science (hand-made OR-sets)"] = build_set(json.load(fh), None, max_queries=max_queries, seed=seed)
+    if biomed_path:
+        with open(biomed_path, encoding="utf-8") as fh:
+            BG = json.load(fh)
+        for name, groups in BG.items():
+            sets[name] = build_set(groups, None, max_queries=max_queries, seed=seed)
     return sets
 
 
@@ -91,12 +111,15 @@ def main():
     ap.add_argument("groups")
     ap.add_argument("models", nargs="+")
     ap.add_argument("--fuse", action="append", default=[])
+    ap.add_argument("--split-test", default="")
+    ap.add_argument("--biomed", default="")
+    ap.add_argument("--json-out", default="")
     a = ap.parse_args()
     models = {}
     for arg in a.models:
         m = load_model(arg)
         models[m.name] = m
-    sets = load_sets(a.groups)
+    sets = load_sets(a.groups, split_path=a.split_test or None, biomed_path=a.biomed or None)
     rows = list(models) + a.fuse
     res = {}
     for sname, (labels, kid, queries) in sets.items():
@@ -110,14 +133,29 @@ def main():
             Fz = sum(1.0 / (10.0 + Rs[n]) for n in fu.split("+"))
             res[(sname, fu)] = scores(ranks(Fz, qi, kid), queries)
         print(f"{sname}: {len(labels)} labels, {len(queries)} queries", file=sys.stderr, flush=True)
-    names = list(sets)
+
+    # Primary 6 sets (5 thesauri + Complexity) for the core mean, plus biomed if present
+    core_names = [n for n in sets if not n.startswith("MeSH C ") and not n.startswith("MeSH E+G ")]
+    all_names = list(sets)
     print("MRR / recall@10\n")
-    print("| model | " + " | ".join(n.split(" (")[0] for n in names) + " | mean |")
-    print("|---" * (len(names) + 2) + "|")
+    print("| model | " + " | ".join(n.split(" (")[0] for n in all_names) + " | core mean (6) |")
+    print("|---" * (len(all_names) + 2) + "|")
+    json_out = {"mode": "split_test" if a.split_test else "full", "sets": all_names, "core_sets": core_names, "models": {}}
     for r in rows:
-        v = [res[(n, r)] for n in names]
+        v = [res[(n, r)] for n in all_names]
+        vc = [res[(n, r)] for n in core_names]
+        cm_mrr, cm_r10 = float(np.mean([x for x, _ in vc])), float(np.mean([y for _, y in vc]))
         print(f"| {r} | " + " | ".join(f"{x:.3f} / {y:.2f}" for x, y in v) +
-              f" | {np.mean([x for x, _ in v]):.3f} / {np.mean([y for _, y in v]):.2f} |")
+              f" | {cm_mrr:.3f} / {cm_r10:.2f} |")
+        json_out["models"][r] = {
+            "per_set": {n: {"mrr": round(res[(n, r)][0], 6), "r10": round(res[(n, r)][1], 6)} for n in all_names},
+            "core_mean_mrr": round(cm_mrr, 6),
+            "core_mean_r10": round(cm_r10, 6),
+        }
+    if a.json_out:
+        os.makedirs(os.path.dirname(os.path.abspath(a.json_out)), exist_ok=True)
+        with open(a.json_out, "w", encoding="utf-8") as fh:
+            json.dump(json_out, fh, indent=2)
 
 
 if __name__ == "__main__":
