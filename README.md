@@ -312,7 +312,18 @@ hand-made OR-sets of complex-systems terms, [`scripts/eval/complexity_groups.jso
 
 `scholar` is better than every Hugging Face model in every set, and better
 alone than in any ensemble: rank fusion with weaker models dilutes its
-neighbours. `biomed` is the weakest model outside biomedicine. For comparison,
+neighbours. `biomed` is the weakest model outside biomedicine, and `scholar`
+leads in biomedicine too:
+
+| model | MeSH C (diseases) | MeSH E+G (techniques, processes) |
+|---|---|---|
+| `science` | 0.688 / 0.82 | 0.680 / 0.83 |
+| `biomed` | 0.705 / 0.82 | 0.690 / 0.84 |
+| `general` | 0.676 / 0.81 | 0.676 / 0.82 |
+| `scholar` | **0.733 / 0.84** | **0.748 / 0.88** |
+
+(These two sets were not removed from `scholar`'s training phrases: 12% and 23%
+of their labels occur among them.) For comparison,
 the transformer `scholar` was trained from (bge-base-en-v1.5, 110M parameters,
 far too slow for this pipeline) reaches a mean MRR of 0.716. `scholar` closes
 about 40% of the gap between `science` and that model.
@@ -382,6 +393,11 @@ so you can decide whether to add them.
   S-stemming of variants. Truncation (`molecul*`), proximity operators and
   controlled vocabulary (MeSH) are not generated. Add them by hand where your
   database supports them.
+- Seed sets that span many topics, such as the reference list of a broad
+  review, often yield a single block of common words (`(rights OR right)`),
+  because the blocks must keep `target_recall` of the seeds. Check the number of
+  hits in your database, and lower `target_recall` or edit the blocks if it is
+  too large (see the search benchmark under [Embedding models](#embedding-models)).
 - The tool is built for English-language titles and abstracts.
 
 ## Development
