@@ -45,19 +45,22 @@ class TransformerTermModel:
     rare-word checks and uses a real transformer to embed terms and contexts."""
     def __init__(self, name, model_id, hf_model, hf_tok, device, static_ref):
         self.name = name
+        self.spec = {"repo": model_id, "revision": "hf", "role": "transformer"}
         self.repo = model_id
         self.revision = "hf"
         self.role = "transformer"
         self.vocab = static_ref.vocab
         self.base_vocab = static_ref.base_vocab
+        self.rows = getattr(static_ref, "rows", len(static_ref.vocab))
         self.dim = hf_model.config.hidden_size
         self.hf_model = hf_model
         self.hf_tok = hf_tok
         self.device = device
+        self._static_ref = static_ref
         self.cache = {}
 
     def normalize(self, text):
-        return B.lower_str(text)
+        return self._static_ref.normalize(text)
 
     def embed(self, text):
         v = self.cache.get(text)
