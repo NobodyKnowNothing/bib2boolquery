@@ -34,11 +34,13 @@ class HybridPhraseModel:
     teacher table first, and falls back to static `scholar` in the same PCA space."""
     def __init__(self, name, phrase_map, table_vecs, fallback_static):
         self.name = name
+        self.spec = {"repo": "pinned-phrase-table", "revision": "local", "role": "hybrid"}
         self.repo = "pinned-phrase-table"
         self.revision = "local"
         self.role = "hybrid"
         self.vocab = fallback_static.vocab
         self.base_vocab = fallback_static.base_vocab
+        self.rows = getattr(fallback_static, "rows", len(fallback_static.vocab))
         self.dim = fallback_static.dim
         self.phrase_map = phrase_map
         self.table_vecs = table_vecs

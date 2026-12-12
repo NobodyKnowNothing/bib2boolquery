@@ -1,0 +1,87 @@
+{
+  "table_sizes": [
+    {
+      "rows": 500000,
+      "dim": 128,
+      "dtype": "int8",
+      "raw_mb": 70.01,
+      "gzip_mb": 58.42,
+      "sha256_prefix": "80a734cce46ed560",
+      "name": "500k_128d_int8"
+    },
+    {
+      "rows": 500000,
+      "dim": 256,
+      "dtype": "int8",
+      "raw_mb": 131.05,
+      "gzip_mb": 108.34,
+      "sha256_prefix": "7dd5d17bd2a73ca6",
+      "name": "500k_256d_int8"
+    },
+    {
+      "rows": 500000,
+      "dim": 256,
+      "dtype": "fp16",
+      "raw_mb": 252.16,
+      "gzip_mb": 229.46,
+      "sha256_prefix": "02ffecc807130354",
+      "name": "500k_256d_fp16"
+    },
+    {
+      "rows": 2000000,
+      "dim": 128,
+      "dtype": "int8",
+      "raw_mb": 280.67,
+      "gzip_mb": 233.32,
+      "sha256_prefix": "699d241efe8a26bd",
+      "name": "all_2000k_128d_int8"
+    },
+    {
+      "rows": 2000000,
+      "dim": 256,
+      "dtype": "int8",
+      "raw_mb": 524.81,
+      "gzip_mb": 433.91,
+      "sha256_prefix": "98be3f842c87c6ae",
+      "name": "all_2000k_256d_int8"
+    },
+    {
+      "rows": 2000000,
+      "dim": 256,
+      "dtype": "fp16",
+      "raw_mb": 1009.28,
+      "gzip_mb": 916.54,
+      "sha256_prefix": "fd9cf257add45de2",
+      "name": "all_2000k_256d_fp16"
+    }
+  ],
+  "examples_coverage": {
+    "gnn_molecules.bib": {
+      "n_terms": 1891,
+      "hit_500k": 0.6711,
+      "hit_all": 0.7409
+    },
+    "llm_screening.bib": {
+      "n_terms": 283,
+      "hit_500k": 0.7067,
+      "hit_all": 0.7597
+    },
+    "microplastics.bib": {
+      "n_terms": 329,
+      "hit_500k": 0.6839,
+      "hit_all": 0.693
+    },
+    "pinn_fluids.bib": {
+      "n_terms": 281,
+      "hit_500k": 0.7367,
+      "hit_all": 0.7758
+    }
+  },
+  "search_benchmark": {
+    "mean_term_hit_rate_24_reviews": 0.343,
+    "static_seed_recall": 0.7339,
+    "static_held_recall": 0.6961,
+    "hybrid_seed_recall": 0.7282,
+    "hybrid_held_recall": 0.7034
+  }
+}
