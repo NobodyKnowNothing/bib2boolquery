@@ -63,13 +63,14 @@ def quantize_vec_i8(x_q12):
 
 def fixed_int_matmul(A_i8, B_i8_T):
     """Exact int64 matrix multiply with fixed K-chunk summation order (zero float BLAS)."""
-    # Chunk along K=in_dim in blocks of 64 so summation order is explicitly fixed across platforms
+    # Chunk along K=in_dim in blocks of 64 so summation order is explicitly fixed across platforms.
+    # Max per-chunk sum is 64 * 127 * 127 = 1,032,256 << 2^31, so int32 never overflows before int64 accumulation.
     in_dim = A_i8.shape[-1]
     out = np.zeros(A_i8.shape[:-1] + (B_i8_T.shape[-1],), dtype=np.int64)
-    A32 = A_i8.astype(np.int64)
-    B32 = B_i8_T.astype(np.int64)
+    A32 = A_i8.astype(np.int32)
+    B32 = B_i8_T.astype(np.int32)
     for k0 in range(0, in_dim, 64):
-        out += A32[..., k0:k0 + 64] @ B32[k0:k0 + 64, :]
+        out += (A32[..., k0:k0 + 64] @ B32[k0:k0 + 64, :]).astype(np.int64)
     return out
 
 
@@ -89,36 +90,32 @@ def fixed_linear(x_q12, layer_q):
 
 
 def fixed_layernorm(x_q12, gamma_q12, beta_q12, eps=1e-12):
-    """Exact integer LayerNorm using math.isqrt over Q12 activations."""
+    """Exact vectorized integer LayerNorm using math.isqrt over Q12 activations."""
     orig_shape = x_q12.shape
     H = orig_shape[-1]
     flat = x_q12.reshape(-1, H)
-    out = np.empty_like(flat)
     eps_q24 = max(1, int(round(eps * (ACT_ONE * ACT_ONE))))
-    for r in range(flat.shape[0]):
-        row = flat[r]
-        s = int(row.sum())
-        mean = (s + H // 2) // H if s >= 0 else -((-s + H // 2) // H)
-        d = row - mean
-        ss = int((d * d).sum())
-        var = ss // H
-        std = math.isqrt(var + eps_q24)
-        if std == 0:
-            std = 1
-        norm_q12 = (d * ACT_ONE) // std
-        out[r] = ((norm_q12 * gamma_q12) >> ACT_SHIFT) + beta_q12
+    s = flat.sum(axis=1)
+    mean = np.where(s >= 0, (s + H // 2) // H, -((-s + H // 2) // H))
+    d = flat - mean[:, None]
+    ss = (d * d).sum(axis=1)
+    var_eps = (ss // H) + eps_q24
+    std = np.array([math.isqrt(v) for v in var_eps.tolist()], dtype=np.int64)
+    std = np.maximum(std, 1)
+    norm_q12 = (d * ACT_ONE) // std[:, None]
+    out = ((norm_q12 * gamma_q12) >> ACT_SHIFT) + beta_q12
     return out.reshape(orig_shape)
 
 
 def fixed_softmax_q12(scores_q12, mask=None):
     """Exact integer softmax via EXP_LUT (zero exp)."""
     if mask is not None:
-        scores_q12 = np.where(mask, scores_q12, -65536)
+        scores_q12 = np.where(mask, scores_q12, -(1 << 30))
     mx = np.max(scores_q12, axis=-1, keepdims=True)
     dz = mx - scores_q12  # >= 0 in Q12
     # Index step = 16/4096 = 1/256; in Q12, 1/256 is 4096/256 = 16 -> shift right by 4
     idx = np.clip(dz >> 4, 0, 4095)
-    ex = EXP_LUT[idx]  # Q16
+    ex = np.where(mask, EXP_LUT[idx], 0) if mask is not None else EXP_LUT[idx]  # Q16
     denom = np.maximum(np.sum(ex, axis=-1, keepdims=True), 1)
     return (ex * ACT_ONE) // denom  # Q12 probabilities summing to ~4096
 
@@ -193,6 +190,9 @@ class FixedPointBert:
         """Returns (N, H) int64 unit vectors in 2^20 fixed point."""
         out = np.zeros((len(texts), self.H), dtype=np.int64)
         for b0 in range(0, len(texts), batch_size):
+            if len(texts) >= 64 and ((b0 // batch_size) % 4 == 0 or b0 + batch_size >= len(texts)):
+                print(f"  [fixed_point_bert] {self.model_id}: {min(b0 + batch_size, len(texts))}/{len(texts)}",
+                      file=sys.stderr, flush=True)
             batch = texts[b0:b0 + batch_size]
             enc = self.tok(batch, padding=True, truncation=True, max_length=max_length, return_tensors="np")
             ids = enc["input_ids"]
@@ -345,11 +345,10 @@ def main():
 
         report["models"][mid] = info
         print(json.dumps({mid: info}, indent=2), flush=True)
-
-    if a.json_out:
-        os.makedirs(os.path.dirname(os.path.abspath(a.json_out)), exist_ok=True)
-        with open(a.json_out, "w", encoding="utf-8") as fh:
-            json.dump(report, fh, indent=2)
+        if a.json_out:
+            os.makedirs(os.path.dirname(os.path.abspath(a.json_out)), exist_ok=True)
+            with open(a.json_out, "w", encoding="utf-8") as fh:
+                json.dump(report, fh, indent=2)
 
 
 if __name__ == "__main__":

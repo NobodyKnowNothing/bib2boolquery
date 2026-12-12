@@ -15,6 +15,7 @@ import random
 import re
 import sys
 from collections import Counter
+from concurrent.futures import ProcessPoolExecutor
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 import bib2boolsearch as B  # noqa: E402
@@ -23,6 +24,7 @@ EN = set("the of and in to a is for that with on as are this by we be was were f
          "or at it".split())
 WORD = re.compile(r"[a-z0-9]+(?:[-'][a-z0-9]+)*")
 TAG_RE = re.compile(r"<[^>]+>")
+SENT_CHUNK_RE = re.compile(r"[.,;:!?()\[\]\"“”]+")
 BAD_TOKS = frozenset({"jats", "http", "https", "www", "doi", "xml", "html", "xref", "italic", "bold", "sub", "sup",
                       "fig", "table", "eq", "ref", "cid", "amp", "lt", "gt"})
 
@@ -51,6 +53,49 @@ def is_clean_phrase(words):
     if len(words[-1]) >= 5 and words[-1].endswith("ed") and not words[-1].endswith("eed") and "-" not in words[-1]:
         return False
     return True
+
+
+def _extract_chunk(lines, clean_modifiers):
+    local_df = Counter()
+    local_docs = 0
+    for line in lines:
+        r = json.loads(line)
+        text = strip_markup((r.get("title") or "") + ". " + (r.get("abstract") or ""))
+        low = B.lower_str(text)
+        toks = WORD.findall(low)
+        if sum(t in EN for t in toks) < 0.2 * max(1, len(toks)):
+            continue
+        local_docs += 1
+        seen = set()
+        for chunk in SENT_CHUNK_RE.split(low):
+            run = []
+            for w in WORD.findall(chunk) + ["the"]:
+                if w in B.STOPWORDS or w.isdigit():
+                    for n in range(1, 5):
+                        for i in range(len(run) - n + 1):
+                            sub = run[i:i + n]
+                            if clean_modifiers:
+                                while sub and sub[0] in B.MODIFIERS:
+                                    sub = sub[1:]
+                                if not sub or not is_clean_phrase(sub):
+                                    continue
+                            seen.add(" ".join(sub))
+                    run = []
+                else:
+                    run.append(w)
+        local_df.update(seen)
+    return local_docs, local_df
+
+
+def _iter_chunks(fh, size=8192):
+    chunk = []
+    for line in fh:
+        chunk.append(line)
+        if len(chunk) >= size:
+            yield chunk
+            chunk = []
+    if chunk:
+        yield chunk
 
 
 def main():
@@ -82,36 +127,57 @@ def main():
 
     df, sents = Counter(), []
     docs = 0
-    with open(a.corpus, encoding="utf-8") as fh:
-        for line in fh:
-            r = json.loads(line)
-            text = strip_markup((r.get("title") or "") + ". " + (r.get("abstract") or ""))
-            low = B.lower_str(text)
-            toks = WORD.findall(low)
-            if sum(t in EN for t in toks) < 0.2 * max(1, len(toks)):
-                continue
-            docs += 1
-            if docs % 200000 == 0:
-                print(f"[extract_texts] {docs} docs...", file=sys.stderr, flush=True)
-            seen = set()
-            for chunk in re.split(r"[.,;:!?()\[\]\"“”]+", low):
-                run = []
-                for w in WORD.findall(chunk) + ["the"]:
-                    if w in B.STOPWORDS or w.isdigit():
-                        for n in range(1, 5):
-                            for i in range(len(run) - n + 1):
-                                sub = run[i:i + n]
-                                if a.clean_modifiers:
-                                    while sub and sub[0] in B.MODIFIERS:
-                                        sub = sub[1:]
-                                    if not sub or not is_clean_phrase(sub):
-                                        continue
-                                seen.add(" ".join(sub))
-                        run = []
-                    else:
-                        run.append(w)
-            df.update(seen)
-            if a.sentences > 0:
+    if a.sentences == 0:
+        next_log = 200000
+        with open(a.corpus, encoding="utf-8") as fh:
+            with ProcessPoolExecutor(max_workers=4) as pool:
+                futs = []
+                for chunk in _iter_chunks(fh, 8192):
+                    futs.append(pool.submit(_extract_chunk, chunk, a.clean_modifiers))
+                    if len(futs) >= 8:
+                        d, ldf = futs.pop(0).result()
+                        docs += d
+                        df.update(ldf)
+                        while docs >= next_log:
+                            print(f"[extract_texts] {docs} docs...", file=sys.stderr, flush=True)
+                            next_log += 200000
+                for f in futs:
+                    d, ldf = f.result()
+                    docs += d
+                    df.update(ldf)
+                    while docs >= next_log:
+                        print(f"[extract_texts] {docs} docs...", file=sys.stderr, flush=True)
+                        next_log += 200000
+    else:
+        with open(a.corpus, encoding="utf-8") as fh:
+            for line in fh:
+                r = json.loads(line)
+                text = strip_markup((r.get("title") or "") + ". " + (r.get("abstract") or ""))
+                low = B.lower_str(text)
+                toks = WORD.findall(low)
+                if sum(t in EN for t in toks) < 0.2 * max(1, len(toks)):
+                    continue
+                docs += 1
+                if docs % 200000 == 0:
+                    print(f"[extract_texts] {docs} docs...", file=sys.stderr, flush=True)
+                seen = set()
+                for chunk in SENT_CHUNK_RE.split(low):
+                    run = []
+                    for w in WORD.findall(chunk) + ["the"]:
+                        if w in B.STOPWORDS or w.isdigit():
+                            for n in range(1, 5):
+                                for i in range(len(run) - n + 1):
+                                    sub = run[i:i + n]
+                                    if a.clean_modifiers:
+                                        while sub and sub[0] in B.MODIFIERS:
+                                            sub = sub[1:]
+                                        if not sub or not is_clean_phrase(sub):
+                                            continue
+                                    seen.add(" ".join(sub))
+                            run = []
+                        else:
+                            run.append(w)
+                df.update(seen)
                 for s in re.split(r"(?<=[.!?])\s+(?=[A-Z])", text):
                     if 8 <= len(s.split()) <= 60:
                         sents.append(s.strip())

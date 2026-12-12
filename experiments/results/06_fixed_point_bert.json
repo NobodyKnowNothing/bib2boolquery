@@ -1,0 +1,57 @@
+{
+  "n_terms": 250,
+  "models": {
+    "BAAI/bge-small-en-v1.5": {
+      "quantized_int8_mb": 31.93,
+      "determinism_sha256": "ad6a8520368f6892",
+      "zero_bit_diff": true,
+      "cpu_250_terms_s": 30.55,
+      "cosine_vs_fp32_mean": 0.96181,
+      "cosine_vs_fp32_min": 0.88228,
+      "rerank_eval": {
+        "ELSST": {
+          "n_queries": 25,
+          "static_mrr": 0.6455,
+          "fp32_k50_mrr": 0.6471,
+          "int8_k50_mrr": 0.6884,
+          "fp32_k50_r10": 0.88,
+          "int8_k50_r10": 0.88
+        },
+        "Complexity science": {
+          "n_queries": 25,
+          "static_mrr": 0.6473,
+          "fp32_k50_mrr": 0.6525,
+          "int8_k50_mrr": 0.6579,
+          "fp32_k50_r10": 0.88,
+          "int8_k50_r10": 0.84
+        }
+      }
+    },
+    "BAAI/bge-base-en-v1.5": {
+      "quantized_int8_mb": 104.36,
+      "determinism_sha256": "f56f26063a8a299b",
+      "zero_bit_diff": true,
+      "cpu_250_terms_s": 132.35,
+      "cosine_vs_fp32_mean": 0.82734,
+      "cosine_vs_fp32_min": 0.60637,
+      "rerank_eval": {
+        "ELSST": {
+          "n_queries": 25,
+          "static_mrr": 0.6455,
+          "fp32_k50_mrr": 0.7329,
+          "int8_k50_mrr": 0.5549,
+          "fp32_k50_r10": 0.88,
+          "int8_k50_r10": 0.88
+        },
+        "Complexity science": {
+          "n_queries": 25,
+          "static_mrr": 0.6473,
+          "fp32_k50_mrr": 0.7652,
+          "int8_k50_mrr": 0.6669,
+          "fp32_k50_r10": 0.96,
+          "int8_k50_r10": 0.84
+        }
+      }
+    }
+  }
+}
