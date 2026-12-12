@@ -848,3 +848,207 @@ MRR / recall@10
 | 4d_w0.70 | 0.764 / 0.93 | 0.831 / 0.96 | 0.800 / 0.94 | 0.801 / 0.93 | 0.881 / 0.95 | 0.774 / 0.89 | 0.746 / 0.86 | 0.767 / 0.89 | 0.809 / 0.93 |
 
 Step 4 winner: `4b_w0.15` (`syn_weight=0.15`, held-out split core mean MRR = `0.651`).
+
+## Step 5 — Larger Dimensions (256 vs 512)
+| Model | Dim | PCA Variance | `model.safetensors` MB | `gnn_molecules.bib` (200 seeds) CLI s |
+|---|---:|---:|---:|---:|
+| 3b_1m_plus_fulltext | 256 | 0.8388 | 44.20 | 2.20 |
+| 5a_512d_distill | 512 | 0.9704 | 88.40 | 2.19 |
+| 4b_w0.15 | 256 | 0.8388 | 44.20 | 2.12 |
+| 5b_512d_syn | 512 | 0.9704 | 88.40 | 2.24 |
+
+### Held-Out Test Split (`05_larger_dimensions_split.json`)
+STW (economics): 13763 labels, 2500 queries
+ELSST (social sciences): 6254 labels, 1135 queries
+UNESCO (culture, history, education, social and human sciences): 7451 labels, 1311 queries
+EuroVoc (law, politics, EU policy): 17298 labels, 2500 queries
+MeSH F/I/K (psychology, social phenomena, humanities): 5945 labels, 1541 queries
+Complexity science (hand-made OR-sets): 172 labels, 170 queries
+MeSH C (diseases): 17276 labels, 2500 queries
+MeSH E+G (techniques, processes): 15072 labels, 2500 queries
+MRR / recall@10
+
+| model | STW | ELSST | UNESCO | EuroVoc | MeSH F/I/K | Complexity science | MeSH C | MeSH E+G | core mean (6) |
+|---|---|---|---|---|---|---|---|---|---|
+| scholar | 0.559 / 0.77 | 0.603 / 0.84 | 0.526 / 0.78 | 0.581 / 0.77 | 0.716 / 0.86 | 0.770 / 0.89 | 0.732 / 0.84 | 0.762 / 0.89 | 0.626 / 0.82 |
+| 3b_1m_plus_fulltext | 0.574 / 0.78 | 0.622 / 0.86 | 0.556 / 0.80 | 0.599 / 0.78 | 0.719 / 0.87 | 0.761 / 0.89 | 0.736 / 0.85 | 0.769 / 0.90 | 0.638 / 0.83 |
+| 5a_512d_distill | 0.568 / 0.78 | 0.617 / 0.85 | 0.557 / 0.80 | 0.593 / 0.78 | 0.717 / 0.87 | 0.764 / 0.90 | 0.742 / 0.85 | 0.770 / 0.90 | 0.636 / 0.83 |
+| 4b_w0.15 | 0.581 / 0.79 | 0.649 / 0.86 | 0.579 / 0.81 | 0.617 / 0.80 | 0.727 / 0.87 | 0.775 / 0.90 | 0.744 / 0.85 | 0.771 / 0.90 | 0.655 / 0.84 |
+| 5b_512d_syn | 0.575 / 0.79 | 0.642 / 0.86 | 0.576 / 0.81 | 0.613 / 0.80 | 0.732 / 0.87 | 0.779 / 0.90 | 0.746 / 0.85 | 0.771 / 0.90 | 0.653 / 0.84 |
+
+### Full Thesauri (Distill-Only Comparison, `05_larger_dimensions_full_distill.json`)
+STW (economics): 13763 labels, 2500 queries
+ELSST (social sciences): 6254 labels, 2500 queries
+UNESCO (culture, history, education, social and human sciences): 7451 labels, 2500 queries
+EuroVoc (law, politics, EU policy): 17298 labels, 2500 queries
+MeSH F/I/K (psychology, social phenomena, humanities): 5945 labels, 2500 queries
+Complexity science (hand-made OR-sets): 172 labels, 170 queries
+MeSH C (diseases): 17276 labels, 2500 queries
+MeSH E+G (techniques, processes): 15072 labels, 2500 queries
+MRR / recall@10
+
+| model | STW | ELSST | UNESCO | EuroVoc | MeSH F/I/K | Complexity science | MeSH C | MeSH E+G | core mean (6) |
+|---|---|---|---|---|---|---|---|---|---|
+| scholar | 0.547 / 0.77 | 0.592 / 0.83 | 0.543 / 0.82 | 0.567 / 0.76 | 0.727 / 0.86 | 0.770 / 0.89 | 0.732 / 0.84 | 0.762 / 0.89 | 0.625 / 0.82 |
+| 3b_1m_plus_fulltext | 0.560 / 0.78 | 0.611 / 0.85 | 0.565 / 0.84 | 0.590 / 0.77 | 0.733 / 0.87 | 0.761 / 0.89 | 0.736 / 0.85 | 0.769 / 0.90 | 0.637 / 0.83 |
+| 5a_512d_distill | 0.552 / 0.77 | 0.606 / 0.85 | 0.557 / 0.83 | 0.588 / 0.77 | 0.733 / 0.87 | 0.764 / 0.90 | 0.742 / 0.85 | 0.770 / 0.90 | 0.633 / 0.83 |
+
+### 24-Review End-to-End Search Benchmark (`05_larger_dimensions_search.json`)
+3b_1m_plus_fulltext | sociology: social capital and community resilience | seeds 0.86 held 0.77 hits None | (community OR communities OR collective OR "informal social")
+3b_1m_plus_fulltext | politics: affective polarization | seeds 0.68 held 0.49 hits None | (party OR parties OR members OR member)
+3b_1m_plus_fulltext | politics: causes of populism | seeds 0.92 held 0.83 hits None | (political OR democracy OR democracies OR parties OR party OR politics OR politicians)
+3b_1m_plus_fulltext | economics: microfinance institutions | seeds 0.93 held 0.88 hits None | (microfinance OR MFIs OR MFI OR india)
+3b_1m_plus_fulltext | economics: minimum wage and inequality | seeds 0.88 held 0.59 hits None | ("minimum wage" OR "minimum wages" OR NMW) AND (inequality OR distribution OR distributions OR gap OR gaps OR differenti
+3b_1m_plus_fulltext | law: legal consciousness | seeds 0.87 held 0.75 hits None | (legal OR examining)
+3b_1m_plus_fulltext | law: restorative justice | seeds 0.67 held 0.58 hits None | ("restorative justice" OR restoration)
+3b_1m_plus_fulltext | psychology: loneliness interventions | seeds 0.77 held 0.74 hits None | (loneliness OR scale OR scales)
+3b_1m_plus_fulltext | psychology: mindsets | seeds 0.53 held 0.32 hits None | (implications OR avenues OR significance)
+3b_1m_plus_fulltext | anthropology: digital ethnography | seeds 0.70 held 0.63 hits None | (technologies OR technology OR communication OR communications OR power OR "social networking" OR technological OR "inst
+3b_1m_plus_fulltext | anthropology: indigenous knowledge and adaptation | seeds 0.65 held 0.76 hits None | ("climate change" OR "climate risks" OR "local adaptation")
+3b_1m_plus_fulltext | history: historiography of human rights | seeds 0.70 held 0.77 hits None | (rights OR right OR law)
+3b_1m_plus_fulltext | history: social memory studies | seeds 0.82 held 0.81 hits None | (history OR historical OR past OR pasts OR museum OR museums)
+3b_1m_plus_fulltext | urban studies: gentrification and inequality | seeds 0.74 held 0.59 hits None | (gentrification)
+3b_1m_plus_fulltext | urban studies: green gentrification | seeds 0.75 held 0.52 hits None | (gentrification)
+3b_1m_plus_fulltext | gender studies: intersectionality | seeds 0.68 held 0.94 hits None | (intersectionality OR intersectional OR feminism)
+3b_1m_plus_fulltext | education: flipped classroom | seeds 0.80 held 0.87 hits None | (students OR student OR education OR "active learning" OR "statistical power")
+3b_1m_plus_fulltext | complexity: opinion dynamics | seeds 0.55 held 0.74 hits None | (opinion OR opinions OR dynamics OR DYNAMIC)
+3b_1m_plus_fulltext | complexity: critical transitions | seeds 0.50 held 0.89 hits None | (shifts OR shift OR resilience OR transitions OR transition)
+3b_1m_plus_fulltext | complexity: resilience indicators | seeds 0.68 held 0.72 hits None | (transitions OR transition OR "regime shifts" OR "regime shift" OR slowing)
+3b_1m_plus_fulltext | complexity: social-ecological systems | seeds 0.65 held 0.64 hits None | (social OR political OR "complex adaptive")
+3b_1m_plus_fulltext | complexity: cumulative cultural evolution | seeds 0.84 held 0.80 hits None | (cultural OR culture OR cultures OR genetic)
+3b_1m_plus_fulltext | complexity: agent-based computational sociology | seeds 0.85 held 0.56 hits None | (simulation OR simulations OR computer OR computers OR dynamical)
+3b_1m_plus_fulltext | complexity: systems thinking in public health | seeds 0.61 held 0.52 hits None | (intervention OR interventions OR prevention OR initiatives OR initiative OR program OR programs OR interacting)
+5a_512d_distill | sociology: social capital and community resilience | seeds 0.86 held 0.77 hits None | (community OR communities OR collective OR "informal social")
+5a_512d_distill | politics: affective polarization | seeds 0.68 held 0.49 hits None | (party OR parties OR members OR member)
+5a_512d_distill | politics: causes of populism | seeds 0.92 held 0.83 hits None | (political OR democracy OR democracies OR parties OR party OR politics OR politicians)
+5a_512d_distill | economics: microfinance institutions | seeds 0.93 held 0.88 hits None | (microfinance OR MFIs OR MFI OR india)
+5a_512d_distill | economics: minimum wage and inequality | seeds 0.81 held 0.56 hits None | ("minimum wage" OR "minimum wages" OR NMW) AND (inequality OR distribution OR distributions OR "hourly wages" OR "hourly
+5a_512d_distill | law: legal consciousness | seeds 0.87 held 0.75 hits None | (legal OR examining)
+5a_512d_distill | law: restorative justice | seeds 0.67 held 0.58 hits None | ("restorative justice" OR restoration)
+5a_512d_distill | psychology: loneliness interventions | seeds 0.79 held 0.74 hits None | (loneliness OR scale OR scales OR "depressive symptomatology")
+5a_512d_distill | psychology: mindsets | seeds 0.53 held 0.32 hits None | (implications OR avenues OR significance)
+5a_512d_distill | anthropology: digital ethnography | seeds 0.70 held 0.63 hits None | (technologies OR technology OR communication OR communications OR power OR "social networking" OR technological OR "inst
+5a_512d_distill | anthropology: indigenous knowledge and adaptation | seeds 0.65 held 0.76 hits None | ("climate change" OR "climate risks" OR "local adaptation")
+5a_512d_distill | history: historiography of human rights | seeds 0.70 held 0.77 hits None | (rights OR right OR law OR slavery)
+5a_512d_distill | history: social memory studies | seeds 0.82 held 0.81 hits None | (history OR historical OR past OR pasts OR museum OR museums)
+5a_512d_distill | urban studies: gentrification and inequality | seeds 0.74 held 0.59 hits None | (gentrification)
+5a_512d_distill | urban studies: green gentrification | seeds 0.75 held 0.52 hits None | (gentrification)
+5a_512d_distill | gender studies: intersectionality | seeds 0.68 held 0.94 hits None | (intersectionality OR intersectional OR feminism)
+5a_512d_distill | education: flipped classroom | seeds 0.80 held 0.87 hits None | (students OR student OR education OR "active learning" OR "statistical power")
+5a_512d_distill | complexity: opinion dynamics | seeds 0.55 held 0.74 hits None | (opinion OR opinions OR dynamics OR DYNAMIC)
+5a_512d_distill | complexity: critical transitions | seeds 0.50 held 0.89 hits None | (shifts OR shift OR resilience OR transitions OR transition)
+5a_512d_distill | complexity: resilience indicators | seeds 0.68 held 0.72 hits None | (transitions OR transition OR "regime shifts" OR "regime shift" OR slowing)
+5a_512d_distill | complexity: social-ecological systems | seeds 0.65 held 0.64 hits None | (social OR political OR "complex adaptive")
+5a_512d_distill | complexity: cumulative cultural evolution | seeds 0.89 held 0.77 hits None | (evolution OR "cumulative culture" OR adaptation OR "cultural traits" OR genetic)
+5a_512d_distill | complexity: agent-based computational sociology | seeds 0.85 held 0.56 hits None | (simulation OR simulations OR computer OR computers OR dynamical)
+5a_512d_distill | complexity: systems thinking in public health | seeds 0.71 held 0.58 hits None | (complex OR "systems thinking" OR high)
+4b_w0.15 | sociology: social capital and community resilience | seeds 0.82 held 0.77 hits None | (community OR communities OR collective)
+4b_w0.15 | politics: affective polarization | seeds 0.81 held 0.71 hits None | (partisan OR partisans OR party OR parties OR members OR member)
+4b_w0.15 | politics: causes of populism | seeds 0.69 held 0.52 hits None | (political OR "party competition" OR "populist right")
+4b_w0.15 | economics: microfinance institutions | seeds 0.93 held 0.88 hits None | (microfinance OR MFIs OR MFI OR india)
+4b_w0.15 | economics: minimum wage and inequality | seeds 0.81 held 0.48 hits None | ("minimum wage" OR "minimum wages" OR NMW) AND (inequality OR differential OR differentials OR disparities OR convergenc
+4b_w0.15 | law: legal consciousness | seeds 0.87 held 0.75 hits None | (legal OR examining)
+4b_w0.15 | law: restorative justice | seeds 0.75 held 0.62 hits None | (offenders OR offender OR victim OR victims OR VOM)
+4b_w0.15 | psychology: loneliness interventions | seeds 0.79 held 0.74 hits None | (loneliness OR scale OR scales OR "depressive symptomatology")
+4b_w0.15 | psychology: mindsets | seeds 0.53 held 0.32 hits None | (implications OR avenues OR significance)
+4b_w0.15 | anthropology: digital ethnography | seeds 0.63 held 0.52 hits None | (social OR public OR publics)
+4b_w0.15 | anthropology: indigenous knowledge and adaptation | seeds 0.65 held 0.76 hits None | ("climate change" OR "climate risks" OR "local adaptation")
+4b_w0.15 | history: historiography of human rights | seeds 0.65 held 0.46 hits None | (world OR countries OR "international human rights" OR global OR disaster OR disasters)
+4b_w0.15 | history: social memory studies | seeds 0.77 held 0.81 hits None | (history OR historical OR past OR pasts OR revolution OR revolutions)
+4b_w0.15 | urban studies: gentrification and inequality | seeds 0.78 held 0.70 hits None | (gentrification OR residential)
+4b_w0.15 | urban studies: green gentrification | seeds 0.75 held 0.52 hits None | (gentrification)
+4b_w0.15 | gender studies: intersectionality | seeds 0.68 held 0.94 hits None | (intersectionality OR intersectional OR feminism)
+4b_w0.15 | education: flipped classroom | seeds 0.65 held 0.30 hits None | (difference OR differences OR standard OR standards OR "effect sizes" OR "effect size")
+4b_w0.15 | complexity: opinion dynamics | seeds 0.45 held 0.59 hits None | (opinion OR opinions)
+4b_w0.15 | complexity: critical transitions | seeds 0.67 held 0.33 hits None | (ecological OR biological OR trophic OR "mutualistic networks")
+4b_w0.15 | complexity: resilience indicators | seeds 0.68 held 0.72 hits None | (transitions OR transition OR "regime shifts" OR "regime shift" OR slowing)
+4b_w0.15 | complexity: social-ecological systems | seeds 0.61 held 0.64 hits None | (social OR "complex adaptive")
+4b_w0.15 | complexity: cumulative cultural evolution | seeds 0.89 held 0.77 hits None | (evolution OR "cumulative culture" OR adaptation OR "cultural traits" OR genetic)
+4b_w0.15 | complexity: agent-based computational sociology | seeds 0.85 held 0.56 hits None | (simulation OR simulations OR computer OR computers OR dynamical)
+4b_w0.15 | complexity: systems thinking in public health | seeds 0.65 held 0.67 hits None | (health OR healthcare)
+5b_512d_syn | sociology: social capital and community resilience | seeds 0.82 held 0.77 hits None | (community OR communities OR collective)
+5b_512d_syn | politics: affective polarization | seeds 0.81 held 0.71 hits None | (partisan OR partisans OR party OR parties OR members OR member)
+5b_512d_syn | politics: causes of populism | seeds 0.67 held 0.52 hits None | (political OR "party competition")
+5b_512d_syn | economics: microfinance institutions | seeds 0.93 held 0.87 hits None | (microfinance OR MFIs OR MFI)
+5b_512d_syn | economics: minimum wage and inequality | seeds 0.81 held 0.52 hits None | ("minimum wage" OR "minimum wages" OR NMW) AND (inequality OR gap OR gaps OR differential OR differentials OR disparitie
+5b_512d_syn | law: legal consciousness | seeds 0.87 held 0.75 hits None | (legal OR examining)
+5b_512d_syn | law: restorative justice | seeds 0.75 held 0.62 hits None | (offenders OR offender OR victim OR victims OR VOM)
+5b_512d_syn | psychology: loneliness interventions | seeds 0.79 held 0.74 hits None | (loneliness OR scale OR scales OR "depressive symptomatology")
+5b_512d_syn | psychology: mindsets | seeds 0.53 held 0.32 hits None | (implications OR avenues OR significance)
+5b_512d_syn | anthropology: digital ethnography | seeds 0.63 held 0.52 hits None | (social OR public OR publics)
+5b_512d_syn | anthropology: indigenous knowledge and adaptation | seeds 0.65 held 0.76 hits None | ("climate change" OR "climate risks" OR "local adaptation")
+5b_512d_syn | history: historiography of human rights | seeds 0.65 held 0.46 hits None | (world OR countries OR "international human rights" OR global OR disaster OR disasters)
+5b_512d_syn | history: social memory studies | seeds 0.77 held 0.81 hits None | (history OR historical OR past OR pasts OR revolution OR revolutions)
+5b_512d_syn | urban studies: gentrification and inequality | seeds 0.78 held 0.70 hits None | (gentrification OR residential)
+5b_512d_syn | urban studies: green gentrification | seeds 0.75 held 0.52 hits None | (gentrification)
+5b_512d_syn | gender studies: intersectionality | seeds 0.68 held 0.94 hits None | (intersectionality OR intersectional OR feminism)
+5b_512d_syn | education: flipped classroom | seeds 0.65 held 0.30 hits None | (difference OR differences OR standard OR standards OR "effect sizes" OR "effect size")
+5b_512d_syn | complexity: opinion dynamics | seeds 0.52 held 0.35 hits None | (market OR markets OR financial OR "ising model" OR investor OR investors)
+5b_512d_syn | complexity: critical transitions | seeds 0.50 held 0.89 hits None | (shifts OR shift OR resilience OR transitions OR transition)
+5b_512d_syn | complexity: resilience indicators | seeds 0.68 held 0.72 hits None | (transitions OR transition OR "regime shifts" OR "regime shift" OR slowing)
+5b_512d_syn | complexity: social-ecological systems | seeds 0.61 held 0.64 hits None | (social OR "complex adaptive")
+5b_512d_syn | complexity: cumulative cultural evolution | seeds 0.89 held 0.77 hits None | (evolution OR "cumulative culture" OR adaptation OR "cultural traits" OR genetic)
+5b_512d_syn | complexity: agent-based computational sociology | seeds 0.85 held 0.56 hits None | (simulation OR simulations OR computer OR computers OR dynamical)
+5b_512d_syn | complexity: systems thinking in public health | seeds 0.65 held 0.67 hits None | (health OR healthcare)
+downloading https://huggingface.co/minishlab/potion-science-8M/resolve/b186d1c45c8205d552a00f7a0979896ca2dc9e87/tokenizer.json
+downloading https://huggingface.co/minishlab/potion-science-8M/resolve/b186d1c45c8205d552a00f7a0979896ca2dc9e87/model.safetensors
+downloading https://huggingface.co/minishlab/potion-base-8M/resolve/bf8b056651a2c21b8d2565580b8569da283cab23/tokenizer.json
+downloading https://huggingface.co/minishlab/potion-base-8M/resolve/bf8b056651a2c21b8d2565580b8569da283cab23/model.safetensors
+default_256d_syn | sociology: social capital and community resilience | seeds 0.82 held 0.77 hits None | (community OR communities OR collective)
+default_256d_syn | politics: affective polarization | seeds 0.68 held 0.74 hits None | (partisan OR partisans OR polarization OR partisanship)
+default_256d_syn | politics: causes of populism | seeds 0.81 held 0.66 hits None | (political OR politics OR "party competition" OR "right parties" OR "right party")
+default_256d_syn | economics: microfinance institutions | seeds 0.93 held 0.87 hits None | (microfinance OR MFIs OR MFI)
+default_256d_syn | economics: minimum wage and inequality | seeds 0.81 held 0.48 hits None | ("minimum wage" OR "minimum wages" OR NMW OR "low-wage") AND (employment OR workers OR employees OR job OR jobs)
+default_256d_syn | law: legal consciousness | seeds 0.88 held 0.75 hits None | (legal OR "court system")
+default_256d_syn | law: restorative justice | seeds 0.75 held 0.58 hits None | (restorative OR "justice system" OR "justice systems")
+default_256d_syn | psychology: loneliness interventions | seeds 0.75 held 0.79 hits None | (loneliness OR lonely)
+default_256d_syn | psychology: mindsets | seeds 0.60 held 0.30 hits None | (implications OR hypothetical OR interpretations OR significance OR threat OR threats)
+default_256d_syn | anthropology: digital ethnography | seeds 0.77 held 0.67 hits None | (social OR community OR communities OR public OR publics OR society OR societies OR facebook)
+default_256d_syn | anthropology: indigenous knowledge and adaptation | seeds 0.65 held 0.76 hits None | ("climate change" OR "climate risks" OR "local adaptation")
+default_256d_syn | history: historiography of human rights | seeds 0.70 held 0.69 hits None | (rights OR right OR freedom OR freedoms)
+default_256d_syn | history: social memory studies | seeds 0.82 held 0.89 hits None | (history OR century OR centuries OR historical OR past OR pasts)
+default_256d_syn | urban studies: gentrification and inequality | seeds 0.74 held 0.59 hits None | (gentrification)
+default_256d_syn | urban studies: green gentrification | seeds 0.75 held 0.52 hits None | (gentrification OR gentrifying)
+default_256d_syn | gender studies: intersectionality | seeds 0.68 held 0.94 hits None | (intersectionality OR intersectional OR intersections OR intersection)
+default_256d_syn | education: flipped classroom | seeds 0.65 held 0.30 hits None | (difference OR differences OR standard OR standards OR mean OR means)
+default_256d_syn | complexity: opinion dynamics | seeds 0.55 held 0.38 hits None | (market OR markets OR financial OR ising OR investor OR investors)
+default_256d_syn | complexity: critical transitions | seeds 0.61 held 0.56 hits None | (detect OR detects OR "early warning signal" OR "early warning signals" OR predicting OR threshold OR thresholds OR dete
+default_256d_syn | complexity: resilience indicators | seeds 0.82 held 0.78 hits None | (ecosystems OR ecosystem OR ecological OR environmental OR "climate models" OR ecology OR "fisheries model" OR "fishery 
+default_256d_syn | complexity: social-ecological systems | seeds 0.74 held 0.75 hits None | (social OR "ecosystem services" OR people OR society OR societies OR community OR communities)
+default_256d_syn | complexity: cumulative cultural evolution | seeds 0.79 held 0.77 hits None | (cultural OR culture OR cultures)
+default_256d_syn | complexity: agent-based computational sociology | seeds 0.85 held 0.56 hits None | (simulation OR simulations OR computer OR computers OR dynamical)
+default_256d_syn | complexity: systems thinking in public health | seeds 0.74 held 0.58 hits None | (complex OR complexity OR high OR systematic OR "systems science" OR central)
+default_512d_syn | sociology: social capital and community resilience | seeds 0.82 held 0.77 hits None | (community OR communities OR collective)
+default_512d_syn | politics: affective polarization | seeds 0.68 held 0.74 hits None | (partisan OR partisans OR polarization OR partisanship)
+default_512d_syn | politics: causes of populism | seeds 0.81 held 0.66 hits None | (political OR politics OR "party competition" OR "right parties" OR "right party")
+default_512d_syn | economics: microfinance institutions | seeds 0.93 held 0.87 hits None | (microfinance OR MFIs OR MFI)
+default_512d_syn | economics: minimum wage and inequality | seeds 0.81 held 0.48 hits None | ("minimum wage" OR "minimum wages" OR NMW OR "low-wage") AND (employment OR workers OR employees OR job OR jobs)
+default_512d_syn | law: legal consciousness | seeds 0.88 held 0.75 hits None | (legal OR "court system")
+default_512d_syn | law: restorative justice | seeds 0.75 held 0.58 hits None | (restorative OR "justice system" OR "justice systems" OR restoration)
+default_512d_syn | psychology: loneliness interventions | seeds 0.75 held 0.79 hits None | (loneliness OR lonely)
+default_512d_syn | psychology: mindsets | seeds 0.60 held 0.30 hits None | (implications OR hypothetical OR interpretations OR significance OR threat OR threats)
+default_512d_syn | anthropology: digital ethnography | seeds 0.77 held 0.67 hits None | (social OR community OR communities OR public OR publics OR society OR societies OR facebook)
+default_512d_syn | anthropology: indigenous knowledge and adaptation | seeds 0.65 held 0.76 hits None | ("climate change" OR "climate risks" OR "local adaptation")
+default_512d_syn | history: historiography of human rights | seeds 0.70 held 0.69 hits None | (rights OR right OR freedom OR freedoms)
+default_512d_syn | history: social memory studies | seeds 0.82 held 0.89 hits None | (history OR century OR centuries OR historical OR past OR pasts)
+default_512d_syn | urban studies: gentrification and inequality | seeds 0.74 held 0.59 hits None | (gentrification)
+default_512d_syn | urban studies: green gentrification | seeds 0.75 held 0.52 hits None | (gentrification OR gentrifying)
+default_512d_syn | gender studies: intersectionality | seeds 0.68 held 0.94 hits None | (intersectionality OR intersectional OR intersections OR intersection)
+default_512d_syn | education: flipped classroom | seeds 0.65 held 0.30 hits None | (difference OR differences OR standard OR standards OR mean OR means OR example OR examples)
+default_512d_syn | complexity: opinion dynamics | seeds 0.55 held 0.38 hits None | (market OR markets OR financial OR ising OR investor OR investors)
+default_512d_syn | complexity: critical transitions | seeds 0.61 held 0.56 hits None | (detect OR detects OR "early warning signal" OR "early warning signals" OR predicting OR threshold OR thresholds OR dete
+default_512d_syn | complexity: resilience indicators | seeds 0.82 held 0.78 hits None | (ecosystems OR ecosystem OR ecological OR environmental OR "climate models" OR ecology OR "fisheries model" OR "fishery 
+default_512d_syn | complexity: social-ecological systems | seeds 0.74 held 0.75 hits None | (social OR "ecosystem services" OR people OR society OR societies OR community OR communities)
+default_512d_syn | complexity: cumulative cultural evolution | seeds 0.79 held 0.77 hits None | (cultural OR culture OR cultures)
+default_512d_syn | complexity: agent-based computational sociology | seeds 0.85 held 0.56 hits None | (simulation OR simulations OR computer OR computers OR dynamical)
+default_512d_syn | complexity: systems thinking in public health | seeds 0.74 held 0.55 hits None | (intervention OR interventions OR prevention OR effectiveness OR initiatives OR initiative OR program OR programs OR tre
+| configuration | seed recall | held-out recall | OpenAlex held-out recall | median OpenAlex hits | single-block queries |
+|---|---|---|---|---|---|
+| 3b_1m_plus_fulltext | 0.73 | 0.70 | nan | nan | 23/24 |
+| 5a_512d_distill | 0.74 | 0.70 | nan | nan | 23/24 |
+| 4b_w0.15 | 0.72 | 0.63 | nan | nan | 23/24 |
+| 5b_512d_syn | 0.72 | 0.64 | nan | nan | 23/24 |
+| default_256d_syn | 0.75 | 0.65 | nan | nan | 23/24 |
+| default_512d_syn | 0.75 | 0.65 | nan | nan | 23/24 |
+
+Static model selected for shipping (`256d` preferred unless `512d` adds >= +0.008 MRR and < 95 MB): `4b_w0.15` (256d, 44.2 MB).

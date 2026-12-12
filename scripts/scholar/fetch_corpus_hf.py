@@ -18,7 +18,7 @@ import sys
 import time
 import urllib.request
 from collections import Counter
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor
 
 import pyarrow.compute as pc
 import pyarrow.parquet as pq
@@ -89,8 +89,66 @@ def fetch_all_subfields():
     return subs
 
 
-def download_shard(shard_name, tmp_dir):
-    return hf_hub_download("hilbium/openalex-works", shard_name, repo_type="dataset", local_dir=tmp_dir)
+def _process_shard(shard, tmp_root, shard_idx, cols):
+    tmp_sub = os.path.join(tmp_root, f"s{shard_idx}")
+    os.makedirs(tmp_sub, exist_ok=True)
+    local_path = None
+    out = []
+    try:
+        local_path = hf_hub_download("hilbium/openalex-works", shard, repo_type="dataset", local_dir=tmp_sub)
+        pf = pq.ParquetFile(local_path)
+        for batch in pf.iter_batches(batch_size=65536, columns=cols):
+            mask = pc.and_kleene(
+                pc.and_kleene(
+                    pc.equal(pc.fill_null(batch["has_abstract"], False), True),
+                    pc.equal(batch["language"], "en"),
+                ),
+                pc.and_kleene(
+                    pc.invert(pc.fill_null(batch["is_paratext"], False)),
+                    pc.invert(pc.fill_null(batch["is_retracted"], False)),
+                ),
+            )
+            fbatch = batch.filter(mask)
+            if fbatch.num_rows == 0:
+                continue
+            d = fbatch.to_pydict()
+            for i in range(fbatch.num_rows):
+                pt = d["primary_topic"][i]
+                if not pt:
+                    continue
+                tid = (pt.get("id") or "").split("/")[-1]
+                sf = pt.get("subfield") or {}
+                fd = pt.get("field") or {}
+                sid = (sf.get("id") or "").split("/")[-1]
+                if not sid:
+                    continue
+                ab = clean_text(d["abstract"][i])
+                if len(ab.split()) < 30:
+                    continue
+                title = clean_text(d["title"][i])
+                if not is_english_text(title + ". " + ab):
+                    continue
+                wid = (d["id"][i] or "").split("/")[-1]
+                if not wid:
+                    continue
+                sname = sf.get("display_name") or ""
+                fname = fd.get("display_name") or ""
+                tname = pt.get("display_name") or ""
+                rec_line = json.dumps({
+                    "id": wid,
+                    "title": title,
+                    "abstract": ab,
+                    "year": d["publication_year"][i],
+                    "field": fname,
+                    "subfield": sname,
+                    "topic": tname,
+                }, ensure_ascii=False) + "\n"
+                out.append((wid, tid, sid, sname, fname, rec_line))
+    finally:
+        if local_path and os.path.exists(local_path):
+            os.remove(local_path)
+        shutil.rmtree(tmp_sub, ignore_errors=True)
+    return out
 
 
 def main():
@@ -98,6 +156,7 @@ def main():
     ap.add_argument("out")
     ap.add_argument("--max-shards", type=int, default=150)
     ap.add_argument("--seed", type=int, default=20261211)
+    ap.add_argument("--only-1m", action="store_true")
     a = ap.parse_args()
 
     os.makedirs(a.out, exist_ok=True)
@@ -140,94 +199,46 @@ def main():
             "primary_topic", "is_paratext", "is_retracted"]
 
     t0 = time.time()
-    with open(p195, "w", encoding="utf-8") as f195, open(p1m, "w", encoding="utf-8") as f1m:
-        with ThreadPoolExecutor(max_workers=1) as pool:
-            fut = pool.submit(download_shard, shards[0], tmp_dir)
+    p195_ctx = open(os.devnull, "w", encoding="utf-8") if a.only_1m else open(p195, "w", encoding="utf-8")
+    with p195_ctx as f195, open(p1m, "w", encoding="utf-8") as f1m:
+        max_inflight = 6
+        pool = ProcessPoolExecutor(max_workers=4)
+        try:
+            futs = {}
+            for k in range(min(max_inflight, len(shards))):
+                futs[k] = pool.submit(_process_shard, shards[k], tmp_dir, k, cols)
             for si, shard in enumerate(shards):
-                local_path = fut.result()
-                if si + 1 < len(shards):
-                    fut = pool.submit(download_shard, shards[si + 1], tmp_dir)
-                try:
-                    pf = pq.ParquetFile(local_path)
-                    for batch in pf.iter_batches(batch_size=65536, columns=cols):
-                        mask = pc.and_kleene(
-                            pc.and_kleene(
-                                pc.equal(pc.fill_null(batch["has_abstract"], False), True),
-                                pc.equal(batch["language"], "en"),
-                            ),
-                            pc.and_kleene(
-                                pc.invert(pc.fill_null(batch["is_paratext"], False)),
-                                pc.invert(pc.fill_null(batch["is_retracted"], False)),
-                            ),
-                        )
-                        fbatch = batch.filter(mask)
-                        if fbatch.num_rows == 0:
-                            continue
-                        d = fbatch.to_pydict()
-                        n_rows = fbatch.num_rows
-                        for i in range(n_rows):
-                            pt = d["primary_topic"][i]
-                            if not pt:
-                                continue
-                            tid = (pt.get("id") or "").split("/")[-1]
-                            sf = pt.get("subfield") or {}
-                            fd = pt.get("field") or {}
-                            sid = (sf.get("id") or "").split("/")[-1]
-                            sname = sf.get("display_name") or ""
-                            fname = fd.get("display_name") or ""
-                            tname = pt.get("display_name") or ""
-                            if not sid:
-                                continue
+                records = futs.pop(si).result()
+                nxt = si + max_inflight
+                if nxt < len(shards):
+                    futs[nxt] = pool.submit(_process_shard, shards[nxt], tmp_dir, nxt, cols)
+                for wid, tid, sid, sname, fname, rec_line in records:
+                    need_195_top = (not a.only_1m) and tid in q195_top and c195_top[tid] < q195_top[tid]
+                    need_195_sub = (not a.only_1m) and sid in q195_sub and c195_sub[sid] < q195_sub[sid]
+                    need_1m_top = tid in q1m_top and c1m_top[tid] < q1m_top[tid]
+                    need_1m_sub = sid in q1m_sub and c1m_sub[sid] < q1m_sub[sid]
+                    if not (need_195_top or need_195_sub or need_1m_top or need_1m_sub):
+                        continue
 
-                            need_195_top = tid in q195_top and c195_top[tid] < q195_top[tid]
-                            need_195_sub = sid in q195_sub and c195_sub[sid] < q195_sub[sid]
-                            need_1m_top = tid in q1m_top and c1m_top[tid] < q1m_top[tid]
-                            need_1m_sub = sid in q1m_sub and c1m_sub[sid] < q1m_sub[sid]
-                            if not (need_195_top or need_195_sub or need_1m_top or need_1m_sub):
-                                continue
+                    if (need_195_top or need_195_sub) and wid not in seen_195:
+                        seen_195.add(wid)
+                        f195.write(rec_line)
+                        if need_195_top:
+                            c195_top[tid] += 1
+                        if need_195_sub:
+                            c195_sub[sid] += 1
+                        field_195[fname] += 1
+                        subname_195[sname] += 1
 
-                            ab = clean_text(d["abstract"][i])
-                            if len(ab.split()) < 30:
-                                continue
-                            title = clean_text(d["title"][i])
-                            if not is_english_text(title + ". " + ab):
-                                continue
-
-                            wid = (d["id"][i] or "").split("/")[-1]
-                            if not wid:
-                                continue
-                            rec_line = json.dumps({
-                                "id": wid,
-                                "title": title,
-                                "abstract": ab,
-                                "year": d["publication_year"][i],
-                                "field": fname,
-                                "subfield": sname,
-                                "topic": tname,
-                            }, ensure_ascii=False) + "\n"
-
-                            if (need_195_top or need_195_sub) and wid not in seen_195:
-                                seen_195.add(wid)
-                                f195.write(rec_line)
-                                if need_195_top:
-                                    c195_top[tid] += 1
-                                if need_195_sub:
-                                    c195_sub[sid] += 1
-                                field_195[fname] += 1
-                                subname_195[sname] += 1
-
-                            if (need_1m_top or need_1m_sub) and wid not in seen_1m:
-                                seen_1m.add(wid)
-                                f1m.write(rec_line)
-                                if need_1m_top:
-                                    c1m_top[tid] += 1
-                                if need_1m_sub:
-                                    c1m_sub[sid] += 1
-                                field_1m[fname] += 1
-                                subname_1m[sname] += 1
-                finally:
-                    if os.path.exists(local_path):
-                        os.remove(local_path)
+                    if (need_1m_top or need_1m_sub) and wid not in seen_1m:
+                        seen_1m.add(wid)
+                        f1m.write(rec_line)
+                        if need_1m_top:
+                            c1m_top[tid] += 1
+                        if need_1m_sub:
+                            c1m_sub[sid] += 1
+                        field_1m[fname] += 1
+                        subname_1m[sname] += 1
 
                 f195.flush()
                 f1m.flush()
@@ -240,9 +251,11 @@ def main():
                         f"1M={len(seen_1m)} (subs {full_1m}/{len(q1m_sub)})",
                         file=sys.stderr, flush=True,
                     )
-                if len(seen_1m) >= 1_000_000 and full_195 >= len(q195_sub) - 3 and full_1m >= len(q1m_sub) - 15:
-                    print("Reached target 195k and 1M quotas early!", file=sys.stderr, flush=True)
+                if len(seen_1m) >= 1_000_000 and (a.only_1m or full_195 >= len(q195_sub) - 3) and full_1m >= len(q1m_sub) - 15:
+                    print("Reached target quotas early!", file=sys.stderr, flush=True)
                     break
+        finally:
+            pool.shutdown(wait=True, cancel_futures=True)
 
     shutil.rmtree(tmp_dir, ignore_errors=True)
     stats = {

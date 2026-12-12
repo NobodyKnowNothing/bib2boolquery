@@ -91,6 +91,8 @@ def main():
             if sum(t in EN for t in toks) < 0.2 * max(1, len(toks)):
                 continue
             docs += 1
+            if docs % 200000 == 0:
+                print(f"[extract_texts] {docs} docs...", file=sys.stderr, flush=True)
             seen = set()
             for chunk in re.split(r"[.,;:!?()\[\]\"“”]+", low):
                 run = []

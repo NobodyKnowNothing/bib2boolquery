@@ -1,0 +1,26 @@
+{
+  "3b_1m_plus_fulltext": {
+    "dim": 256,
+    "pca_variance": 0.8387657698907025,
+    "size_mb": 44.2,
+    "gnn_200_runtime_s": 2.2
+  },
+  "5a_512d_distill": {
+    "dim": 512,
+    "pca_variance": 0.9704036964049859,
+    "size_mb": 88.4,
+    "gnn_200_runtime_s": 2.19
+  },
+  "4b_w0.15": {
+    "dim": 256,
+    "pca_variance": 0.8387657698907025,
+    "size_mb": 44.2,
+    "gnn_200_runtime_s": 2.12
+  },
+  "5b_512d_syn": {
+    "dim": 512,
+    "pca_variance": 0.9704036964049859,
+    "size_mb": 88.4,
+    "gnn_200_runtime_s": 2.24
+  }
+}

@@ -31,13 +31,15 @@ def main():
             if sum(w in EN for w in low) < 0.2 * len(low):
                 continue
             docs += 1
+            if docs % 200000 == 0:
+                print(f"[build_vocab] processed {docs} docs...", file=sys.stderr, flush=True)
             df.update({w for w, _ in pre.pre_tokenize_str(norm.normalize_str(text))})
     cands = sorted(((c, w) for w, c in df.items() if re.fullmatch(r"[a-z]{3,}", w) and w not in vocab and c >= 5),
                    key=lambda x: (-x[0], x[1]))
     added = [w for _, w in cands[:n_add]]
     with open(out, "w") as fh:
         json.dump({"docs": docs, "added": added, "df": {w: df[w] for w in added}}, fh)
-    print(f"{docs} abstracts, {len(cands)} candidate words, {len(added)} added", file=sys.stderr)
+    print(f"{docs} abstracts, {len(cands)} candidate words, {len(added)} added", file=sys.stderr, flush=True)
 
 
 if __name__ == "__main__":

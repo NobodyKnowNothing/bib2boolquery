@@ -23,6 +23,7 @@ import re
 import sys
 import time
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 
 import pyarrow.parquet as pq
 from huggingface_hub import HfApi, hf_hub_download
@@ -180,9 +181,8 @@ def main():
     counts = Counter()
     t0 = time.time()
 
-    with open(a.out, "w", encoding="utf-8") as fo:
-        # 1. EU & US Law (eurlex, echr, euro_parl, constitutions cover EU legal/political terms)
-        process_pile_of_law(
+    tasks = [
+        (0, process_pile_of_law, (
             [
                 "data/train.eurlex.jsonl.xz",
                 "data/train.echr.jsonl.xz",
@@ -191,26 +191,48 @@ def main():
                 "data/train.scotus_oral.jsonl.xz",
                 "data/train.federal_register.jsonl.xz",
             ],
-            "Social Sciences", "Law (fulltext)", int(a.per_domain * 0.7), fo, counts, tmp_dir, rng,
-        )
-        process_gz_dolma(
+            "Social Sciences", "Law (fulltext)", int(a.per_domain * 0.7),
+        )),
+        (1, process_gz_dolma, (
             "common-pile/caselaw_access_project_filtered", "CAP-Dolma-",
-            "Social Sciences", "Caselaw (fulltext)", int(a.per_domain * 0.5), fo, counts, tmp_dir, rng, max_files=2,
-        )
-        # 2. Directory of Open Access Books (history, humanities, law, social sciences)
-        process_gz_dolma(
+            "Social Sciences", "Caselaw (fulltext)", int(a.per_domain * 0.5), 2,
+        )),
+        (2, process_gz_dolma, (
             "common-pile/doab_filtered", "doab-",
-            "Arts and Humanities", "Academic Books DOAB (fulltext)", int(a.per_domain * 1.2), fo, counts, tmp_dir, rng, max_files=3,
-        )
-        # 3. PhilPapers (philosophy)
-        process_philpapers(
-            "Arts and Humanities", "Philosophy PhilPapers (fulltext)", int(a.per_domain * 0.8), fo, counts, tmp_dir, rng,
-        )
-        # 4. Pre-1929 Books (history, classics, literature)
-        process_gz_dolma(
+            "Arts and Humanities", "Academic Books DOAB (fulltext)", int(a.per_domain * 1.2), 3,
+        )),
+        (3, process_philpapers, (
+            "Arts and Humanities", "Philosophy PhilPapers (fulltext)", int(a.per_domain * 0.8),
+        )),
+        (4, process_gz_dolma, (
             "common-pile/pre_1929_books_filtered", "public_library_1929_dolma-",
-            "Arts and Humanities", "Historical Books Pre-1929 (fulltext)", int(a.per_domain * 0.8), fo, counts, tmp_dir, rng, max_files=3,
-        )
+            "Arts and Humanities", "Historical Books Pre-1929 (fulltext)", int(a.per_domain * 0.8), 3,
+        )),
+    ]
+
+    def _run_domain(idx, fn, fixed_args):
+        part_path = os.path.join(tmp_dir, f"part_{idx}.jsonl")
+        local_tmp = os.path.join(tmp_dir, f"dl_{idx}")
+        os.makedirs(local_tmp, exist_ok=True)
+        local_counts = Counter()
+        local_rng = random.Random(a.seed + idx)
+        with open(part_path, "w", encoding="utf-8") as pfo:
+            if fn is process_gz_dolma:
+                repo, prefix, field, subfield, target, max_files = fixed_args
+                fn(repo, prefix, field, subfield, target, pfo, local_counts, local_tmp, local_rng, max_files=max_files)
+            else:
+                fn(*fixed_args, pfo, local_counts, local_tmp, local_rng)
+        return part_path, local_counts
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        results = list(pool.map(lambda t: _run_domain(*t), tasks))
+
+    with open(a.out, "w", encoding="utf-8") as fo:
+        for part_path, local_counts in results:
+            counts.update(local_counts)
+            with open(part_path, encoding="utf-8") as pfi:
+                for line in pfi:
+                    fo.write(line)
 
     import shutil
     shutil.rmtree(tmp_dir, ignore_errors=True)

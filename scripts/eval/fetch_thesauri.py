@@ -27,6 +27,7 @@ import urllib.parse
 import urllib.request
 import zipfile
 from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
 
 import rdflib
 from rdflib.namespace import SKOS
@@ -77,24 +78,30 @@ SELECT DISTINCT ?d ?dl ?tl FROM <http://id.nlm.nih.gov/mesh> WHERE {
 } LIMIT 1000 OFFSET %d"""
 
 
+def _fetch_mesh_prefix(prefix, max_offset):
+    out = []
+    off = 0
+    while off < max_offset:
+        q = urllib.parse.urlencode({"query": MESH % (prefix, off), "format": "JSON"})
+        rows = json.loads(fetch("https://id.nlm.nih.gov/mesh/sparql?" + q, timeout=30, retries=3))["results"]["bindings"]
+        for x in rows:
+            for lab in (x["dl"]["value"], x["tl"]["value"]):
+                if "," not in lab:
+                    out.append((x["d"]["value"], clean(lab)))
+        if len(rows) < 1000:
+            break
+        off += 1000
+    return prefix, out
+
+
 def fetch_mesh(prefixes, max_offset=4000):
     me = defaultdict(set)
-    for prefix in prefixes:
-        off = 0
-        got_prefix = 0
-        while off < max_offset:
-            q = urllib.parse.urlencode({"query": MESH % (prefix, off), "format": "JSON"})
-            rows = json.loads(fetch("https://id.nlm.nih.gov/mesh/sparql?" + q, timeout=30, retries=3))["results"]["bindings"]
-            for x in rows:
-                for lab in (x["dl"]["value"], x["tl"]["value"]):
-                    if "," not in lab:
-                        me[x["d"]["value"]].add(clean(lab))
-            got_prefix += len(rows)
-            if len(rows) < 1000:
-                break
-            off += 1000
-        print(f"  MeSH {prefix}: {got_prefix} rows (concepts so far: {len(me)})", file=sys.stderr, flush=True)
-    return [sorted(v) for v in me.values() if v]
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for prefix, items in pool.map(lambda p: _fetch_mesh_prefix(p, max_offset), prefixes):
+            for uri, lab in items:
+                me[uri].add(lab)
+            print(f"  MeSH {prefix}: {len(items)} labels (concepts so far: {len(me)})", file=sys.stderr, flush=True)
+    return [sorted(v) for _, v in sorted(me.items()) if v]
 
 
 def main():
