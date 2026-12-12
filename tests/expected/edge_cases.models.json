@@ -28,10 +28,10 @@
     {
       "name": "scholar",
       "repo": "NobodyKnowNothing/bib2boolsearch",
-      "revision": "scholar-1",
+      "revision": "scholar-2",
       "role": "all fields",
       "dim": 256,
-      "vocab": 80443
+      "vocab": 90522
     }
   ],
   "params": {
@@ -84,7 +84,7 @@
     },
     {
       "name": "scholar",
-      "gate": 0.050923
+      "gate": 0.069253
     },
     {
       "name": "cooc",
@@ -107,7 +107,7 @@
       "aliases": [],
       "df": 2,
       "tag": true,
-      "cluster": 2,
+      "cluster": 1,
       "block": null,
       "neighbors": [
         {
@@ -152,7 +152,7 @@
       "aliases": [],
       "df": 4,
       "tag": false,
-      "cluster": 3,
+      "cluster": 2,
       "block": 1,
       "neighbors": [
         {
@@ -167,11 +167,11 @@
         },
         {
           "term": "systematic reviews",
-          "fused": 0.689103,
+          "fused": 0.459936,
           "ranks": {
             "science": 2,
             "general": null,
-            "scholar": 2,
+            "scholar": null,
             "cooc": 3
           }
         },
@@ -196,7 +196,7 @@
       "aliases": [],
       "df": 3,
       "tag": true,
-      "cluster": 3,
+      "cluster": 2,
       "block": 1,
       "neighbors": [
         {
@@ -211,12 +211,22 @@
         },
         {
           "term": "screening workload",
-          "fused": 0.96875,
+          "fused": 0.729167,
           "ranks": {
             "science": 2,
             "general": 2,
-            "scholar": 2,
+            "scholar": null,
             "cooc": 1
+          }
+        },
+        {
+          "term": "systematic reviews",
+          "fused": 0.229167,
+          "ranks": {
+            "science": null,
+            "general": null,
+            "scholar": 2,
+            "cooc": null
           }
         }
       ]
@@ -230,7 +240,7 @@
       "aliases": [],
       "df": 1,
       "tag": true,
-      "cluster": 1,
+      "cluster": 0,
       "block": null,
       "neighbors": [
         {
@@ -240,6 +250,16 @@
             "science": 1,
             "general": 1,
             "scholar": 1,
+            "cooc": null
+          }
+        },
+        {
+          "term": "machine learning",
+          "fused": 0.229167,
+          "ranks": {
+            "science": null,
+            "general": null,
+            "scholar": 2,
             "cooc": null
           }
         }
@@ -254,7 +274,7 @@
       "aliases": [],
       "df": 1,
       "tag": true,
-      "cluster": 2,
+      "cluster": 1,
       "block": 0,
       "neighbors": [
         {
@@ -269,10 +289,20 @@
         },
         {
           "term": "systematic reviews",
-          "fused": 0.729167,
+          "fused": 0.489583,
           "ranks": {
             "science": 2,
             "general": 1,
+            "scholar": null,
+            "cooc": null
+          }
+        },
+        {
+          "term": "large language models",
+          "fused": 0.229167,
+          "ranks": {
+            "science": null,
+            "general": null,
             "scholar": 2,
             "cooc": null
           }
@@ -288,16 +318,16 @@
       "aliases": [],
       "df": 2,
       "tag": false,
-      "cluster": 3,
+      "cluster": 2,
       "block": null,
       "neighbors": [
         {
           "term": "citation screening",
-          "fused": 0.96875,
+          "fused": 0.729167,
           "ranks": {
             "science": 1,
             "general": 1,
-            "scholar": 1,
+            "scholar": null,
             "cooc": 1
           }
         },
@@ -322,7 +352,7 @@
       "aliases": [],
       "df": 1,
       "tag": true,
-      "cluster": 0,
+      "cluster": -1,
       "block": null,
       "neighbors": [
         {
@@ -356,27 +386,47 @@
       "aliases": [],
       "df": 4,
       "tag": true,
-      "cluster": 2,
+      "cluster": 1,
       "block": 0,
       "neighbors": [
         {
           "term": "machine learning",
-          "fused": 0.729167,
+          "fused": 0.489583,
           "ranks": {
             "science": 1,
             "general": 1,
-            "scholar": 1,
+            "scholar": null,
             "cooc": null
           }
         },
         {
           "term": "citation",
-          "fused": 0.689103,
+          "fused": 0.459936,
           "ranks": {
             "science": 2,
             "general": null,
-            "scholar": 2,
+            "scholar": null,
             "cooc": 1
+          }
+        },
+        {
+          "term": "technology assisted review",
+          "fused": 0.25,
+          "ranks": {
+            "science": null,
+            "general": null,
+            "scholar": 1,
+            "cooc": null
+          }
+        },
+        {
+          "term": "citation screening",
+          "fused": 0.229167,
+          "ranks": {
+            "science": null,
+            "general": null,
+            "scholar": 2,
+            "cooc": null
           }
         }
       ]
@@ -393,7 +443,7 @@
       ],
       "df": 2,
       "tag": true,
-      "cluster": 0,
+      "cluster": -1,
       "block": null,
       "neighbors": [
         {
@@ -403,6 +453,16 @@
             "science": null,
             "general": 1,
             "scholar": null,
+            "cooc": null
+          }
+        },
+        {
+          "term": "systematic reviews",
+          "fused": 0.25,
+          "ranks": {
+            "science": null,
+            "general": null,
+            "scholar": 1,
             "cooc": null
           }
         }
@@ -417,7 +477,7 @@
       "aliases": [],
       "df": 1,
       "tag": true,
-      "cluster": 1,
+      "cluster": 0,
       "block": null,
       "neighbors": [
         {
@@ -447,16 +507,6 @@
     {
       "id": 0,
       "terms": [
-        "stopping rules",
-        "technology assisted review"
-      ],
-      "attached": [],
-      "coverage": 2,
-      "stability": 0.036433
-    },
-    {
-      "id": 1,
-      "terms": [
         "large language models",
         "zero-shot"
       ],
@@ -465,7 +515,7 @@
       "stability": 5.305012
     },
     {
-      "id": 2,
+      "id": 1,
       "terms": [
         "active learning",
         "machine learning",
@@ -473,10 +523,10 @@
       ],
       "attached": [],
       "coverage": 4,
-      "stability": 1.7108
+      "stability": 4.061345
     },
     {
-      "id": 3,
+      "id": 2,
       "terms": [
         "citation",
         "citation screening",
@@ -484,13 +534,13 @@
       ],
       "attached": [],
       "coverage": 4,
-      "stability": 196.571687
+      "stability": 173.316577
     }
   ],
   "blocks": [
     {
       "id": 0,
-      "cluster": 2,
+      "cluster": 1,
       "label": "systematic reviews",
       "terms": [
         "systematic reviews",
@@ -516,7 +566,7 @@
     },
     {
       "id": 1,
-      "cluster": 3,
+      "cluster": 2,
       "label": "citation screening",
       "terms": [
         "citation",
@@ -633,7 +683,7 @@
       {
         "tag": "systematic reviews",
         "block": 0,
-        "cluster": 2,
+        "cluster": 1,
         "terms": [
           "systematic reviews",
           "machine learning"
@@ -643,22 +693,12 @@
       {
         "tag": "citation screening",
         "block": 1,
-        "cluster": 3,
+        "cluster": 2,
         "terms": [
           "citation",
           "citation screening"
         ],
         "documents": 4
-      },
-      {
-        "tag": "technology assisted review",
-        "block": null,
-        "cluster": 0,
-        "terms": [
-          "technology assisted review",
-          "stopping rules"
-        ],
-        "documents": 2
       }
     ],
     "assignments": [
@@ -693,11 +733,6 @@
             "tag": "citation screening",
             "term": "citation",
             "field": "title"
-          },
-          {
-            "tag": "technology assisted review",
-            "term": "TAR",
-            "field": "abstract"
           }
         ]
       },
@@ -731,11 +766,6 @@
           {
             "tag": "citation screening",
             "term": "citation",
-            "field": "abstract"
-          },
-          {
-            "tag": "technology assisted review",
-            "term": "TAR",
             "field": "abstract"
           }
         ]

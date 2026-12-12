@@ -480,3 +480,7 @@ After changing a word list in `bib2boolsearch.py`, run
 - Shen et al. (2019). Mining entity synonyms with efficient neural set generation. *AAAI*. [arXiv:1811.07032](https://arxiv.org/abs/1811.07032)
 - Tulkens & van Dongen (2024). Model2Vec: fast state-of-the-art static embeddings. [github.com/MinishLab/model2vec](https://github.com/MinishLab/model2vec)
 - Wang, Scells, Koopman & Zuccon (2023). Can ChatGPT write a good Boolean query for systematic review literature search? *SIGIR*. [doi:10.1145/3539618.3591703](https://doi.org/10.1145/3539618.3591703)
+
+### `scholar-2` Experiment Summary
+
+`scholar` was upgraded to **`scholar-2`** (90,522 tokens, 256d, 44.20 MB) using `mixedbread-ai/mxbai-embed-large-v1` on the balanced 1M+ corpus + full-text law/history/philosophy/book supplement and contrastive synonym training on a concept-disjoint split. Held-out 6-set mean MRR improved from `0.620` (`scholar-1`) to **`0.655`**. See [`experiments/LOG.md`](experiments/LOG.md) for full Steps 1–6 benchmarks and reranking/determinism ablations.

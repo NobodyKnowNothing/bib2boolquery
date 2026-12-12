@@ -99,15 +99,15 @@ MODEL_REGISTRY = [
         # trained for this project on OpenAlex abstracts from every field (see models/scholar/)
         "name": "scholar",
         "repo": "NobodyKnowNothing/bib2boolsearch",
-        "revision": "scholar-1",
+        "revision": "scholar-2",
         "path": "models/scholar",
         "url": "https://raw.githubusercontent.com/NobodyKnowNothing/bib2boolsearch/main/models/scholar/{file}",
         "role": "all fields",
         "license": "MIT",
         "base_vocab": 30522,
         "files": {
-            "tokenizer.json": "50582db160b345d1e228764da54c2f2d317fcff7a9407ef821bf44aafd24a6fe",
-            "model.safetensors": "12594e8efee504c7102af6c52dc1584e92a44e7a71f0d35ab28740a42d9824df",
+            "tokenizer.json": "d39ad2770a937f69f06fff26fb6c3812efb62e579d23563cd300cf1c2e1a2898",
+            "model.safetensors": "9f1c49768baa9aad3f1357a5150050286a2d3d82fa3d91c5457108502705928e",
         },
     },
 ]

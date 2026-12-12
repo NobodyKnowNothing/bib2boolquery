@@ -4,9 +4,9 @@
 // Items are matched by DOI, then by exact title, in your personal library.
 const ASSIGNMENTS = [
   {"key":"muller2021deep","doi":"10.1000/xyz.2021.001","title":"Deep Learning for Automated Citation Screening in Systematic Reviews","tags":["systematic reviews","citation screening"]},
-  {"key":"garcia2022active","doi":"","title":"Active Learning to Prioritise Citation Screening","tags":["systematic reviews","citation screening","technology assisted review"]},
+  {"key":"garcia2022active","doi":"","title":"Active Learning to Prioritise Citation Screening","tags":["systematic reviews","citation screening"]},
   {"key":"chen2023llm","doi":"","title":"Large Language Models as Zero-Shot Citation Screeners","tags":["systematic reviews","citation screening"]},
-  {"key":"okafor2024tar","doi":"","title":"Stopping Rules for Technology Assisted Review","tags":["systematic reviews","citation screening","technology assisted review"]},
+  {"key":"okafor2024tar","doi":"","title":"Stopping Rules for Technology Assisted Review","tags":["systematic reviews","citation screening"]},
 ];
 const libraryID = Zotero.Libraries.userLibraryID;
 let tagged = 0;
